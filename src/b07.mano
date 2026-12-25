@@ -1,0 +1,9 @@
+B 0x4000 ===== BANCO 7: los tuneles y la prueba del laser =====
+D 0x4000 0x48C8 g_tunel  Los fotogramas 1 a 3 del tunel, 80 x 56 puntos cada uno (dibujo 0)
+D 0x48C8 0x52D9 g_pared  Los de llegar a la pared (dibujo 1)
+D 0x52D9 0x5F0E g_cruce  El cruce: la vuelta entera, y los fotogramas quietos (dibujo 0x0F); va a la RAM de la pagina 1
+D 0x5F0E 0x67CE g_puerta  La puerta azul de MAGMA LTD que cruza la ventana al subir y al bajar, 80 x 56 puntos, sin comprimir
+F 0x5F0E 40
+D 0x67CE 0x7000 relleno_67CE  Relleno: 0x43 y 0
+D 0x7000 0x7E3A g_laser  El panel de la prueba del laser, 256 x 120 puntos (dibujo 0x0E)
+D 0x7E3A 0x8000 relleno_7E3A  Relleno: 0x43 y 0

@@ -1,0 +1,5 @@
+B 0x4000 ===== BANCO 5: la charla y la portada =====
+D 0x4000 0x50D2 g_charla  La ventana de la charla, 256 x 109 puntos (dibujo 0x10), desde la linea 103
+D 0x50D2 0x7C6F g_portada  La portada, 256 x 212 puntos (dibujo 0x11)
+D 0x7C6F 0x7E10 resto_7C6F  El final del decorado de Grecia (dibujo 0x0B), repetido; no lo pide nadie
+D 0x7E10 0x8000 relleno_7E10  Relleno: 0x43 y 0

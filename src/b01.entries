@@ -1,0 +1,3 @@
+0x8003  # b00:4017
+0x82dd  # H.TIMI: b01:829A lo escribe
+0x810e  # b01:80D8 la mete en la pila

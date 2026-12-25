@@ -1,0 +1,9 @@
+B 0x4000 ===== BANCO 6: el panel, los botones y el mapa del mundo =====
+D 0x4000 0x5BB7 g_panel  El panel del robot, 256 x 101 puntos (dibujo 0x0D)
+D 0x5BB7 0x5C00 resto_5BB7  Resto de botones, repetidos de los de mas abajo
+D 0x5C00 0x6560 g_botones  Diez botones de 30 x 16 puntos, 240 bytes cada uno
+F 0x5C00 15
+D 0x6560 0x7BE0 g_mundo  El mapa del mundo, 160 x 72 puntos, sin comprimir: 80 bytes por linea
+F 0x6560 80
+D 0x7BE0 0x8000 relleno_7BE0  Relleno: 0x43 y 0
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

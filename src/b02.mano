@@ -1,0 +1,6 @@
+B 0x4000 ===== BANCO 2: decorados. Se asoma por 0x4000 mientras b01:8D3C descomprime =====
+D 0x4000 0x5423 g_japon  Decorado del sitio 0, Japon: el Fuji, un torii y una pagoda (dibujo 2). Comprimido: n y un byte, o 0x80 + n y n bytes; 0 acaba
+D 0x5423 0x6591 g_san_francisco  Decorado del sitio 1, San Francisco (dibujo 3)
+D 0x6591 0x6D10 g_egipto  Decorado del sitio 3, Egipto (dibujo 5)
+D 0x6D10 0x7DD6 g_caribe  Decorado del sitio 8, la isla del Caribe (dibujo 9)
+D 0x7DD6 0x8000 relleno_7DD6  Relleno: 0x43 y 0, una y otra vez

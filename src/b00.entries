@@ -1,0 +1,2 @@
+0x4010  # INIT de la cabecera
+0x5256  # b00:523A y b01:80BE la meten en la pila: vuelta de las rutinas de lugar

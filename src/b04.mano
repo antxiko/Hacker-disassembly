@@ -1,0 +1,7 @@
+B 0x4000 ===== BANCO 4: decorados =====
+D 0x4000 0x4E11 g_washington  Decorado del sitio 9, Washington (dibujo 0x0A)
+D 0x4E11 0x5C12 g_india  Decorado del sitio 7, la India (dibujo 8)
+D 0x5C12 0x6A2B g_suiza  Decorado del sitio 0x0B, los Alpes (dibujo 0x0C)
+D 0x6A2B 0x774B g_nueva_york  Decorado del sitio 2, Nueva York (dibujo 4)
+D 0x774B 0x7DD7 resto_774B  El final del decorado del Caribe (dibujo 9), repetido; no lo pide nadie
+D 0x7DD7 0x8000 relleno_7DD7  Relleno: 0x43 y 0

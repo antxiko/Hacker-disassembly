@@ -1,0 +1,138 @@
+direccion	original	espanol	ingles
+00:434A	AUSTRALIA	Australia	Australia
+00:4353	TITLE	Título	Title
+00:4358	ONNIJ	ONNIJ (JINNO al revés; sin traducción)	ONNIJ (JINNO backwards; no translation)
+00:450F	MAGMA,LTD	MAGMA,LTD (el nombre de la empresa)	MAGMA,LTD (the company name)
+00:4518	AXD-0317479	AXD-0317479 (el modelo del robot)	AXD-0317479 (the robot's model number)
+00:4523	HYDRAULIC	Hidráulico	Hydraulic
+00:452C	AUSTRALIA	Australia	Australia
+00:457D	パスワード:	Clave:	Password:
+00:458A	ニンシキ デキマセン / モウイチド オネガイシマス / パスワード:	No se reconoce / Inténtelo otra vez, por favor / Clave:	Not recognised / Please try again / Password:
+00:45B3	ニンシキ デキマセン / (H キーデ ヘルプ) / パスワード:	No se reconoce / (Con la tecla H, ayuda) / Clave:	Not recognised / (H key for help) / Password:
+00:45D9	ヘンコウシタ ゲンザイノ パスワードハ / ジッケンクイキニ アル / パスワード:	La clave actual, que se ha cambiado, / está en la zona de pruebas / Clave:	The password, which has been changed, / is in the test area / Password:
+00:460D	ザンネンデスガ、 ログオン デキマセン / セツゾクジカン = 00:00:00 / CPU     = 00:00:08 / コレデ セツゾクヲ オワリマス / 5 / 4 / 3 / * ;J!/?CXTALK*XYZT WA*MI@:T :L:FRO.S T*?BY%TE9 / パスワード ガード システム フチョウ / セツゾク カンリョウ / MAGMA,LTD. ニ ヨウコソ / (リターン)	Lo sentimos, no puede entrar / Tiempo de conexión = 00:00:00 / CPU = 00:00:08 / Con esto termina la conexión / 5 / 4 / 3 / (letras sin sentido) / Fallo del sistema de protección de la clave / Conexión hecha / Bienvenido a MAGMA, LTD. / (RETURN)	Sorry, you cannot log on / Connect time = 00:00:00 / CPU = 00:00:08 / The connection will now end / 5 / 4 / 3 / (garbled characters) / Password guard system malfunction / Connection complete / Welcome to MAGMA, LTD. / (RETURN)
+00:4732	チカトンネルシステム / サギョウヨウ ムジンロボット (SRU) / モデル バンゴウ AXD-0317479 / ゲンザイ ゴクヒ サクセンニ / シュツドウ ジュンビ OK! / (リターン)	Sistema de túneles subterráneos / Robot de trabajo sin tripulante (SRU) / Modelo AXD-0317479 / Listo para salir en misión secreta / (RETURN)	Underground tunnel system / Unmanned work robot (SRU) / Model number AXD-0317479 / Ready for deployment on a secret mission / (RETURN)
+00:479A	シレイ: / 1.ジョイスティックデ コンピューターガ ヨウキュウスル / レーザーテストブブンニ ヒョウジュンヲ アワセナサイ / 2.トリガボタンデ テスト カイシ / (リターン)	Órdenes: / 1. Con el mando, lleve la mira a la parte que pide el ordenador para la prueba del láser / 2. Con el gatillo empieza la prueba / (RETURN)	Instructions: / 1. With the joystick, line up the sight on the part the computer asks for in the laser test / 2. Start the test with the trigger button / (RETURN)
+00:47FF	セキガイセンビデオイメージセンサー:	Sensor de imagen de vídeo infrarrojo:	Infrared video image sensor:
+00:481A	OK / ユウドウデータコンパクター:	OK / Compactador de datos de guía:	OK / Guidance data compactor:
+00:4835	OK / HYDRAULIC モトベーター:	OK / Motor HYDRAULIC:	OK / HYDRAULIC motivator:
+00:484E	OK / フラムスンケツゴウキ:	OK / Acoplador Furamusun (nombre propio, en katakana):	OK / Furamusun coupler (a proper name, in katakana):
+00:4867	OK / セルマンポート:	OK / Puerto Seruman (nombre propio, en katakana):	OK / Seruman port (a proper name, in katakana):
+00:4880	OK / シンダン テスト シュウリョウ / イジョウナシ / (リターン)	OK / Prueba de diagnóstico terminada / Sin anomalías / (RETURN)	OK / Diagnostic test complete / No faults / (RETURN)
+00:48A7	ディスプレイハ マグマシャノ / スベテノ ジョウホウ キョテンヲ ヒョウジ / ナマエハ?	La pantalla muestra todas las bases de información de Magma / ¿Su nombre?	The display shows all of Magma's information sites / Your name?
+00:48DD	シレイ: / 1.ジョイスティックヲ ツカッテ / ジカンタイヲ チョウセイセヨ / 2.チョウセイシュウリョウゴ、 / トリガボタンデ コテイスル	Órdenes: / 1. Con el mando, ajuste la zona horaria / 2. Al acabar, fíjela con el gatillo	Instructions: / 1. Use the joystick to adjust the time zone / 2. When done, lock it with the trigger button
+00:4936	ジカンタイ セッテイ カクニン: カンリョウ / コントロールデキル SRU ハ / ミナミタイセイヨウニ ハイビチュウ / (リターン)	Zona horaria confirmada: hecho / El SRU que puede manejar está situado en el Atlántico Sur / (RETURN)	Time zone setting confirmed: done / The SRU you can control is positioned in the South Atlantic / (RETURN)
+00:4982	マグマ・プロジェクトニ カンスル シンジョウホウ: / ジョウホウホンブノ チョウサニヨルト / マグマ・プロジェクトニ カンスル / ゴクヒ ジョウホウヲ ナニモノカニ ヌスマレタ / セカイ カッコクノ スパイノ テニ / ワタッタモヨウ / (リターン)	Nuevas noticias del proyecto Magma: / Según los informes de la central, alguien ha robado información secreta sobre el proyecto Magma / Parece que ha llegado a manos de espías de varios países del mundo / (RETURN)	New information on the Magma Project: / According to headquarters, someone has stolen top secret information about the Magma Project / It seems to have reached the hands of spies from countries around the world / (RETURN)
+00:4A0C	マグマ・プロジェクトニ カンスル シンジョウホウ: / モクヒョウ クッサク シンド トウタツテスト / サイシュウ ダンカイ / チカクノ オンドサノ リヨウニ セイコウスレバ / ムゲンノ エネルギーヲ エルコトガデキ、 / セカイセイハモ ノゾミエル ノ デス / ジコ ハッセイ! ダイジシン ハッセイ / タイリク ハカイヲ ヒキオコス / チカク ネツリュウシュツノ カノウセイガ デテキタ / ゼンヨウインハ ジッケンクイキカラ タイヒセヨ!!! / (リターン)	Nuevas noticias del proyecto Magma: / Prueba de llegada a la profundidad de perforación prevista: fase final / Si se logra aprovechar la diferencia de temperatura bajo la corteza, se obtendrá energía sin límite y el dominio del mundo estará a la vista / ¡Accidente! ¡Gran terremoto! / Existe la posibilidad de una fuga térmica en la corteza que destruiría el continente / ¡¡¡Que todo el personal abandone la zona de pruebas!!! / (RETURN)	New information on the Magma Project: / Test to reach the target drilling depth: final stage / If the temperature difference in the crust can be harnessed, unlimited energy will be ours and world domination will be in sight / Accident! Major earthquake! / A thermal runaway in the crust that would destroy the continent has become possible / All personnel evacuate the test area!!! / (RETURN)
+00:4B04	マグマ・プロジェクトニ カンスル シンジョウホウ: / ハッカー シンニュウ ケイホウ! / ホアン プログラムハ / チカトンネルシステムヘノ ハッカーヲ ハッケン / マグマ・プロジェクトノ / カンケイ ショルイ オヨビ キミツノ ソンザイハ / ワシントン D.C. ニ トドイテハナラナイ / テイサツエイセイヲ シドウスル / (リターン)	Nuevas noticias del proyecto Magma: / ¡Alerta de intrusión de un hacker! / El programa de seguridad ha descubierto a un hacker en el sistema de túneles subterráneos / Los documentos sobre el proyecto Magma y la existencia del secreto no deben llegar a Washington D.C. / Se activan los satélites de reconocimiento / (RETURN)	New information on the Magma Project: / Hacker intrusion alert! / The security program has found a hacker in the underground tunnel system / The documents on the Magma Project and the existence of the secret must not reach Washington D.C. / Reconnaissance satellites are being activated / (RETURN)
+00:4BBA	レベル1セキュリティチェック / カイシャメイヲ ニュウリョクセヨ	Control de seguridad de nivel 1 / Escriba el nombre de la empresa	Level 1 security check / Enter the company name
+00:4BDF	レベル2セキュリティチェック / SRUノ モデル バンゴウヲ ニュウリョクセヨ	Control de seguridad de nivel 2 / Escriba el número de modelo del SRU	Level 2 security check / Enter the SRU's model number
+00:4C0E	レベル3セキュリティチェック / モトベーターノ カタメイヲ ニュウリョクセヨ	Control de seguridad de nivel 3 / Escriba el tipo de motor	Level 3 security check / Enter the type of motivator
+00:4C3A	レベル4(サイシュウ)セキュリティチェック / ジッケン クイキノ イチヲ ニュウリョクセヨ	Control de seguridad de nivel 4 (el último) / Escriba dónde está la zona de pruebas	Level 4 (final) security check / Enter the location of the test area
+00:4C6D	セキュリティチェック OK / (リターン)	Control de seguridad correcto / (RETURN)	Security check OK / (RETURN)
+00:4C86	コタエガ チガイマス / モウイチド オネガイシマス	La respuesta no es esa / Inténtelo otra vez, por favor	Wrong answer / Please try again
+00:4CA9	セキュリティチェックニ シッパイシマシタ / アナタトノ データリンクヲ コレデ シュウリョウシマス / GOOD-BYE	No ha pasado el control de seguridad / Se corta la conexión de datos con usted / ADIÓS	You have failed the security check / Your data link is now being terminated / GOOD-BYE
+00:4CF2	SRU ノ イドウ ステップ セイゲンヲ コエマシタ / ハッカー シンニュウ ケイホウニ モトヅキ / アナタヲ ホアンジョウ キケン ジンブツト ミナシマス / アナタトノ データリンクヲ コレデ シュウリョウシマス / GOOD-BYE	Ha superado el límite de pasos de movimiento del SRU / Por la alerta de intrusión de un hacker, se le considera un peligro para la seguridad / Se corta la conexión de datos con usted / ADIÓS	You have exceeded the SRU's movement step limit / Under the hacker intrusion alert, you are considered a security risk / Your data link is now being terminated / GOOD-BYE
+00:4D7B	マグマ・プロジェクトニ カンスル シンジョウホウ: / ケイホウ- / SRU ノ パワーヘンドウニ ヨリ / グリッドリークバイアス・ディテクターニ / ヒガイハッセイ / チョウキョリスキャナガ / ダンゾクテキニシカ ツカエナクナリマシタ / (リターン)	Nuevas noticias del proyecto Magma: / Aviso: / Por los cambios de potencia del SRU se ha dañado el detector de polarización / El escáner de larga distancia solo funcionará a ratos / (RETURN)	New information on the Magma Project: / Warning: / Fluctuations in the SRU's power have damaged the grid leak bias detector / The long range scanner will only work intermittently / (RETURN)
+00:4E06	マグマ・プロジェクトニ カンスル シンジョウホウ: / ケイホウ- / ヒガイハッセイ - / SRU ノ エンカク ソウサ ソウチニ / イソウノ ズレヲ ハッケン / イゴ SRU ノ イチト イドウキセキガ ミレマセン / (リターン)	Nuevas noticias del proyecto Magma: / Aviso: / Daños: se ha encontrado un desfase en el mando a distancia del SRU / Desde ahora no se verán la posición ni el rastro del SRU / (RETURN)	New information on the Magma Project: / Warning: / Damage: a phase shift has been found in the SRU's remote control / From now on the SRU's position and trail cannot be seen / (RETURN)
+00:4E84	ソコハ タチイリ キンシ チクナイデス / SRU ノ オペレーターハ / ジッケンクイキカラ / タチノクヨウニ メイレイサレテ イタハズデス / コノ メイレイノ イハンニヨリ / アナタトノ データリンクヲ シュウリョウシマス / GOOD-BYE	Esa es una zona prohibida / El operador del SRU tenía orden de abandonar la zona de pruebas / Por desobedecer esta orden, se corta la conexión de datos con usted / ADIÓS	That is a restricted area / The SRU's operator had been ordered to leave the test area / For violating this order your data link is being terminated / GOOD-BYE
+00:4F0B	SRU ノ オペレータニ シレイ / SRU ヲ ツカッテ スパイト コウショウシ、 / コノ ショルイガ ガッシュウコクノ / エージェントノ テニ ワタッテシマワナイウチニ / カイシュウセヨ / SRU ニハ レイノ ショルイトノ トリヒキヨウノ / ブツヲ カウタメノ ゲンキンガ ツンデアル / ホンブノ コレマデノ チョウサデ / フタツノコトガ ハンメイシテイル / ヒトツハ カッコクノ スパイト コウカンデキル / ブツハ カナラズシモ ヒトツトハ カギッテナイコト / モウヒトツハ アルスパイハ / オナジ ブツデノ トリヒキヲ ヨウキュウシテクル / トリヒキハ シンチョウニ オコナエ! / (リターン)	Órdenes para el operador del SRU / Con el SRU, negocie con los espías y recupere los documentos antes de que lleguen a manos del agente de los Estados Unidos / El SRU lleva dinero para comprar objetos que cambiar por los documentos / Hasta ahora la central ha averiguado dos cosas / Una: que lo que se puede cambiar con los espías de cada país no es siempre un solo objeto / Otra: que algunos espías piden el mismo objeto / ¡Negocie con cuidado! / (RETURN)	Orders for the SRU's operator / Use the SRU to negotiate with the spies and recover the documents before they fall into the hands of the United States agent / The SRU carries cash to buy objects to trade for the documents / Headquarters has established two things so far / First, there is not always just one object each country's spy will trade for / Second, some spies ask for the same object / Trade carefully! / (RETURN)
+00:5048	レーザー ヒョウジュン ミス / サイド ジッコウ セヨ	Láser mal alineado / Repítalo	Laser alignment missed / Try again
+00:5069	テスト カンリョウ / レーザー ヒョウジュン ミスニヨリ ソウチガ コショウ / サイテストノ ジュンビヲ セヨ	Prueba terminada / El mal ajuste del láser ha averiado el equipo / Prepárese para repetir la prueba	Test complete / The laser misalignment has damaged the equipment / Prepare to run the test again
+00:5BA3	5000ドルマデナラ ダソウ	Si es hasta 5.000 dólares, los pongo	I'll pay as much as 5000 dollars
+00:5BC7	イイエ	No	No
+00:5BCF	ハイ	Sí	Yes
+00:5C9D	「ワタシノ モッテイル ショルイノ / カワリニ ナニヲ クレルノカ ?」	«A cambio del documento que tengo, ¿qué me da?»	"What will you give me in exchange for the document I have?"
+00:5CC5	"What's Happenin! / What do ya got?"	«¿Qué pasa? ¿Qué tienes?»	"What's happening! What do you got?"
+00:5CEC	"Hey Mac.so ya want / my piece of the / document. Whaddaya / gonna gimme?"	«Eh, amigo. Conque quieres mi trozo del documento. ¿Qué me vas a dar?»	"Hey Mac. So you want my piece of the document. What are you going to give me?"
+00:5D37	"Ma homa al aard / alazy toreed an / tokademuhu ala / hazihi al wassika?"	«¿Cuál es la oferta que quieres presentar por este documento?»	"What is the offer you want to make for this document?"
+00:5D81	"I say old boy, / what have you got / to swap?"	«Oiga, viejo amigo, ¿qué tiene para cambiar?»	"I say old boy, what have you got to swap?"
+00:5DB2	"Ni yo shun muh kuh / yee mai wuh duh / dong shih?"	«¿Qué tienes para comprar mi cosa?»	"What do you have to buy my thing with?"
+00:5DE7	"Namaste. Mera hat / men beri khas / khaghaz hai. / Is kaylie apko / mujhe kya dedunge?"	«Hola. Tengo en la mano un papel muy especial. ¿Qué me darás por él?»	"Hello. I have a very special paper in my hand. What will you give me for it?"
+00:5E3F	"Que me pude ofrecer / usted por mi parte / del documento?"	«¿Qué me puede ofrecer usted por mi parte del documento?»	"What can you offer me for my part of the document?"
+00:5E7C	"Welcome to / Washington. I am / special agent levy / of the FBI."	«Bienvenido a Washington. Soy el agente especial Levy, del FBI.»	"Welcome to Washington. I am special agent Levy of the FBI."
+00:5EBD	"Te ehes na mou / prosferes ya to / komate?"	«¿Qué tienes para ofrecerme por el trozo?»	"What do you have to offer me for the piece?"
+00:5EEB	"Que pouvez-vous m' / offrir pour mon mo- / rceau du document?"	«¿Qué me puede ofrecer por mi trozo del documento?»	"What can you offer me for my piece of the document?"
+00:5F2C	「ソレハ イラナイ。」	«Eso no lo necesito.»	"I don't need that."
+00:5F3C	"No way."	«Ni hablar.»	"No way."
+00:5F4A	"Cmon.. / You can do better."	«Vamos… Puedes mejorarlo.»	"C'mon.. You can do better."
+00:5F6B	"La, / ana la orfed zalek."	«No, yo no rechazo eso.» (así está escrito; parece querer decir «no, lo rechazo»)	"No, I do not refuse that." (as written; it seems to mean "No, I refuse that")
+00:5F89	"That's / no blinkin good."	«Eso no vale nada.»	"That's no blinkin' good."
+00:5FA8	"Bu yao! Na gien / dong shih bu hao."	«¡No lo quiero! Esa cosa no es buena.»	"I don't want it! That thing is no good."
+00:5FD1	"Nahin ye caffee / nahin hai"	«No, eso no es bastante.»	"No, that is not enough."
+00:5FF2	"No quire eso."	«No quiero eso.»	"I don't want that."
+00:6006	"Ohe,then to thelo."	«No, no lo quiero.»	"No, I don't want it."
+00:601F	"Non, / je ne le velx pas."	«No, no lo quiero.»	"No, I don't want it."
+00:603E	「トリヒキセイリツ。ソレヲクレ。」	«Trato hecho. Démelo.»	"It's a deal. Give it to me."
+00:6053	"Sure..That's cool."	«Claro… Me vale.»	"Sure.. That's cool."
+00:606B	"Ya, Why not... / ill take it."	«Sí, por qué no… Me lo quedo.»	"Yeah, why not... I'll take it."
+00:608D	"Naam, / ana sawfa obadelak."	«Sí, haré el cambio contigo.»	"Yes, I will trade with you."
+00:60AC	"Jolly good show!"	«¡Estupendo!»	"Jolly good show!"
+00:60C2	"Hao, wuh yao na / gien dong shih."	«Bien, quiero esa cosa.»	"Good, I want that thing."
+00:60E8	"Achcha ye bilbul / teek hai!"	«¡Bien, eso está perfecto!»	"Good, that is just right!"
+00:6109	"Si, me da eso."	«Sí, deme eso.»	"Yes, give me that."
+00:611D	"Ne, tha to paro."	«Sí, me lo quedo.»	"Yes, I'll take it."
+00:6133	"Oui, / je l' echangerai / avec vous."	«Sí, lo cambiaré con usted.»	"Yes, I will trade it with you."
+00:615B	「ソレジャ タリナイネ」	«Con eso no llega.»	"That's not enough."
+00:616B	「キミノ ドリョクニ カンシャスル / シカシナガラ レイノ ショルイハ / コレデ ソロッタワケデハナイ」 / 「カイシュウサクセンヲ ゾッコウセヨ」	«Le agradezco el esfuerzo, pero con esto no están todos los documentos.» / «¡Siga con la operación de recogida!»	"I appreciate your efforts, but this is not all of the documents." / "Continue the recovery operation!"
+00:61BD	「セカイジュウガ アナタノ カツヤクニ / カンシャシテイル。 ガッシュウコクヲ / ダイヒョウシテ オレイヲ イウ」 / (リターン)	«El mundo entero le agradece lo que ha hecho. En nombre de los Estados Unidos, le doy las gracias.» / (RETURN)	"The whole world is grateful for what you have done. On behalf of the United States, thank you." / (RETURN)
+00:6207	アナタノ タンマツデ アスノ シンブンノ / マエズリヲ ミルコトガ デキマス / サラニ ソノ ハードコピーヲ / トルコトガ デキマス / プリンターガ ツナガッテイマスカ ? / (Y/N)	En su terminal puede ver las pruebas del periódico de mañana / Además, puede sacar una copia en papel / ¿Tiene conectada una impresora? / (Y/N)	On your terminal you can see an advance copy of tomorrow's newspaper / You can also get a hard copy of it / Is a printer connected? / (Y/N)
+00:6272	「アナタガ カイタイノハ	«¿Lo que quiere comprar es…	"Is what you want to buy...
+00:6282	"Say, care to buy	«Oye, ¿quieres comprar…	"Say, care to buy...
+00:6296	"Yo, man...ya want	«Eh, tío… ¿quieres…	"Yo, man... you want...
+00:62AB	"Hal anta toreed an / tashtery	«¿Quieres comprar…	"Do you want to buy...
+00:62CB	"Do you wish to / purchase	«¿Desea comprar…	"Do you wish to purchase...
+00:62E7	"Ni yao bu yao mai	«¿Quieres comprar…	"Do you want to buy...
+00:62FC	"Sha id apko karidna / chaiye khubsurat	«Quizá debería comprar un bonito…	"Perhaps you should buy a beautiful...
+00:6325	"Usted quiere / comprar	«¿Quiere usted comprar…	"Do you want to buy...
+00:633E	"Thelete na / agorazete	«¿Quiere comprar…	"Do you want to buy...
+00:6357	"Voudriez-vous / acheter	«¿Querría comprar…	"Would you like to buy...
+00:6371	ドルシヘイ	dólares en billetes	dollar bills
+00:6378	シンジュ デスカ ?」 / ($300)	…una perla?» / (300 $)	...a pearl?" / ($300)
+00:6390	シンジュ	perla	pearl
+00:6397	イチガンレフカメラ デスカ ?」 / ($300)	…una cámara réflex?» / (300 $)	...a single-lens reflex camera?" / ($300)
+00:63B4	イチガンレフカメラ	cámara réflex	single-lens reflex camera
+00:63C0	a Ming vase?" / ($2000) / (チュウゴクミンダイノ カビン)	…un jarrón Ming?» / (2000 $) / (jarrón chino de la dinastía Ming)	...a Ming vase?" / ($2000) / (Chinese Ming dynasty vase)
+00:63DC	チュウゴクミンダイノ カビン	jarrón chino de la dinastía Ming	Chinese Ming dynasty vase
+00:63EF	a jade carving?" / ($2000) / (ヒスイノ ホリモノ)	…una talla de jade?» / (2000 $) / (talla de jade)	...a jade carving?" / ($2000) / (jade carving)
+00:640E	ヒスイノ ホリモノ	talla de jade	jade carving
+00:6419	an autographed / beatles album?" / ($900) / (ビートルズノ サインイリ LP)	…un disco de los Beatles firmado?» / (900 $) / (LP firmado por los Beatles)	...an autographed Beatles album?" / ($900) / (LP signed by the Beatles)
+00:6447	ビートルズノ サインイリ LP	LP firmado por los Beatles	LP signed by the Beatles
+00:645A	crown jewles?" / ($9500) / (オウカンノ ホウセキ)	…las joyas de la corona?» / (9500 $) / (joyas de la corona)	...crown jewels?" / ($9500) / (crown jewels)
+00:6477	オウカンノ ホウセキ	joyas de la corona	crown jewels
+00:6483	gold nuggets?" / ($1500) / (キンカイ)	…pepitas de oro?» / (1500 $) / (lingotes de oro)	...gold nuggets?" / ($1500) / (gold ingots)
+00:64A0	キンカイ	lingotes de oro	gold ingots
+00:64A6	49er season ticket?" / ($200) / (フットボールノ ネンカンチケット)	…un abono de los 49ers?» / (200 $) / (abono de temporada de fútbol americano)	...49er season ticket?" / ($200) / (football season ticket)
+00:64C7	フットボールノ ネンカンチケット	abono de temporada de fútbol americano	football season ticket
+00:64DA	a 3 KT. diamond?" / ($2000) / (3カラットノ ダイヤノ ゲンセキ)	…un diamante de 3 quilates?» / (2000 $) / (diamante en bruto de 3 quilates)	...a 3 KT. diamond?" / ($2000) / (3 carat rough diamond)
+00:64FA	3カラットノ ダイヤノ ゲンセキ	diamante en bruto de 3 quilates	3 carat rough diamond
+00:650E	stocks & bonds?" / ($2000) / (カブケン ト コウサイ)	…acciones y bonos?» / (2000 $) / (acciones y deuda pública)	...stocks & bonds?" / ($2000) / (stocks and public bonds)
+00:652D	カブケン ト コウサイ	acciones y deuda pública	stocks and public bonds
+00:653B	the deed to a swiss / chalet?"  ($9500) / (スイスノ ヤマゴヤノ ケンリショ)	…la escritura de un chalet suizo?» / (9500 $) / (escritura de un chalet de montaña suizo)	...the deed to a Swiss chalet?" / ($9500) / (deed to a Swiss mountain chalet)
+00:6566	スイスノ ヤマゴヤノ ケンリショ	escritura de un chalet de montaña suizo	deed to a Swiss mountain chalet
+00:6579	a chronograph?" / ($200) / (セイミツナ トケイ)	…un cronógrafo?» / (200 $) / (reloj de precisión)	...a chronograph?" / ($200) / (precision watch)
+00:6596	セイミツナ トケイ	reloj de precisión	precision watch
+00:65A1	ancient artifact?" / ($1000) / (コダイノ コウゲイヒン)	…una pieza antigua?» / (1000 $) / (pieza de artesanía antigua)	...ancient artifact?" / ($1000) / (ancient craft item)
+00:65C2	コダイノ コウゲイヒン	pieza de artesanía antigua	ancient craft item
+00:65D1	a grecian urn?" / ($1000) / (ギリシアノ ツボ)	…una urna griega?» / (1000 $) / (ánfora griega)	...a Grecian urn?" / ($1000) / (Grecian urn)
+00:65EF	ギリシアノ ツボ	ánfora griega	Grecian urn
+00:65FB	an emerald scarab?" / ($1500) / (エメラルドノ スカラベ)	…un escarabeo de esmeralda?» / (1500 $) / (escarabeo de esmeralda)	...an emerald scarab?" / ($1500) / (emerald scarab)
+00:661D	エメラルドノ スカラベ	escarabeo de esmeralda	emerald scarab
+00:662C	Statuette of tut?" / ($1000) / (ツタンカーメンノ キンノショウゾウ)	…una estatuilla de Tut?» / (1000 $) / (figura de oro de Tutankamón)	...statuette of Tut?" / ($1000) / (golden likeness of Tutankhamun)
+00:664C	ツタンカーメンノ キンノショウゾウ	figura de oro de Tutankamón	golden likeness of Tutankhamun
+00:6660	the star of india?" / ($5000) / (インドノホシト ヨバレル ホウセキ)	…la Estrella de la India?» / (5000 $) / (joya llamada la Estrella de la India)	...the Star of India?" / ($5000) / (jewel called the Star of India)
+00:6682	インドノホシト ヨバレル ホウセキ	joya llamada la Estrella de la India	jewel called the Star of India
+00:6697	a jeweled lamp?" / ($1000) / (ホウセキヲ チリバメタ ランプ)	…una lámpara con joyas?» / (1000 $) / (lámpara con joyas engastadas)	...a jeweled lamp?" / ($1000) / (lamp studded with jewels)
+00:66B6	ホウセキヲ チリバメタ ランプ	lámpara con joyas engastadas	lamp studded with jewels
+00:66C9	spanish doubloons?" / ($500) / (チュウセイノ スペイン キンカ)	…doblones españoles?» / (500 $) / (monedas de oro españolas de la Edad Media)	...Spanish doubloons?" / ($500) / (medieval Spanish gold coins)
+00:66EA	チュウセイノ スペイン キンカ	monedas de oro españolas de la Edad Media	medieval Spanish gold coins
+00:66FC	a treasure map?" / ($700) / (ザイホウノ チズ)	…un mapa del tesoro?» / (700 $) / (mapa del tesoro)	...a treasure map?" / ($700) / (treasure map)
+00:671A	ザイホウノ チズ	mapa del tesoro	treasure map
+00:6726	イジョウデス	eso es todo	that is all
+00:6D73	ORIGINAL GAME	Juego original	ORIGINAL GAME
+00:6D84	@ 1988 Activisition Inc.	© 1988 Activisition Inc. (con esa errata)	© 1988 Activisition Inc. (misspelt like that)
+00:6DA1	REPROGRAMMED BY	Reprogramado por	REPROGRAMMED BY
+00:6DB4	1988 PONY CANYON INC.	1988 Pony Canyon Inc.	1988 PONY CANYON INC.
+01:B278	Good-Bye	Adiós	Good-Bye
+01:BA66	WASHINGTON - The  Post  has  learned that an anonymous herohas used a home computer to   uncover a serious threat to   world security. Evidence was  delivered to  F B I  agents   exposing a secret plan which  could have resulted in / d i s a s t e r. / It appears  that  Magma,Ltd. had been drilling through the earth's  crust in an attempt  to tap the temperature diffe- rential between the surface   and magma layers.  Not  only  could this have  led  to  an  unlimited energy source and   certain world domination, but scientists believe that a     miscalculation  could have    triggered thermal runaway,    resulting in the destruction  of a continent. / This ComputerWhiz    gained  access to the company's / computer system,and discover- ed a network used to control  robot messengers. / Although details are still / sketchy at this time, it / appears that one of the / robots was used to gather / evidence on Magma,Ltd.and its secret plan.  This evidence   aided the FBI in averting a   worldwide catastrophe. / Sources indicate that severalmajor Ho l l y w o od studios interested in securing TV and movie rights will (continued)	WASHINGTON — El Post ha sabido que un héroe anónimo ha destapado con un ordenador doméstico una grave amenaza para la seguridad del mundo. A agentes del FBI les llegaron pruebas de un plan secreto que podría haber acabado en desastre. / Al parecer, Magma, Ltd. perforaba la corteza terrestre para aprovechar la diferencia de temperatura entre la superficie y las capas de magma. Con eso habría conseguido una fuente de energía sin límite y el dominio del mundo, pero los científicos creen que un error de cálculo podría haber desatado una fuga térmica que habría destruido un continente. / Este genio de la informática entró en el ordenador de la empresa y descubrió una red con la que se manejaban robots mensajeros. / Aunque aún se conocen pocos detalles, parece que con uno de los robots se reunieron las pruebas sobre Magma, Ltd. y su plan secreto. Esas pruebas ayudaron al FBI a evitar una catástrofe mundial. / Según las fuentes, varios grandes estudios de Hollywood interesados en los derechos de cine y televisión… (continuará)	WASHINGTON - The Post has learned that an anonymous hero has used a home computer to uncover a serious threat to world security. Evidence was delivered to FBI agents exposing a secret plan which could have resulted in disaster. / It appears that Magma, Ltd. had been drilling through the earth's crust in an attempt to tap the temperature differential between the surface and magma layers. Not only could this have led to an unlimited energy source and certain world domination, but scientists believe that a miscalculation could have triggered thermal runaway, resulting in the destruction of a continent. / This Computer Whiz gained access to the company's computer system, and discovered a network used to control robot messengers. / Although details are still sketchy at this time, it appears that one of the robots was used to gather evidence on Magma, Ltd. and its secret plan. This evidence aided the FBI in averting a worldwide catastrophe. / Sources indicate that several major Hollywood studios interested in securing TV and movie rights will (continued)
+01:BECA	COMPUTER WHIZ HELPS FBI SAVE WORLD	Un genio de la informática ayuda al FBI a salvar el mundo	COMPUTER WHIZ HELPS FBI SAVE WORLD

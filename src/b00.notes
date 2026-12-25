@@ -1,0 +1,2151 @@
+B 0x4000 ===== BANCO 0: siempre en 0x4000, menos cuando se asoma un banco de dibujos. El terminal, los espias, el robot, el mapa, los sonidos y la portada =====
+D 0x4000 0x4010 cabecera  "AB" y la entrada, 0x4010; nada mas
+L 0x4010 entrada  Lo que llama la BIOS: busca las ranuras y salta al banco 1
+C 0x4011 la pila, justo debajo de la RAM de la BIOS
+L 0x401A pagina_2  El cartucho tambien en 0x8000, y la ranura de la RAM
+C 0x4025 el banco 1, en 0x8000; ya no se mueve
+L 0x4031 ranura_del_cartucho  La de la pagina 1
+C 0x4034 bits 2 y 3
+C 0x4039 esta ampliada?
+C 0x4043 no: basta la primaria
+C 0x4045 la copia del registro de subranuras
+C 0x404A la de la pagina 1
+L 0x404E ranura_de_la_ram  La de la pagina 3, que es donde esta la RAM
+C 0x4051 bits 6 y 7
+C 0x4056 esta ampliada?
+C 0x4060 no
+C 0x4067 la de la pagina 3
+B 0x406F --- El terminal: 0xC307 dice que texto se escribe y que se espera detras ---
+L 0x406F terminal  Escribe una letra del texto en curso; DE es por donde va
+C 0x4072 0x22: la portada
+C 0x4077 una letra por cuadro como mucho
+C 0x407F el del accidente
+C 0x4084 al llegar al "accidente"
+C 0x4086 suena la alarma
+C 0x408F cuatro cuadros menos
+C 0x4099 el del diagnostico
+C 0x409E en su cuarta letra
+C 0x40A5 si hubo un fallo con el laser
+C 0x40A8 hay que repetir la prueba
+C 0x40B1 el de la clave rechazada
+C 0x40B6 hasta el final de la cuenta atras
+C 0x40C1 el fondo vuelve a azul
+C 0x40C9 callado
+C 0x40CC y borrada
+C 0x40CF y sigue
+C 0x40D5 el trozo de la basura: letras 0x95 a 0xD7
+C 0x40E9 el fondo, de un color al azar en cada letra
+C 0x4102 y un ruido al azar
+C 0x4109 la direccion del texto
+C 0x4116 + por donde va
+C 0x4118 0xFF: se ha acabado
+C 0x411C las teclas de antes no valen
+C 0x4122 el 0 y el espacio salen sin esperar
+C 0x412C desde la prueba del laser, o con AUSTRALIA o TITLE, tampoco se espera
+C 0x4132 si no, una letra cada 4 cuadros
+C 0x4136 una pausa
+C 0x413A pausa larga
+C 0x4143 la letra siguiente, por si es una marca sonora
+C 0x4149 un borrado
+C 0x4152 cada letra corta lo que suene
+C 0x415D y su marca, si la lleva
+C 0x4161 0xDE: sonora
+C 0x4165 0xDF: semisonora
+L 0x416A fin_del_texto  Ya esta escrito: que se espera ahora
+C 0x416D la portada
+C 0x4172 0x20: fallo del laser
+C 0x4179 vuelve al texto de la prueba
+C 0x417C ya empezado
+C 0x4180 7 a 0x0B: las cinco pruebas del laser
+C 0x4189 dispara el boton
+C 0x418F pausa
+C 0x4199 la X y la Y de su blanco
+C 0x41A5 a menos de 14 puntos en X
+C 0x41AE y en Y
+C 0x41B1 acierto: el siguiente
+C 0x41B7 fallo: el aviso
+D 0x41C8 0x41D2 t_blancos  X e Y de los cinco blancos del laser
+F 0x41C8 2
+L 0x41D2 ajusta_hora  Texto 0x0E: izquierda y derecha mueven la hora, el boton la deja fija
+C 0x41E0 izquierda
+C 0x41E6 48 medias horas
+C 0x41EF derecha
+C 0x41FE repinta los relojes y las columnas que cambian
+C 0x4207 solo el boton
+C 0x420B nada
+C 0x421B el boton
+L 0x4221 repite_prueba  0x21: otra vez desde las ordenes
+L 0x4238 espera_return  Los textos que acaban con (RETURN)
+C 0x423D los seis avisos de la partida
+C 0x424B hace falta RETURN
+L 0x424E avisos  Que pasa al leer cada aviso
+C 0x4251 el primero lleva detras las ordenes del rescate
+L 0x4264 vuelve_al_robot  Las casillas marcadas y no andadas se pierden
+C 0x4271 la marca, donde el robot
+C 0x4288 aparecen los satelites
+C 0x4292 el mapa ya no se ve
+C 0x4297 el 0x1C
+C 0x429F el mapa, a ratos
+L 0x42A5 respuestas  Los que esperan una respuesta
+C 0x42AA respuesta mala: vuelve a preguntar
+C 0x42BF tres fallos
+L 0x42C3 se_acabo  Otra vez a la portada
+C 0x42CB demasiadas casillas
+C 0x42CF un tunel prohibido
+C 0x42D8 letra a letra hasta RETURN
+C 0x42DE la entrada
+C 0x42EA empieza por H? Vale cualquier palabra
+C 0x42EE enseña la ayuda
+L 0x42F6 mira_claves  Las tres palabras que entiende la entrada
+C 0x42FC AUSTRALIA
+C 0x4308 desde ahora los textos salen deprisa
+C 0x430D y se salta la clave y el laser
+C 0x431A TITLE
+C 0x4326 textos deprisa y otra vez la portada
+C 0x4336 ONNIJ
+C 0x4342 directo a la noticia del final
+D 0x434A 0x435D s_claves  "AUSTRALIA", "TITLE" y "ONNIJ"
+F 0x434A 9,5
+L 0x435D clave_mala  Ninguna de las tres
+C 0x4362 la segunda vez se repite el mismo aviso
+L 0x436A tecla_en_la_respuesta  Guarda la letra y la pinta
+C 0x436A borrar
+C 0x4371 17 letras como mucho
+C 0x4380 el nombre va ademas a su sitio
+C 0x4399 una letra mas
+C 0x43A5 la pinta
+C 0x43A8 y suena
+L 0x43B1 siguiente_texto  Pasa al texto que sigue
+C 0x43C1 el modelo del robot
+C 0x43C5 fase 3: el laser
+C 0x43D5 falta el panel del laser
+C 0x43DA la mira, de salida
+L 0x43E5 nuevas_noticias  Detras de la hora se sale al panel, con el primer texto en el mapa
+C 0x43E9 el texto 0x11
+C 0x43EE orden 5: leer
+L 0x4403 al_panel  Pinta el panel y deja el robot parado
+C 0x4408 bajo tierra
+C 0x440D sitio 6: ninguno
+C 0x4412 con la pantalla apagada
+C 0x4417 fase 0
+C 0x4426 el panel de abajo
+L 0x4447 al_mapa  El texto 0x0D: el mapa y el nombre
+C 0x4450 con la pantalla apagada
+C 0x4458 el panel de abajo
+L 0x4470 textos_laser  Del 5 al 7 el texto baja dos filas
+L 0x4481 control_de_seguridad  0x14 a 0x17: la respuesta
+C 0x4484 cual de los cuatro
+C 0x4494 cuantas letras se miran
+C 0x44A7 una distinta: mal
+C 0x44B5 pasado
+L 0x44BC respuesta_mala  Uno mas
+C 0x44C2 a la tercera
+C 0x44C6 se acaba
+C 0x44D0 la misma pregunta
+C 0x44D5 "la respuesta no es esa"
+L 0x44E1 control_pasado  Los satelites dan una tregua
+C 0x44EB 255 golpes de dos cuadros
+L 0x44F3 a_la_portada  Fase del terminal y texto 0x22
+D 0x4507 0x450F t_respuestas  Donde esta cada respuesta
+F 0x4507 w4
+D 0x450F 0x4535 s_respuestas  "MAGMA,LTD", "AXD-0317479", "HYDRAULIC" y "AUSTRALIA"
+F 0x450F 9,11,9,9
+D 0x4535 0x4539 t_letras_respuesta  Sus letras, menos una
+D 0x4539 0x457D t_textos  Los 34 textos del terminal
+F 0x4539 w2
+D 0x457D 0x50AA textos_terminal  Los textos, acabados en 0xFF; 0xF0 a 0xFE son pausas
+F 0x457D 32
+B 0x50AA --- El panel del robot: las cinco ordenes ---
+L 0x50AA panel  Una vuelta del panel
+C 0x50AD con el documento, los mandos no se tocan
+C 0x50B6 en marcha solo se conduce
+L 0x50C0 panel_quieto  Sonar, satelites y teclas de funcion
+C 0x50C4 hay un aviso
+C 0x50CA solo abajo y en el panel
+C 0x50D6 cada 64 cuadros
+C 0x50E5 el sonar
+C 0x50E8 han visto los satelites al robot?
+L 0x50EB ordenes  Que orden pide la tecla
+C 0x50F1 F1 en la charla es otro objeto
+C 0x5102 seis teclas
+C 0x510E 0 a 5
+C 0x5113 ya esta en esa
+C 0x5117 enciende su boton
+C 0x511C F1: subir
+C 0x512C abajo, quieto y sin casillas marcadas
+C 0x513D no hay sitio encima
+L 0x514E orden_bajar  F2
+C 0x5161 ni subiendo ni con el espia delante
+L 0x5163 baja  Empieza a bajar
+C 0x5177 el mapa, si hace falta
+L 0x5181 orden_leer  F5: el aviso
+C 0x5198 no hay aviso
+C 0x519E solo bajo tierra
+C 0x51B1 fase 2: el terminal
+C 0x51C0 el aviso pendiente
+L 0x51C9 orden_conducir  RETURN: vuelve a conducir
+L 0x51E7 orden_llamar  F4: que venga el espia
+C 0x51F9 de dia sin camara, o de noche con ella
+C 0x5208 arriba y en el panel
+C 0x520A ya no es solo mirar
+L 0x5211 orden_camara  F3: la camara infrarroja
+C 0x5226 de dia no hace falta
+C 0x522E puesta
+C 0x5233 repinta la vista
+L 0x523A despacha_orden  A la rutina de la orden, con vuelta a 0x5256
+C 0x5242 mirando la calle
+C 0x5255 a b00:5285
+L 0x5256 dia_o_noche  La hora que es en el sitio
+C 0x525D bajo tierra no cuenta
+C 0x5262 la columna del robot
+C 0x526B 48 medias horas
+C 0x5271 de la 15 a la 39 hay luz
+C 0x5277 noche
+C 0x5281 de dia se quita la camara
+D 0x5285 0x5291 t_ordenes  Conducir, subir, bajar, camara, llamar y leer
+F 0x5285 w6
+D 0x5291 0x5297 t_teclas_orden  La tecla de cada orden: 6 (ninguna), F1 a F5
+L 0x5297 orden_nada  La camara: no hay nada mas que hacer
+B 0x5298 --- La charla con los espias ---
+L 0x5298 charla  Escribe una letra de lo que dice y mira las teclas
+C 0x529B con una tecla no se espera
+C 0x52A1 una letra cada 2 cuadros
+C 0x52AE pausa
+C 0x52B7 la frase en curso
+C 0x52C8 acabada
+C 0x52CC pausa
+C 0x52E1 la letra
+C 0x52E4 y su golpe
+L 0x52F3 frase_acabada  Que toca detras
+C 0x52FA se estan dando las cosas
+L 0x5302 y_ahora  Segun la frase
+C 0x5303 "quieres comprar..."
+C 0x5311 no le queda nada
+C 0x531B los textos dan una vuelta de 22
+C 0x5320 el objeto
+L 0x5326 tras_el_objeto  Espera si o no
+C 0x532F "eso no llega"
+C 0x5334 el agente del FBI
+C 0x5338 los doce trozos
+C 0x5341 falta alguno
+C 0x5346 estan todos
+L 0x534C fbi_contento  RETURN pasa a la pregunta de la impresora
+L 0x5361 impresora  Y o N
+C 0x536E 'Y'
+C 0x5372 'N'
+C 0x5378 a la noticia
+L 0x537E otra_frase  La frase de 0xC307, desde el principio
+L 0x5389 ofrece  F1 cambia de objeto y RETURN lo da
+C 0x538F RETURN
+C 0x5397 ya se ha cerrado el trato
+C 0x539C no hay ninguno elegido
+C 0x53A2 "eso es todo"
+C 0x53A5 la tabla de lo que quiere cada uno: siempre la misma
+C 0x53B5 es lo primero que quiere?
+C 0x53B8 o lo segundo, 12 mas alla
+C 0x53C3 ninguna de las dos
+L 0x53C5 trato  Acepta el objeto
+C 0x53C5 el dinero no se gasta entero
+C 0x53D0 dado
+L 0x53D4 paga  50 cientos: 5.000 dolares, sin mirar si los hay
+L 0x53DC da_su_trozo  Y el trozo es nuestro
+C 0x53E7 el de este sitio
+C 0x53E9 empieza la entrega
+C 0x53F1 "trato hecho"
+L 0x53F9 no_lo_quiere  "Eso no"
+L 0x5404 se_va  No tiene nada que vender: sigue su camino
+C 0x5407 un paso
+C 0x5408 orden 4: llamar
+L 0x5414 compra_o_no  F4 si, F5 no
+C 0x5417 F5
+C 0x541F "no"
+L 0x5438 siguiente_objeto  El que venda detras de este
+C 0x5442 la frase de este sitio
+L 0x544D compra  F4
+C 0x5459 "si"
+C 0x5473 el precio
+C 0x547E llega el dinero?
+C 0x5481 "eso no llega"
+D 0x5489 0x549E t_precios  Lo que vale cada objeto, en cientos de dolares; el 0 es el pago en metalico
+F 0x5489 21
+L 0x549E pagado  Se resta y el objeto cambia de manos
+C 0x54B6 lo lleva el robot
+C 0x54BC empieza la entrega
+D 0x54C2 0x54D2 t_repartos  Ocho punteros a siete repartos; el juego solo usa el ultimo, que es el primero
+F 0x54C2 w8
+D 0x54D2 0x557A t_quiere  Siete repartos de 24 bytes: lo primero y lo segundo que acepta cada sitio (0xFF: nadie)
+F 0x54D2 12
+B 0x557A --- Arriba: la calle ---
+L 0x557A calle  La camara, el espia que llega y el encuentro
+C 0x557D en la charla
+C 0x5587 F3: mirar el documento
+C 0x558F fase 6
+C 0x559A que se pinte
+L 0x559E calle_sin_charla  Hay luz o camara?
+C 0x55A8 de dia
+C 0x55B0 de noche, con camara
+L 0x55B6 anda_espia  Un paso cada 4 cuadros
+C 0x55C5 no se le ha llamado: solo se mueve la camara
+C 0x55CD sigue la cuenta
+C 0x55D0 otra vez desde 48
+C 0x55D3 de 32 a 48 esta parado
+C 0x55DA 4 puntos menos por paso de camara: va a la izquierda
+C 0x55DD se ha salido de la calle
+C 0x55E0 como si se pidiera bajar... y vuelve a subir
+C 0x55E8 cada cuatro, el pie
+C 0x55EF un paso
+L 0x55FE espia_parado  Se mueve en el sitio
+C 0x5602 una de cada dos veces
+C 0x5606 mira a otro lado
+L 0x5610 mueve_camara  Izquierda y derecha
+C 0x5616 derecha
+C 0x561B 22 pasos
+C 0x5626 izquierda
+L 0x562F repinta_calle  La vista y el espia
+L 0x5632 encuentro  Se ha cruzado con el centro de la ventana?
+L 0x563D cara_a_cara  Mide la distancia
+C 0x564C justo delante
+C 0x5659 Washington
+C 0x5667 su trozo aun lo tiene el: hay que darle algo
+C 0x566C ya vendia
+C 0x5672 desde ahora vende
+C 0x5679 la charla
+C 0x5681 orden 5: leer lo que dice
+C 0x568C no le queda nada
+C 0x5694 "quieres comprar..."
+C 0x5699 tira dos vueltas de la pila
+L 0x569E pide_algo  Ofrece el trozo a cambio de algo
+B 0x56B2 --- El ascensor ---
+L 0x56B2 sube_o_baja  Un paso de los 48
+C 0x56B5 hay un aviso: no se mueve
+C 0x56BA uno cada 4 cuadros
+C 0x56C4 no hay sitio
+C 0x56DB los botones estan cambiando
+C 0x56E1 ha llegado abajo
+C 0x56EE los diez primeros tapan la ventana
+C 0x56FC a los 32 cambia lo que se ve
+C 0x5700 bajo tierra
+C 0x571A los ultimos la destapan
+L 0x5726 sube  Hacia arriba
+C 0x5728 ha llegado
+C 0x572A a mirar la calle
+C 0x572F el espia, fuera de la vista
+C 0x5734 parado al principio
+C 0x573B al salir se tapa
+C 0x5749 a los 32
+C 0x574D el sitio que hay encima
+C 0x5753 su decorado
+C 0x575B y se destapa
+B 0x5769 --- Bajo tierra: marcar casillas y andar ---
+L 0x5769 conduce  Una vuelta de la conduccion
+C 0x5772 ya anda
+C 0x5780 mira a donde se le ha pedido?
+C 0x5789 solo las direcciones recien pulsadas
+C 0x578E 1, 2, 4, 8 a 0, 1, 2, 4
+C 0x5799 el rumbo que pide
+C 0x579F con casillas marcadas no se gira
+C 0x57A6 a girar
+L 0x57AA deshace  La contraria quita la ultima casilla
+C 0x57C2 sonido del panel
+L 0x57C9 marca  Una casilla mas, si hay tunel
+C 0x57D9 sale tunel por ahi?
+L 0x57DE boton_andar  Con el boton echa a andar
+C 0x57EC lo pulsado se olvida
+C 0x57F5 si hay casillas marcadas
+C 0x57FB en marcha
+C 0x5800 el motor
+C 0x5803 el sonido, a mano
+L 0x5806 anda  Si esta en marcha
+L 0x580B un_paso  Motor, satelites, velocidad y dibujo
+C 0x5815 las dos ultimas casillas: frena
+C 0x5820 con un tope
+C 0x5833 si no, acelera
+C 0x5837 hasta aqui
+C 0x584F DE = el tono
+C 0x5850 no puede pasar por 0x6F3 a 0x6FF
+C 0x5871 le falta para el cuarto fotograma
+C 0x5876 acaba en pared?
+C 0x588B hay tunel delante
+C 0x588D despacio
+C 0x5892 y pinta como llega a la pared
+L 0x58A6 se_para  Ya ha llegado
+C 0x58B6 calla el motor
+C 0x58B9 la marca, donde el robot
+L 0x58CC acaba_el_fotograma  Hasta que quede quieto en la casilla
+L 0x58DF gira  La vista da vueltas hasta el rumbo pedido
+C 0x58E2 el angulo de cada rumbo
+C 0x58FA el norte es 0 y tambien 160
+C 0x5900 por el lado mas corto
+C 0x590C 160 columnas
+C 0x5926 todavia no
+L 0x5932 en_marcha  La velocidad y lo que avanza
+C 0x5935 cambia cada 8 cuadros
+C 0x5940 segun las casillas que faltan
+C 0x5946 la velocidad que toca
+L 0x595C avanza  Fotogramas de este cuadro
+C 0x5968 32 por casilla
+C 0x5972 cada 8, un cuarto de casilla en el mapa
+C 0x5976 x 2
+C 0x5994 casilla entera
+C 0x599B una menos
+C 0x599C cuenta la casilla
+L 0x599F repinta_tunel  El fotograma que toca
+D 0x59A2 0x59A7 t_velocidad  Velocidad con 0 a 4 casillas por delante, en dieciseisavos
+D 0x59A7 0x59AF t_cuarto  X e Y de un cuarto de casilla en cada rumbo
+F 0x59A7 2
+L 0x59AF suma_velocidad  Parte entera y parte fina
+C 0x59B9 la entera
+C 0x59C1 la fina
+C 0x59C9 se lleva una
+L 0x59CF busca_objeto  El siguiente objeto que tenga el espia de este sitio
+C 0x59D0 22 objetos
+L 0x59EA nombre_en_minusculas  Deja en mayuscula solo la primera de cada palabra
+C 0x59ED el nombre y la respuesta, desde el final
+C 0x59F7 no es una letra
+C 0x5A03 la de antes tampoco: es la primera
+C 0x5A08 a minuscula
+L 0x5A10 satelites  Mira si alguno tiene debajo al robot
+C 0x5A13 hay un aviso
+C 0x5A18 pasados los cuatro controles, ya no ven
+C 0x5A1F la tregua
+C 0x5A24 baja cada 2 cuadros
+C 0x5A3E el primero
+C 0x5A45 el segundo
+L 0x5A49 visto  Salta el control
+C 0x5A51 el que toca: 0x13 a 0x16
+L 0x5A5B lo_ve  Acarreo si el satelite cubre al robot
+C 0x5A5E sube y baja
+C 0x5A64 24 puntos de alto
+C 0x5A6B y 15 de ancho
+L 0x5A71 entrega  El espia y el robot se dan las cosas
+C 0x5A74 un paso cada 8 cuadros
+C 0x5A7F los dos ruidos
+C 0x5A83 28 pasos
+L 0x5A8B fin_de_la_entrega  Tras un trato se ensena el documento
+C 0x5A92 fase 6
+L 0x5AA8 que_hay_encima  A = el sitio que queda encima del robot, o 0xFF
+C 0x5AAB nueve columnas
+C 0x5ABC cuatro filas
+C 0x5AC8 la tabla de la fila
+L 0x5AD7 busca_atras  B = el lugar de A en la tabla, hacia atras
+D 0x5ADE 0x5AE7 t_sitios_x  X de los sitios
+F 0x5ADE 9
+D 0x5AE7 0x5AEB t_sitios_y  Y de los sitios
+D 0x5AEB 0x5AF3 t_sitios_fila  Las cuatro filas
+F 0x5AEB w4
+D 0x5AF3 0x5B17 t_sitios  Que sitio hay en cada cruce
+F 0x5AF3 9
+B 0x5B17 --- Lo que se lleva encima ---
+L 0x5B17 cambia_objeto  F1: el siguiente
+L 0x5B21 otro_objeto  Da la vuelta a los 22
+C 0x5B25 22: el ultimo es "eso es todo"
+C 0x5B30 el dinero, si queda
+C 0x5B41 0xFF: lo lleva
+L 0x5B44 escribe_objeto  Su nombre, en la misma linea
+C 0x5B50 x 2
+C 0x5B65 solo en el terminal y la charla
+C 0x5B6C con 5.000 o mas
+C 0x5B70 "hasta 5000 dolares, los pone"
+L 0x5B75 letra_objeto  20 letras, con espacios detras
+C 0x5B7F ')': fin
+D 0x5BA3 0x5BB5 s_5000  El dinero, cuando hay 5.000 o mas: "hasta 5000 dolares, los pone"
+D 0x5BB5 0x5BB9 t_bit_rumbo  Bit de cada rumbo en el mapa de los tuneles
+D 0x5BB9 0x5BBD t_angulo  Angulo de cada rumbo
+D 0x5BBD 0x5BC2 t_rumbo  De tecla a rumbo
+D 0x5BC2 0x5BC7 t_contrario  De tecla a rumbo contrario
+D 0x5BC7 0x5BCF s_no  "Iie", no
+D 0x5BCF 0x5BD7 s_si  "Hai", si
+D 0x5BD7 0x5C71 t_frases  Las 77 frases de la charla
+F 0x5BD7 w4
+D 0x5C71 0x5C9D t_objetos  Los nombres de los 22 objetos
+F 0x5C71 w4
+D 0x5C9D 0x672F frases  Las frases, acabadas en 0xFF; los nombres, en ')'
+F 0x5C9D 32
+B 0x672F --- El mapa del mundo ---
+L 0x672F pinta_mapa  Relojes y 9 x 40 casillas, claras u oscuras
+C 0x6733 no hace falta
+C 0x6747 la hora
+C 0x6750 9 filas
+C 0x6758 48 medias horas
+C 0x6760 25 de luz
+C 0x6762 9: claro
+C 0x6766 1: oscuro
+C 0x676C 40 columnas
+C 0x6772 donde empieza
+C 0x6782 el mapa ya no se ve
+C 0x6790 9 filas
+C 0x6795 40 casillas
+C 0x679B la saca del banco 6
+C 0x67A4 y la pinta
+C 0x67B5 a la fila siguiente
+L 0x67C4 pinta_relojes  La hora de cada columna y sus rayas
+L 0x67D3 fila_relojes  40 letras de 4 x 8 desde la hora
+D 0x67E7 0x6847 s_horas  Las horas, dos vueltas
+D 0x6847 0x68AB s_rayas  Las rayas
+L 0x68AB letra_chica  Una cifra de 4 x 8
+C 0x68AF el espacio
+C 0x68B6 la raya
+C 0x68BC x 4
+C 0x68C6 cuatro bytes, dos lineas cada uno
+L 0x68D9 linea_chica  Cuatro puntos
+L 0x68F2 dos_puntos_chicos  Dos bits a dos puntos de color 1
+D 0x6909 0x6939 t_cifras_chicas  Espacio, raya y 0 a 9
+F 0x6909 4
+L 0x6939 cambia_hora  Solo las columnas que pasan de luz a sombra
+C 0x6940 es la misma
+C 0x6958 25 de luz
+C 0x6961 ha cambiado
+C 0x6967 40 columnas
+L 0x6972 repinta_columna  Las nueve casillas de una columna
+C 0x6987 2 bytes por casilla
+C 0x69A2 ocho lineas mas abajo
+L 0x69B8 cuenta_casilla  Una casilla andada: el rastro y los avisos que tocan
+C 0x69BE cuanto se mueve en la tabla
+C 0x69CB el norte resta
+C 0x69CF y el oeste
+C 0x69D9 resta
+C 0x69E4 su sitio en el mapa
+C 0x69EB el mapa empieza 15 filas mas abajo
+C 0x69F9 ya no se ve
+C 0x6A08 borra la raya de la casilla
+L 0x6A0E avisos_por_casillas  A las 10, a las 28 y a las 55
+C 0x6A21 ya hay un aviso
+C 0x6A2C cuatro casillas prohibidas
+C 0x6A41 "ahi no se puede entrar"
+C 0x6A4B 174 casillas
+C 0x6A4F "ha pasado del limite"
+L 0x6A53 aviso_n  El aviso de ese paso
+L 0x6A5E pon_aviso  Queda pendiente y el robot no anda
+C 0x6A6A ya se dio
+C 0x6A6E cuantos trozos hay
+C 0x6A7B con siete de verdad (y los dos de relleno)
+C 0x6A83 el mapa deja de verse
+D 0x6A89 0x6A91 t_prohibidas  Las cuatro casillas prohibidas (0xC173 + fila x 40 + columna)
+F 0x6A89 w4
+D 0x6A91 0x6A94 t_casillas_aviso  10, 28 y 55
+D 0x6A94 0x6A9A t_avisos  Sus tres avisos (0x10, 0x1C, 0x12) y los otros tres que acaban con RETURN (0x1D, 0x11, 0x1F)
+L 0x6A9A raya_casilla  Pinta en el mapa la casilla marcada
+C 0x6AA8 la casilla del mapa
+C 0x6AAE con una raya de color 1
+C 0x6AD9 y a la pantalla
+L 0x6ADC quita_casilla  Una casilla marcada menos
+C 0x6AE1 no hay
+C 0x6B0F la casilla limpia
+L 0x6B1C mueve_marca  La marca, una casilla al rumbo A
+C 0x6B2A el norte y el oeste restan
+C 0x6B39 resta
+C 0x6B49 X e Y en el mapa
+L 0x6B5E pon_casilla  Una casilla mas
+C 0x6B62 39 seguidas como mucho
+D 0x6B7B 0x6B7F t_salto_casilla  Lo que se mueve en la tabla: 40, 40, 1 y 1
+D 0x6B7F 0x6B87 t_salto_mapa  X e Y de una casilla en cada rumbo
+F 0x6B7F 2
+L 0x6B87 sitio_casilla  De fila y columna a la VRAM
+C 0x6B94 el margen
+C 0x6B98 x 8 lineas
+L 0x6B9D pinta_casilla  La de 0xC7D1, clara u oscura (C = 1)
+C 0x6BA7 ocho lineas de 4 puntos
+L 0x6BC5 oscurece  El color 5 de la casilla pasa a 0x0C
+L 0x6BD3 oscurece_dos  Dos puntos
+D 0x6C4F 0x6C5B d_partida  Mando suelto, el robot en 0xC2A5 y en (0x70, 0xCE), fase 2
+D 0x6C5B 0x6C71 t_duenos  228 cientos de dolares y de que sitio es cada objeto; el ultimo es "eso es todo"
+L 0x6BEB partida_nueva  Todo a cero y los valores de salida
+C 0x6C03 mando, robot y hora
+C 0x6C15 dinero y duenos de los objetos
+C 0x6C2D ningun objeto elegido
+C 0x6C37 no la lee nadie
+C 0x6C3A los satelites, cada uno en su esquina
+C 0x6C46 los sitios 6 y 9 no tienen trozo
+B 0x6C71 --- La portada ---
+L 0x6C71 portada  Letreros, dibujo, tres voces y tres colores que corren
+C 0x6C93 espera
+C 0x6C98 255 cuadros
+C 0x6CA3 el dibujo de la portada
+C 0x6CA9 su paleta
+C 0x6CB5 sin sprites
+C 0x6CC5 la musica
+L 0x6CC8 bucle_portada  Hasta que se pulse algo
+C 0x6CD4 cada 16 cuadros
+C 0x6CD6 los tres colores
+C 0x6CD9 la musica
+C 0x6CE0 ya se va
+C 0x6CEB nada pulsado
+C 0x6CF1 baja la musica
+L 0x6CF8 fundido  Un punto de volumen cada 16 cuadros
+L 0x6D0D fin_portada  Callada, y a empezar
+C 0x6D22 la paleta del juego
+C 0x6D26 partida nueva
+L 0x6D2C corre_colores  Enciende por turno los colores 5, 6 y 7
+C 0x6D30 tres
+C 0x6D3F encendido
+C 0x6D45 apagado
+D 0x6D55 0x6D73 t_paleta_portada  Los 15 colores
+D 0x6D73 0x6D84 s_original  "ORIGINAL GAME"
+D 0x6D84 0x6DA1 s_activision  "@ 1988 Activisition Inc.", con la errata
+D 0x6DA1 0x6DB4 s_reprogramado  "REPROGRAMMED BY"
+D 0x6DB4 0x6DD0 s_pony  "   1988 PONY CANYON INC."
+D 0x6DD0 0x6F28 m_portada  La musica: tres voces en letras, separadas por ':'
+F 0x6DD0 32
+B 0x6F28 --- La musica de la portada: notas escritas con letras ---
+L 0x6F28 toca  Reparte las tres voces de DE
+C 0x6F2F sin voz
+C 0x6F42 ':': la siguiente
+C 0x6F48 los tres tonos abiertos, sin ruido
+L 0x6F58 empieza_voces  Las tres fichas de 20 bytes
+C 0x6F72 0xFFFF: no hay
+L 0x6F85 un_cuadro_de_musica  Las tres voces; acarreo si ya no queda ninguna
+C 0x6F92 esa ha acabado
+L 0x6FB3 una_voz  Un cuadro menos de la nota; al acabar, lee la siguiente
+C 0x6FC2 sigue la nota
+C 0x6FCA su octava
+C 0x6FD1 sin alterar
+C 0x6FD6 fin
+C 0x6FD8 fin de la voz
+L 0x6FE2 orden_musical  Una letra
+C 0x6FE2 ']': otra vez
+C 0x6FE6 '*': la envolvente
+C 0x6FEA 'T': el tempo
+C 0x6FEE 'V': el volumen
+C 0x6FF2 'O': la octava
+C 0x6FF7 '+': una octava mas, solo para esta nota
+C 0x6FFC '-': una menos
+C 0x7001 '#': sostenido
+C 0x7006 '$': bemol
+C 0x700B sera una nota
+C 0x7011 su longitud
+C 0x7014 la envolvente, desde el principio
+L 0x7019 voz_acabada  Callada para siempre
+L 0x7047 vuelta_de_la_voz  Al principio de la voz
+L 0x704E orden_envolvente  Siete numeros: ataque, tope, ritmos, sostenido y final
+L 0x7066 orden_tempo  T
+L 0x706E orden_volumen  V: sin envolvente
+L 0x7080 orden_octava  O, O+ y O-
+L 0x70A0 una_octava_mas  +
+L 0x70A5 una_octava_menos  -
+L 0x70AA sostenido  #
+L 0x70B0 bemol  $
+L 0x70B6 nota  Busca la letra; acarreo si no lo es
+C 0x70B6 siete notas y la R
+C 0x70C5 0xFF: silencio
+C 0x70C9 con su alteracion
+C 0x70CD x 2
+C 0x70DC la octava
+C 0x70E4 ocho como mucho
+C 0x70ED la mitad por octava
+C 0x70F6 redondea
+L 0x7101 longitud  La de detras de la nota, o la de antes, por el tempo
+L 0x711E envolvente  Un paso de volumen
+C 0x7125 0: ataque
+C 0x7128 1: caida
+C 0x712B 2: sostenido
+C 0x712E 3: final
+L 0x7132 ataque  Sube
+C 0x713B ha llegado
+L 0x7143 caida  Baja
+L 0x7153 sostiene  Espera al final de la nota
+L 0x7165 final  Baja hasta callar
+L 0x716F empieza_nota  Por donde empieza la envolvente
+C 0x7175 silencio
+C 0x7180 no hay ataque
+C 0x7188 con su ritmo
+L 0x71D3 numero  Un numero en letras; acarreo si no hay
+C 0x71DF x 2
+C 0x71E1 x 4
+C 0x71E2 x 5
+C 0x71E3 x 10
+L 0x71EB cifra  Una cifra; acarreo si no lo es
+D 0x71F4 0x7204 t_notas  C D E F G A B R, y su sitio en la tabla
+F 0x71F4 2
+D 0x7204 0x7220 t_tonos  Los periodos de la primera octava, de do bemol a si sostenido
+F 0x7204 w7
+L 0x7220 escribe_tono  El tono HL en la voz C, o callada
+L 0x722B pon_tono  Los dos registros
+L 0x723B abre_voz  Su bit del mezclador
+L 0x7252 cierra_voz  El 0: silencio
+L 0x7266 bit_de_voz  E = 1 << C
+L 0x7271 pon_volumen  El de la envolvente, o el del fundido
+B 0x7282 --- Los efectos: cada uno, tres fichas (una por canal) ---
+L 0x7282 suena_sonar  Bajo tierra y parado, cada 256 cuadros
+C 0x728C no toca
+D 0x72A7 0x72D3 e_sonar_a  Sonar, canal A
+D 0x72D3 0x72FF e_sonar_b  Sonar, canal B
+D 0x72FF 0x732B e_sonar_c  Sonar, canal C
+L 0x732B suena_letra  El golpe de cada letra; ni el espacio, ni el salto, ni las marcas
+D 0x7354 0x7371 e_letra  Golpe de letra, canal C
+L 0x7371 suena_panel  Segun 0xC2EC: 1 el zumbido, 0 lo calla
+C 0x737B sale por el final de la rutina de antes
+D 0x73A9 0x73B7 e_panel_a  Zumbido del panel, canal A
+D 0x73B7 0x73C5 e_panel_b  Canal B
+D 0x73C5 0x73D3 e_panel_c  Canal C
+L 0x73D3 suena_motor  Los tres canales, en bucle; el tono del C lo lleva b00:7400
+C 0x73E8 el C, con ruido
+C 0x73ED el tono de salida
+C 0x73F3 y el paso
+L 0x7400 tono_motor  Lo pasa a los registros 4 y 5
+C 0x7411 entre 8
+L 0x742F calla_motor  A b00:77F5
+D 0x7432 0x7440 e_motor_a  Motor, canal A
+D 0x7440 0x744E e_motor_b  Canal B
+D 0x744E 0x745E e_motor_c  Canal C
+L 0x745E suena_aviso  Al encenderse el boton 5
+D 0x7471 0x74AC e_aviso  Aviso, canal B
+L 0x74AC suena_disparo  El laser de la prueba
+D 0x74CB 0x74F4 e_disparo_a  Disparo, canal A
+D 0x74F4 0x751D e_disparo_b  Canal B
+D 0x751D 0x7546 e_disparo_c  Canal C
+L 0x7546 suena_destapa  Al empezar a destaparse la ventana del ascensor
+L 0x761F suena_tapa  Al empezar a taparse: el mismo sonido
+D 0x756E 0x75A9 e_ascensor_a  Ascensor, canal A
+D 0x75A9 0x75E4 e_ascensor_b  Canal B
+D 0x75E4 0x761F e_ascensor_c  Canal C
+L 0x7647 suena_entrega  En los pasos 16 y 22 de la entrega
+D 0x7673 0x7696 e_entrega_a  Entrega, canal A
+D 0x7696 0x76B9 e_entrega_b  Canal B
+D 0x76B9 0x76DC e_entrega_c  Canal C
+L 0x76DC suena_paso  Un paso del espia
+D 0x76F1 0x7707 e_paso  Paso, canal A, solo ruido
+L 0x7707 suena_alarma  La del accidente, en bucle
+D 0x7726 0x775E e_alarma_a  Alarma, canal A
+D 0x775E 0x7796 e_alarma_b  Canal B
+D 0x7796 0x77CE e_alarma_c  Canal C
+L 0x77CE ruido_basura  Un pitido al azar en el canal A
+C 0x77D5 0x28 a 0x37
+C 0x77EB solo el tono de A
+L 0x77F5 calla  Todo, menos los pasos si se esta leyendo el accidente
+D 0x7830 0x7839 r_callado  Mezclador y volumenes a cero
+L 0x7839 registros_psg  Parejas registro, valor
+L 0x7845 efecto_a  El efecto de DE en el canal A
+L 0x7847 efecto_en_a  Lo mismo, con otra mascara (B)
+L 0x784C efecto_b  En el canal B
+L 0x7853 efecto_c  En el canal C
+L 0x7855 efecto_en_c  Con otra mascara
+L 0x7858 pon_efecto  Llena la ficha: numero, principio y registros de arranque
+C 0x785A numero x 10
+C 0x7864 2: recien puesta
+C 0x7867 la mascara
+C 0x786F por donde va
+C 0x7873 y a donde vuelve
+C 0x7879 lo que dura el primer paso
+C 0x787D los registros de arranque
+D 0x7881 0x8000 ceros  Relleno
+C 0x4036 dos bits: la ranura
+C 0x404C F000SSPP, como lo quiere ENASLT
+C 0x406D F000SSPP
+C 0x40AA el texto, desde el principio
+C 0x40EC azul
+C 0x40F2 verde
+C 0x40F8 rojo
+C 0x40FB el fondo
+C 0x4124 0x20: espacio
+C 0x414D para que el borrado no se pase
+C 0x4182 0x0C en adelante no
+C 0x41BA "laser desajustado"
+C 0x41C2 hay que repetir
+C 0x41D5 el texto de la hora
+C 0x41EA da la vuelta
+C 0x41F7 da la vuelta por el otro lado
+C 0x420F suena mientras se mueve
+C 0x4224 "prueba acabada con fallos"
+C 0x4228 las ordenes, otra vez
+C 0x423B seis avisos
+C 0x4258 las ordenes del rescate
+C 0x4284 el de los satelites
+C 0x428E el del mapa perdido
+C 0x429D a ratos
+C 0x42E3 en la 3 ya no hay ayuda
+C 0x42F7 nueve letras
+C 0x4315 cinco letras
+C 0x4331 cinco letras
+C 0x4383 es el nombre
+C 0x43E5 la hora ya esta puesta
+C 0x43FA fase 2: el terminal
+C 0x441B ningun texto
+C 0x444B fase 4: el mapa
+C 0x4473 los textos 5, 6 y 7
+C 0x44E4 respuesta buena y leida
+C 0x50F8 en la charla no
+C 0x5141 subir
+C 0x5146 ningun texto
+C 0x514E F2
+C 0x5181 F5
+C 0x51D6 abajo del todo
+C 0x51EF F4
+C 0x5212 F3
+C 0x5273 a la sombra?
+C 0x52F9 en plena entrega
+C 0x5305 las doce frases de "quieres comprar"
+C 0x5317 22 objetos
+C 0x5329 las frases de los objetos
+C 0x533F "faltan documentos"
+C 0x534D la del final
+C 0x5358 "tiene impresora?"
+C 0x5362 la de la impresora
+C 0x5395 las respuestas no esperan tecla
+C 0x53D7 50 cientos
+C 0x53FC la negativa de este sitio
+C 0x5422 ocho letras
+C 0x5445 "quieres comprar" de este sitio
+C 0x5457 ocho letras
+C 0x54A1 se paga
+C 0x54B8 del robot
+C 0x55A1 bajo tierra no
+C 0x55B9 cada 4 cuadros
+C 0x55DB el borde de la izquierda
+C 0x55F2 0x5F: el pie en alto
+C 0x5670 ya se ha hablado con el
+C 0x56AC orden 5: leer
+C 0x56D0 1: subir
+C 0x56D4 2: bajar
+C 0x5705 el espia, fuera
+C 0x5718 los ultimos nueve
+C 0x5822 no baja de 48
+C 0x5844 mas deprisa
+C 0x5851 el hueco que se salta
+C 0x585A justo antes
+C 0x586C los cuatro fotogramas
+C 0x589C un fotograma mas
+C 0x58A3 los cuatro
+C 0x58F8 mas alla de tres cuartos: por el otro lado
+C 0x5902 la diferencia, en la vuelta de 160
+C 0x5906 menos de media vuelta
+C 0x5910 da la vuelta
+C 0x5919 por el otro lado
+C 0x5944 cuatro o mas: a tope
+C 0x59C4 se lleva una?
+C 0x59F1 el espacio
+C 0x59F5 de la A a la Z
+C 0x5A49 el robot se queda parado
+C 0x5A66 lo que le falta en Y
+C 0x5A6D y en X
+C 0x5B2D el 0 es el dinero
+C 0x5B83 se acabo el nombre
+C 0x5B99 veinte letras
+C 0x5B9D ya hay un objeto escrito
+C 0x6752 la columna
+C 0x6900 los dos puntos encendidos
+C 0x6903 solo el de la izquierda
+C 0x6906 solo el de la derecha
+C 0x6977 una fila mas abajo
+C 0x697A nueve filas
+C 0x69CD el oeste
+C 0x6A13 tres avisos
+C 0x6A34 el robot esta en ella?
+C 0x6A61 pendiente
+C 0x6A70 doce sitios
+C 0x6A7E pendiente
+C 0x6AB0 la raya: dos puntos de color 1
+C 0x6AB4 y medio byte del otro lado
+C 0x6AB8 tres lineas
+C 0x6AE7 puede acabar en pared
+C 0x6B2D el oeste
+C 0x6B66 puede acabar en pared
+C 0x6B6B 0: calla el zumbido
+C 0x6BC8 los 16 bytes
+C 0x6BD6 el punto de la derecha es tierra?
+C 0x6BDD en gris
+C 0x6BE2 y el de la izquierda?
+C 0x6BE8 en gris
+C 0x6BF2 de 0xC2DE a 0xC372
+C 0x6C0C 0xC37F a 0xC381
+C 0x6C18 22 objetos
+C 0x6D03 cada 16 vueltas
+C 0x6D0D volumen 0
+C 0x6D38 5, 6 y 7
+C 0x6D50 los tres
+C 0x6F2D seis bytes
+C 0x6F37 tres voces
+C 0x6F5E 20 bytes por ficha
+C 0x6FA8 tres voces
+C 0x7055 siete numeros
+C 0x7060 una coma
+C 0x70B8 ocho letras
+C 0x70E8 con ocho basta
+C 0x70F3 silencio
+C 0x7182 fase 0: ataque
+C 0x7198 fase 1: caida
+C 0x71B8 fase 2: sostenido
+C 0x71BE fase 3: final
+C 0x71CA fase 4: callada
+C 0x71EC de codigo a cifra
+C 0x727B 8 + voz: el registro del volumen
+C 0x7337 el espacio
+C 0x733F la marca sonora
+C 0x7343 la semisonora
+C 0x737D 1: el zumbido
+C 0x7406 el tono es 0x18FB menos esto, entre 8
+C 0x741B el tono del canal C, byte bajo
+C 0x754A el primer paso de los ultimos
+C 0x7623 el primero de todos
+C 0x764B sale el maletin
+C 0x764F y se lo queda
+C 0x76E5 solo ruido
+C 0x77E4 a tope
+C 0x77FE "accidente"
+C 0x7808 el volumen del C a cero
+C 0x7845 tono del canal A
+C 0x784C tono del canal B
+C 0x7853 tono del canal C
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x4014 pagina_2: El cartucho tambien en 0x8000, y la ranura de la RAM
+C 0x4017 b01 arranca: Viene de b00
+C 0x401a ranura_del_cartucho: La de la pagina 1
+C 0x401d 0xC000 ranura del cartucho en la pagina 1
+C 0x4022 ENASLT
+C 0x402a ranura_de_la_ram: La de la pagina 3, que es donde esta la RAM
+C 0x402d 0xC001 ranura de la RAM en la pagina 1
+C 0x4031 RSLREG
+C 0x403c HL + A
+C 0x4040 con su acarreo
+C 0x404e RSLREG
+C 0x4059 HL + A
+C 0x405d con su acarreo
+C 0x406f 0xC307 texto o paso en curso
+C 0x4074 portada: Letreros, dibujo, tres voces y tres colores que corren
+C 0x407c 0xC307 texto o paso en curso
+C 0x4089 0xC32B espera entre letras
+C 0x4091 0xC32B espera entre letras
+C 0x4095 0xC307 texto o paso en curso
+C 0x4098 0xC307 texto o paso en curso
+C 0x40a2 0xC2EF 1: hubo un fallo en la prueba del laser
+C 0x40ad 0xC2EF 1: hubo un fallo en la prueba del laser
+C 0x40bf rojo y azul 0x07
+C 0x40c5 b01 paleta: El color D
+C 0x40d8 sin acarreo
+C 0x40e2 sin acarreo
+C 0x40ef b01 azar: Un numero al azar en L
+C 0x40f5 b01 azar: Un numero al azar en L
+C 0x40fe b01 paleta: El color D
+C 0x4106 0xC307 texto o paso en curso
+C 0x410a t_textos: Los 34 textos del terminal
+C 0x410d HL + A
+C 0x4111 con su acarreo
+C 0x4112 la direccion
+C 0x4114 de la tabla
+C 0x411a fin_del_texto: Ya esta escrito
+C 0x411d 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x4128 0xC2DF 0xFF: textos deprisa; lo ponen AUSTRALIA, TITLE y la prueba del laser
+C 0x412f 0xC2EA reloj: sube cada 4 cuadros
+C 0x413e 0xC32B espera entre letras
+C 0x4146 0xC30F letra que se pinta
+C 0x414f 0xC2F5 letras escritas
+C 0x4156 b01 escribe_letra: La letra de 0xC30F en el cursor
+C 0x4159 suena_letra: El golpe de cada letra
+C 0x415e 0xC310 la siguiente: por si es una marca sonora
+C 0x416a 0xC307 texto o paso en curso
+C 0x416f a_la_portada: Fase del terminal y texto 0x22
+C 0x4176 0xC2F6 texto al que se vuelve
+C 0x4186 0xC373 mando: un 0 en cada direccion o boton
+C 0x418c suena_disparo: El laser de la prueba
+C 0x4191 0xC32B espera entre letras
+C 0x4194 0xC307 texto o paso en curso
+C 0x419a t_blancos: X e Y de los cinco blancos del laser
+C 0x419d HL + A
+C 0x41a1 con su acarreo
+C 0x41a2 0xC2F0 mira del laser, X
+C 0x41ab 0xC2F1 mira del laser, Y
+C 0x41b4 0xC307 texto o paso en curso
+C 0x41bc 0xC307 texto o paso en curso
+C 0x41c4 0xC2EF 1: hubo un fallo en la prueba del laser
+C 0x41d2 0xC307 texto o paso en curso
+C 0x41d7 repite_prueba: 0x21
+C 0x41d9 0xC2F2 hora (0 a 47, de media en media)
+C 0x41dd 0xC373 mando: un 0 en cada direccion o boton
+C 0x41ec 0xC373 mando: un 0 en cada direccion o boton
+C 0x41fa 0xC2F2 hora (0 a 47, de media en media)
+C 0x4204 0xC373 mando: un 0 en cada direccion o boton
+C 0x4212 0xC2EC sonido del panel: 0 y 1 suenan
+C 0x4215 suena_panel: Segun 0xC2EC
+C 0x4218 0xC373 mando: un 0 en cada direccion o boton
+C 0x421d siguiente_texto: Pasa al texto que sigue
+C 0x4221 0xC307 texto o paso en curso
+C 0x4226 espera_return: Los textos que acaban con
+C 0x422a 0xC307 texto o paso en curso
+C 0x422d b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x4230 0xC314 fila del texto
+C 0x4233 0xC314 fila del texto
+C 0x4234 0xC314 fila del texto
+C 0x4235 siguiente_texto: Pasa al texto que sigue
+C 0x4238 0xC307 texto o paso en curso
+C 0x4246 respuestas: Los que esperan una respuesta
+C 0x4248 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x424e 0xC307 texto o paso en curso
+C 0x4253 vuelve_al_robot: Las casillas marcadas y no andadas se pierden
+C 0x4255 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x425a 0xC307 texto o paso en curso
+C 0x4260 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x4265 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x4268 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x426b 0xC31B casillas marcadas por andar
+C 0x426e 0xC378 casilla del robot
+C 0x4274 0xC37A X del robot en el mapa
+C 0x4277 0xC37B X de la marca
+C 0x427a 0xC37C Y del robot en el mapa
+C 0x427d 0xC37D Y de la marca
+C 0x4280 0xC307 texto o paso en curso
+C 0x428a 0xC2E7 0xFF: satelites a la vista
+C 0x4294 0xC370 0xFF: el mapa ya no se ve
+C 0x42a2 al_panel: Pinta el panel y deja el robot parado
+C 0x42a5 0xC307 texto o paso en curso
+C 0x42ac 0xC2F6 texto al que se vuelve
+C 0x42af 0xC307 texto o paso en curso
+C 0x42b5 0xC2F5 letras escritas
+C 0x42b8 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x42bc 0xC307 texto o paso en curso
+C 0x42c3 a_la_portada: Fase del terminal y texto 0x22
+C 0x42c6 0xC307 texto o paso en curso
+C 0x42d1 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x42d5 0: nada que hacer
+C 0x42d6 RETURN o boton
+C 0x42db 0xC307 texto o paso en curso
+C 0x42e0 siguiente_texto: Pasa al texto que sigue
+C 0x42e5 mira_claves: Las tres palabras que entiende la entrada
+C 0x42e7 0xC349 lo que se escribe
+C 0x42ec mira_claves: Las tres palabras que entiende la entrada
+C 0x42f0 0xC307 texto o paso en curso
+C 0x42f3 siguiente_texto: Pasa al texto que sigue
+C 0x42f9 s_claves: "AUSTRALIA", "TITLE" y "ONNIJ"
+C 0x430a 0xC2DF 0xFF: textos deprisa; lo ponen AUSTRALIA, TITLE y la prueba del laser
+C 0x430f 0xC307 texto o paso en curso
+C 0x4312 al_mapa: El texto 0x0D
+C 0x4328 0xC2DF 0xFF: textos deprisa; lo ponen AUSTRALIA, TITLE y la prueba del laser
+C 0x432b a_la_portada: Fase del terminal y texto 0x22
+C 0x432e al_mapa: El texto 0x0D
+C 0x4344 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0x4347 al_mapa: El texto 0x0D
+C 0x435e 0xC307 texto o paso en curso
+C 0x4361 0xC307 texto o paso en curso
+C 0x4366 0xC307 texto o paso en curso
+C 0x4367 siguiente_texto: Pasa al texto que sigue
+C 0x436e 0xC2F5 letras escritas
+C 0x4374 0xC349 lo que se escribe
+C 0x4377 HL + A
+C 0x437b con su acarreo
+C 0x437c 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x4387 0xC2F5 letras escritas
+C 0x438a 0xC331 nombre del jugador
+C 0x438d HL + A
+C 0x4391 con su acarreo
+C 0x4392 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x4396 0xC2F5 letras escritas
+C 0x439a 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x439d 0xC30F letra que se pinta
+C 0x43a1 0xC310 la siguiente: por si es una marca sonora
+C 0x43ad 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x43b2 0xC2F5 letras escritas
+C 0x43b7 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x43ba 0xC307 texto o paso en curso
+C 0x43bd 0xC307 texto o paso en curso
+C 0x43be 0xC307 texto o paso en curso
+C 0x43c3 nuevas_noticias: Detras de la hora se sale al panel, con el primer texto en el mapa
+C 0x43c7 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x43ca b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x43cd b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x43d0 0xC314 fila del texto
+C 0x43d3 0xC314 fila del texto
+C 0x43d4 0xC314 fila del texto
+C 0x43d7 0xC375 0xFF: falta pintar la mira
+C 0x43dc 0xC2F0 mira del laser, X
+C 0x43e1 0xC2F1 mira del laser, Y
+C 0x43e7 al_mapa: El texto 0x0D
+C 0x43eb 0xC307 texto o paso en curso
+C 0x43f0 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x43f3 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x43f7 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x43fc 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x4404 0xC2F5 letras escritas
+C 0x440a 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x440f 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x4414 0xC37F protector de la pantalla
+C 0x4418 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x441d 0xC307 texto o paso en curso
+C 0x4420 calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0x4423 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x4428 b01 saca_dibujo: El dibujo A
+C 0x442b pinta_mapa: Relojes y 9 x 40 casillas, claras u oscuras
+C 0x442e b01 pinta_panel: El panel entero y las cuatro flechas
+C 0x4431 b01 pinta_mandos: Botones, piloto y barra PW
+C 0x4434 b01 deja_vista: Decorado del sitio y fase del panel
+C 0x4437 b01 pinta_vista: Lo que se ve por la ventana
+C 0x443b 0xC37F protector de la pantalla
+C 0x443e 0xC2F7 espera
+C 0x4443 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x4447 RETURN o boton
+C 0x4449 textos_laser: Del 5 al 7 el texto baja dos filas
+C 0x444d 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x4452 0xC37F protector de la pantalla
+C 0x4455 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x445a b01 saca_dibujo: El dibujo A
+C 0x445d pinta_mapa: Relojes y 9 x 40 casillas, claras u oscuras
+C 0x4461 0xC2F5 letras escritas
+C 0x4466 0xC313 columna del texto
+C 0x4469 0xC314 fila del texto
+C 0x446c 0xC37F protector de la pantalla
+C 0x4470 0xC307 texto o paso en curso
+C 0x4477 control_de_seguridad: 0x14 a 0x17
+C 0x4479 b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x447c 0xC314 fila del texto
+C 0x447f 0xC314 fila del texto
+C 0x4480 0xC314 fila del texto
+C 0x4481 0xC307 texto o paso en curso
+C 0x4488 control_pasado: Los satelites dan una tregua
+C 0x448c t_letras_respuesta: Sus letras, menos una
+C 0x448f HL + A
+C 0x4493 con su acarreo
+C 0x4498 t_respuestas: Donde esta cada respuesta
+C 0x449b HL + A
+C 0x449f con su acarreo
+C 0x44a0 DE = la palabra
+C 0x44a3 0xC349 lo que se escribe
+C 0x44a8 respuesta_mala: Uno mas
+C 0x44af 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x44b2 0xC320 fallos en este control
+C 0x44b7 0xC307 texto o paso en curso
+C 0x44bd 0xC320 fallos en este control
+C 0x44c0 0xC320 fallos en este control
+C 0x44c1 0xC320 fallos en este control
+C 0x44c8 0xC307 texto o paso en curso
+C 0x44cd 0xC307 texto o paso en curso
+C 0x44d1 0xC307 texto o paso en curso
+C 0x44d2 0xC2F6 texto al que se vuelve
+C 0x44da 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x44dd 0xC2F5 letras escritas
+C 0x44e1 0xC307 texto o paso en curso
+C 0x44e7 0xC31F controles de seguridad pasados
+C 0x44ea 0xC31F controles de seguridad pasados
+C 0x44ed 0xC2E8 tregua de los satelites
+C 0x44f0 avisos: Que pasa al leer cada aviso
+C 0x44f5 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x44f8 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x44fd 0xC307 texto o paso en curso
+C 0x4503 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x50aa 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x50af b01 pinta_mandos: Botones, piloto y barra PW
+C 0x50b2 0xC315 0x80: el robot se mueve
+C 0x50bd conduce: Una vuelta de la conduccion
+C 0x50c0 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x50c7 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x50cc 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x50cf 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x50d0 ordenes: Que orden pide la tecla
+C 0x50d3 0xC2EA reloj: sube cada 4 cuadros
+C 0x50d8 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x50db 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x50de 0xC315 0x80: el robot se mueve
+C 0x50e1 0xC37F protector de la pantalla
+C 0x50e4 0xC37F protector de la pantalla
+C 0x50eb 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x50f5 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x50fa despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x50fd 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x510b despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x510f 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x511e orden_bajar: F2
+C 0x5120 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x5127 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x512f 0xC324 columnas de la ventana que tapa el borde
+C 0x5130 0xC31B casillas marcadas por andar
+C 0x5133 0xC31B casillas marcadas por andar
+C 0x5134 0xC315 0x80: el robot se mueve
+C 0x5137 0xC315 0x80: el robot se mueve
+C 0x513a que_hay_encima: A = el sitio que queda encima del robot, o 0xFF
+C 0x5143 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5148 0xC307 texto o paso en curso
+C 0x5150 orden_leer: F5
+C 0x5152 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x5155 0xC324 columnas de la ventana que tapa el borde
+C 0x5158 0xC324 columnas de la ventana que tapa el borde
+C 0x5159 0xC2F9 paso de la entrega
+C 0x515c 0xC2F9 paso de la entrega
+C 0x515d 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x5160 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x5164 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5167 calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0x516b 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x516e 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x5171 0xC2FA X del espia en la calle
+C 0x5174 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x517e repinta_calle: La vista y el espia
+C 0x5183 orden_conducir: RETURN
+C 0x5186 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x518d 0xC315 0x80: el robot se mueve
+C 0x5194 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x519b 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x51a0 despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x51a3 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x51a6 0xC324 columnas de la ventana que tapa el borde
+C 0x51a9 0xC324 columnas de la ventana que tapa el borde
+C 0x51aa despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x51ae 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x51b3 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x51b6 calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0x51b9 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x51bd 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x51c3 0xC307 texto o paso en curso
+C 0x51c9 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x51cd orden_llamar: F4
+C 0x51d1 orden_llamar: F4
+C 0x51d3 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x51db 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x51de pinta_mapa: Relojes y 9 x 40 casillas, claras u oscuras
+C 0x51e2 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x51e7 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x51eb orden_camara: F3
+C 0x51f1 orden_camara: F3
+C 0x51f3 0xC2F3 0x80: es de noche en el sitio
+C 0x51f6 0xC2F4 0x80: camara infrarroja puesta
+C 0x51fa orden_camara: F3
+C 0x51fd 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x5200 0xC324 columnas de la ventana que tapa el borde
+C 0x5203 0xC324 columnas de la ventana que tapa el borde
+C 0x5204 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x5207 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x520e 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5214 despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x5216 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x5219 0xC324 columnas de la ventana que tapa el borde
+C 0x521c 0xC324 columnas de la ventana que tapa el borde
+C 0x521d 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x5220 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x5221 despacha_orden: A la rutina de la orden, con vuelta a 0x5256
+C 0x5223 0xC2F3 0x80: es de noche en el sitio
+C 0x522b 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5230 0xC2F4 0x80: camara infrarroja puesta
+C 0x5237 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x523e 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x5245 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5249 t_ordenes: Conducir, subir, bajar, camara, llamar y leer
+C 0x524c HL + A
+C 0x5250 con su acarreo
+C 0x5251 la direccion
+C 0x5253 de la tabla
+C 0x5258 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x525f 0xC37A X del robot en el mapa
+C 0x5267 0xC2F2 hora (0 a 47, de media en media)
+C 0x526f vuelve a empezar
+C 0x527a 0xC2F3 0x80: es de noche en el sitio
+C 0x5298 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x529e 0xC2EA reloj: sube cada 4 cuadros
+C 0x52a3 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x52a6 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x52a8 0xC32B espera entre letras
+C 0x52b0 0xC32B espera entre letras
+C 0x52b4 0xC307 texto o paso en curso
+C 0x52b8 t_frases: Las 77 frases de la charla
+C 0x52bb HL + A
+C 0x52bf con su acarreo
+C 0x52c0 DE = la palabra
+C 0x52c3 0xC309 por donde va el texto
+C 0x52ca frase_acabada: Que toca detras
+C 0x52d0 0xC32B espera entre letras
+C 0x52d5 0xC30F letra que se pinta
+C 0x52da 0xC310 la siguiente: por si es una marca sonora
+C 0x52de 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x52e7 0xC309 por donde va el texto
+C 0x52eb 0xC309 por donde va el texto
+C 0x52ef 0xC305 0x80: hay un objeto escrito
+C 0x52f3 0xC307 texto o paso en curso
+C 0x52f6 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x52fc entrega: El espia y el robot se dan las cosas
+C 0x52ff repinta_calle: La vista y el espia
+C 0x5307 tras_el_objeto: Espera si o no
+C 0x5309 0xC306 objeto que vende el espia
+C 0x530c busca_objeto: El siguiente objeto que tenga el espia de este sitio
+C 0x5314 0xC306 objeto que vende el espia
+C 0x531d 0xC303 objeto que se ofrece
+C 0x5323 otra_frase: La frase de 0xC307, desde el principio
+C 0x532b compra_o_no: F4 si, F5 no
+C 0x5331 siguiente_objeto: El que venda detras de este
+C 0x5336 fbi_contento: RETURN pasa a la pregunta de la impresora
+C 0x533a 0xC361 trozo entregado en cada sitio (12)
+C 0x5349 otra_frase: La frase de 0xC307, desde el principio
+C 0x534f impresora: Y o N
+C 0x5351 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5354 RETURN o boton
+C 0x5356 ofrece: F1 cambia de objeto y RETURN lo da
+C 0x535b 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x535e otra_frase: La frase de 0xC307, desde el principio
+C 0x5364 ofrece: F1 cambia de objeto y RETURN lo da
+C 0x5366 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0x536a bit 7: nada que hacer
+C 0x536b 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5375 nombre_en_minusculas: Deja en mayuscula solo la primera de cada palabra
+C 0x537a 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0x537f 0xC309 por donde va el texto
+C 0x5382 0xC30A por donde va el texto (alta)
+C 0x5385 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5389 cambia_objeto: F1
+C 0x538c 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5392 0xC307 texto o paso en curso
+C 0x5398 0xC305 0x80: hay un objeto escrito
+C 0x539f 0xC303 objeto que se ofrece
+C 0x53a8 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x53b2 0xC303 objeto que se ofrece
+C 0x53b6 trato: Acepta el objeto
+C 0x53ba HL + A
+C 0x53be con su acarreo
+C 0x53bf 0xC303 objeto que se ofrece
+C 0x53c6 paga: 50 cientos
+C 0x53c8 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x53cb HL + A
+C 0x53cf con su acarreo
+C 0x53d2 da_su_trozo: Y el trozo es nuestro
+C 0x53d4 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x53d9 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x53dc 0xC361 trozo entregado en cada sitio (12)
+C 0x53df 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x53e2 HL + A
+C 0x53e6 con su acarreo
+C 0x53eb 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x53ee 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x53f3 0xC307 texto o paso en curso
+C 0x53f6 otra_frase: La frase de 0xC307, desde el principio
+C 0x53f9 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x53fe 0xC307 texto o paso en curso
+C 0x5401 otra_frase: La frase de 0xC307, desde el principio
+C 0x5404 0xC2FA X del espia en la calle
+C 0x540a 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x540e 0xC36F 0xFF: ya se ha hablado con este espia
+C 0x5411 otra_frase: La frase de 0xC307, desde el principio
+C 0x5414 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5419 compra: F4
+C 0x541c 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5427 0xC30F letra que se pinta
+C 0x542a 0xC310 la siguiente: por si es una marca sonora
+C 0x542e b01 escribe_letra: La letra de 0xC30F en el cursor
+C 0x5431 suena_letra: El golpe de cada letra
+C 0x5438 0xC306 objeto que vende el espia
+C 0x543b busca_objeto: El siguiente objeto que tenga el espia de este sitio
+C 0x5440 se_va: No tiene nada que vender
+C 0x5447 0xC307 texto o paso en curso
+C 0x544a otra_frase: La frase de 0xC307, desde el principio
+C 0x544d 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5454 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x545f 0xC30F letra que se pinta
+C 0x5462 0xC310 la siguiente: por si es una marca sonora
+C 0x5466 b01 escribe_letra: La letra de 0xC30F en el cursor
+C 0x5469 suena_letra: El golpe de cada letra
+C 0x5470 0xC303 objeto que se ofrece
+C 0x5476 HL + A
+C 0x547a con su acarreo
+C 0x547b 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x5483 0xC307 texto o paso en curso
+C 0x5486 otra_frase: La frase de 0xC307, desde el principio
+C 0x549e 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x54a2 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x54a5 0xC303 objeto que se ofrece
+C 0x54ae 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x54b1 HL + A
+C 0x54b5 con su acarreo
+C 0x54b9 0xC36F 0xFF: ya se ha hablado con este espia
+C 0x54be 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x557a 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x557f calle_sin_charla: Hay luz o camara?
+C 0x5581 cambia_objeto: F1
+C 0x5584 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5589 calle_sin_charla: Hay luz o camara?
+C 0x558c 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5591 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x5594 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x559e 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x55a5 0xC2F3 0x80: es de noche en el sitio
+C 0x55a9 anda_espia: Un paso cada 4 cuadros
+C 0x55ac 0xC2F4 0x80: camara infrarroja puesta
+C 0x55b3 encuentro: Se ha cruzado con el centro de la ventana?
+C 0x55b6 0xC2EA reloj: sube cada 4 cuadros
+C 0x55bb 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x55be 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x55c1 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x55c8 0xC2E1 paso del andar del espia
+C 0x55cb 0xC2E1 paso del andar del espia
+C 0x55d5 espia_parado: Se mueve en el sitio
+C 0x55d7 0xC2FA X del espia en la calle
+C 0x55e2 baja: Empieza a bajar
+C 0x55e5 0xC2FA X del espia en la calle
+C 0x55f5 0xC2FB Y del espia
+C 0x55f9 0xC2F8 postura del espia
+C 0x55fc mueve_camara: Izquierda y derecha
+C 0x55fe b01 azar: Un numero al azar en L
+C 0x5608 0xC2F8 postura del espia
+C 0x560d 0xC2FB Y del espia
+C 0x5610 0xC32A a donde mira la camara (0 a 22)
+C 0x5613 0xC373 mando: un 0 en cada direccion o boton
+C 0x561a 0xC32A a donde mira la camara (0 a 22)
+C 0x561d repinta_calle: La vista y el espia
+C 0x561f 0xC32A a donde mira la camara (0 a 22)
+C 0x5620 repinta_calle: La vista y el espia
+C 0x5623 0xC373 mando: un 0 en cada direccion o boton
+C 0x5628 repinta_calle: La vista y el espia
+C 0x562c repinta_calle: La vista y el espia
+C 0x562f b01 pinta_calle: La vista y, si se ha llamado, el espia
+C 0x5632 0xC2F9 paso de la entrega
+C 0x5637 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x563d 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x5642 0xC32A a donde mira la camara (0 a 22)
+C 0x5648 0xC2FA X del espia en la calle
+C 0x5650 0xC309 por donde va el texto
+C 0x5653 0xC30A por donde va el texto (alta)
+C 0x5656 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x565b pide_algo: Ofrece el trozo a cambio de algo
+C 0x565d 0xC361 trozo entregado en cada sitio (12)
+C 0x5660 HL + A
+C 0x5664 con su acarreo
+C 0x5669 0xC36F 0xFF: ya se ha hablado con este espia
+C 0x5676 0xC306 objeto que vende el espia
+C 0x567b 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x567e b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x5683 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x5686 0xC306 objeto que vende el espia
+C 0x5689 busca_objeto: El siguiente objeto que tenga el espia de este sitio
+C 0x568e se_va: No tiene nada que vender
+C 0x5691 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x5696 0xC307 texto o paso en curso
+C 0x569b b01 bucle: El bucle principal
+C 0x569e 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x56a1 0xC307 texto o paso en curso
+C 0x56a6 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x56a9 b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x56ae 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x56b2 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x56b6 bit 7: nada que hacer
+C 0x56b7 0xC2EA reloj: sube cada 4 cuadros
+C 0x56bc 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x56bf 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x56c1 que_hay_encima: A = el sitio que queda encima del robot, o 0xFF
+C 0x56c7 0xC002 sitio que hay encima del robot
+C 0x56ca 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x56cd 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x56d2 sube: Hacia arriba
+C 0x56d8 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x56e0 0xC323 altura del robot: 0x30 abajo, 0 arriba
+C 0x56e6 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0x56e9 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x56f3 0xC324 columnas de la ventana que tapa el borde
+C 0x56f6 0xC324 columnas de la ventana que tapa el borde
+C 0x56f7 suena_tapa: Al empezar a taparse
+C 0x5702 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x5707 0xC2FA X del espia en la calle
+C 0x570b 0xC32A a donde mira la camara (0 a 22)
+C 0x570e 0xC2F9 paso de la entrega
+C 0x5712 0xC303 objeto que se ofrece
+C 0x5715 b01 deja_vista: Decorado del sitio y fase del panel
+C 0x571c 0xC324 columnas de la ventana que tapa el borde
+C 0x571f 0xC324 columnas de la ventana que tapa el borde
+C 0x5720 suena_destapa: Al empezar a destaparse la ventana del ascensor
+C 0x5723 b01 pinta_vista: Lo que se ve por la ventana
+C 0x572c 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x5731 0xC2FA X del espia en la calle
+C 0x5736 0xC2E1 paso del andar del espia
+C 0x5740 0xC324 columnas de la ventana que tapa el borde
+C 0x5743 0xC324 columnas de la ventana que tapa el borde
+C 0x5744 suena_tapa: Al empezar a taparse
+C 0x5750 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x5757 0xC36F 0xFF: ya se ha hablado con este espia
+C 0x575f 0xC324 columnas de la ventana que tapa el borde
+C 0x5762 0xC324 columnas de la ventana que tapa el borde
+C 0x5763 suena_destapa: Al empezar a destaparse la ventana del ascensor
+C 0x5766 b01 pinta_vista: Lo que se ve por la ventana
+C 0x5769 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x576e 0xC315 0x80: el robot se mueve
+C 0x5775 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x5779 bit 7: nada que hacer
+C 0x577a 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x577d 0xC31A rumbo al que mira el robot
+C 0x5781 gira: La vista da vueltas hasta el rumbo pedido
+C 0x5784 0xC32F lo recien pulsado
+C 0x578b boton_andar: Con el boton echa a andar
+C 0x5791 t_rumbo: De tecla a rumbo
+C 0x5794 HL + A
+C 0x5798 con su acarreo
+C 0x579d marca: Una casilla mas, si hay tunel
+C 0x57a3 deshace: La contraria quita la ultima casilla
+C 0x57ac t_contrario: De tecla a rumbo contrario
+C 0x57af HL + A
+C 0x57b3 con su acarreo
+C 0x57b4 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x57b8 boton_andar: Con el boton echa a andar
+C 0x57bb 0xC2EE sentido del paso que se deshace
+C 0x57be quita_casilla: Una casilla marcada menos
+C 0x57c5 suena_panel: Segun 0xC2EC
+C 0x57c9 b01 casilla_marcada: HL = la casilla marcada, en el mapa de los tuneles
+C 0x57cd 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x57d0 t_bit_rumbo: Bit de cada rumbo en el mapa de los tuneles
+C 0x57d3 HL + A
+C 0x57d7 con su acarreo
+C 0x57da pon_casilla: Una casilla mas
+C 0x57de 0xC315 0x80: el robot se mueve
+C 0x57e2 anda: Si esta en marcha
+C 0x57e5 0xC32F lo recien pulsado
+C 0x57ea anda: Si esta en marcha
+C 0x57ee 0xC373 mando: un 0 en cada direccion o boton
+C 0x57f2 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x57f9 anda: Si esta en marcha
+C 0x57fd 0xC315 0x80: el robot se mueve
+C 0x5806 0xC315 0x80: el robot se mueve
+C 0x580b satelites: Mira si alguno tiene debajo al robot
+C 0x580f 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5812 0xC31B casillas marcadas por andar
+C 0x5819 0xC3E4 cuanto cambia el tono del motor
+C 0x581c 0xC3E4 cuanto cambia el tono del motor
+C 0x581d 0xC3E4 cuanto cambia el tono del motor
+C 0x5827 0xC3E2 tono del motor
+C 0x582a sin acarreo
+C 0x582d 0xC3E2 tono del motor
+C 0x583a sin acarreo
+C 0x5841 0xC3E4 cuanto cambia el tono del motor
+C 0x5845 0xC3E4 cuanto cambia el tono del motor
+C 0x5847 HL + A
+C 0x584b con su acarreo
+C 0x584c 0xC3E2 tono del motor
+C 0x585c 0xC3E2 tono del motor
+C 0x585f tono_motor: Lo pasa a los registros 4 y 5
+C 0x5862 0xC31B casillas marcadas por andar
+C 0x5866 en_marcha: La velocidad y lo que avanza
+C 0x5869 0xC325 fotograma del tunel
+C 0x586e 0xC325 fotograma del tunel
+C 0x5873 0xC327 0x80: acaba en una pared
+C 0x5877 se_para: Ya ha llegado
+C 0x587a b01 casilla_marcada: HL = la casilla marcada, en el mapa de los tuneles
+C 0x587e 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x5881 t_bit_rumbo: Bit de cada rumbo en el mapa de los tuneles
+C 0x5884 HL + A
+C 0x5888 con su acarreo
+C 0x588f 0xC317 velocidad
+C 0x5895 0xC318 fotogramas que avanza
+C 0x5898 0xC326 fotograma del choque con la pared
+C 0x589b 0xC326 fotograma del choque con la pared
+C 0x589d b01 pinta_choque: Los fotogramas de llegar a una pared
+C 0x58a0 0xC326 fotograma del choque con la pared
+C 0x58a7 0xC315 0x80: el robot se mueve
+C 0x58aa 0xC31C casillas deshechas (no se usa)
+C 0x58ad 0xC327 0x80: acaba en una pared
+C 0x58b0 0xC317 velocidad
+C 0x58b3 0xC326 fotograma del choque con la pared
+C 0x58bc 0xC376 casilla marcada en el mapa
+C 0x58bf 0xC37B X de la marca
+C 0x58c2 0xC37A X del robot en el mapa
+C 0x58c5 0xC37D Y de la marca
+C 0x58c8 0xC37C Y del robot en el mapa
+C 0x58ce 0xC317 velocidad
+C 0x58d1 suma_velocidad: Parte entera y parte fina
+C 0x58d4 0xC318 fotogramas que avanza
+C 0x58d7 0xC325 fotograma del tunel
+C 0x58da 0xC325 fotograma del tunel
+C 0x58db 0xC325 fotograma del tunel
+C 0x58dc b01 pinta_tunel: El fotograma del tunel
+C 0x58df 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x58e5 HL + A
+C 0x58e9 con su acarreo
+C 0x58ea 0xC003 angulo al que tiene que llegar el giro
+C 0x58ed 0xC32C angulo de la vista en el cruce
+C 0x58f1 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x591c b01 pinta_vista: Lo que se ve por la ventana
+C 0x591f 0xC003 angulo al que tiene que llegar el giro
+C 0x5922 0xC32C angulo de la vista en el cruce
+C 0x5927 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x592a 0xC31A rumbo al que mira el robot
+C 0x592e 0xC315 0x80: el robot se mueve
+C 0x5932 0xC2EA reloj: sube cada 4 cuadros
+C 0x5937 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x593a 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x593b avanza: Fotogramas de este cuadro
+C 0x593d 0xC31B casillas marcadas por andar
+C 0x5949 HL + A
+C 0x594d con su acarreo
+C 0x594e 0xC317 velocidad
+C 0x5954 avanza: Fotogramas de este cuadro
+C 0x5959 avanza: Fotogramas de este cuadro
+C 0x595c suma_velocidad: Parte entera y parte fina
+C 0x595f 0xC318 fotogramas que avanza
+C 0x5963 0: nada que hacer
+C 0x5964 0xC325 fotograma del tunel
+C 0x5967 0xC325 fotograma del tunel
+C 0x596a 0xC325 fotograma del tunel
+C 0x596b 0xC31B casillas marcadas por andar
+C 0x596f repinta_tunel: El fotograma que toca
+C 0x5971 0xC325 fotograma del tunel
+C 0x5974 repinta_tunel: El fotograma que toca
+C 0x597a t_cuarto: X e Y de un cuarto de casilla en cada rumbo
+C 0x597d HL + A
+C 0x5981 con su acarreo
+C 0x5982 0xC37A X del robot en el mapa
+C 0x5986 0xC37A X del robot en el mapa
+C 0x598a 0xC37C Y del robot en el mapa
+C 0x598e 0xC37C Y del robot en el mapa
+C 0x5991 0xC325 fotograma del tunel
+C 0x5996 repinta_tunel: El fotograma que toca
+C 0x5998 0xC31B casillas marcadas por andar
+C 0x599f b01 pinta_tunel: El fotograma del tunel
+C 0x59af 0xC318 fotogramas que avanza
+C 0x59b2 0xC316 parte fina del avance
+C 0x59b5 0xC317 velocidad
+C 0x59c3 0xC316 parte fina del avance
+C 0x59d3 0xC005 objeto que se mira
+C 0x59d7 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x59da HL + A
+C 0x59de con su acarreo
+C 0x59df 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0x59e4 0xC005 objeto que se mira
+C 0x59e7 busca_objeto: El siguiente objeto que tenga el espia de este sitio
+C 0x59ea 0xC348 final del nombre y de la respuesta
+C 0x5a10 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x5a14 bit 7: nada que hacer
+C 0x5a15 0xC31F controles de seguridad pasados
+C 0x5a1b 0xC2E8 tregua de los satelites
+C 0x5a21 0xC2EA reloj: sube cada 4 cuadros
+C 0x5a26 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x5a29 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x5a2b 0xC2E8 tregua de los satelites
+C 0x5a2e 0xC2E8 tregua de los satelites
+C 0x5a30 0xC37C Y del robot en el mapa
+C 0x5a34 0xC37A X del robot en el mapa
+C 0x5a38 0xC2E2 satelite 1, Y
+C 0x5a3b 0xC2E4 satelite 1, X
+C 0x5a41 visto: Salta el control
+C 0x5a4b 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x5a4e 0xC31F controles de seguridad pasados
+C 0x5a53 0xC308 aviso pendiente de leer (F5)
+C 0x5a57 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5a62 de vuelta
+C 0x5a71 0xC2EA reloj: sube cada 4 cuadros
+C 0x5a76 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x5a79 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x5a7b 0xC2F9 paso de la entrega
+C 0x5a7e 0xC2F9 paso de la entrega
+C 0x5a85 fin_de_la_entrega: Tras un trato se ensena el documento
+C 0x5a87 0xC2F8 postura del espia
+C 0x5a8b 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x5a94 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x5a97 b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x5a9b 0xC2F9 paso de la entrega
+C 0x5a9e 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5aa1 0xC2F8 postura del espia
+C 0x5aa4 0xC302 0xFF: trato hecho; 1: compra hecha
+C 0x5aa8 0xC37A X del robot en el mapa
+C 0x5ab0 busca_atras: B = el lugar de A en la tabla, hacia atras
+C 0x5ab9 0xC37C Y del robot en el mapa
+C 0x5ac1 busca_atras: B = el lugar de A en la tabla, hacia atras
+C 0x5acb HL + A
+C 0x5acf con su acarreo
+C 0x5ad0 la direccion
+C 0x5ad2 de la tabla
+C 0x5ada busca_atras: B = el lugar de A en la tabla, hacia atras
+C 0x5b17 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5b1e 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x5b21 0xC303 objeto que se ofrece
+C 0x5b2a 0xC303 objeto que se ofrece
+C 0x5b34 otro_objeto: Da la vuelta a los 22
+C 0x5b36 escribe_objeto: Su nombre, en la misma linea
+C 0x5b38 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x5b3b HL + A
+C 0x5b3f con su acarreo
+C 0x5b42 otro_objeto: Da la vuelta a los 22
+C 0x5b46 0xC313 columna del texto
+C 0x5b4a 0xC305 0x80: hay un objeto escrito
+C 0x5b4d 0xC303 objeto que se ofrece
+C 0x5b51 t_objetos: Los nombres de los 22 objetos
+C 0x5b54 HL + A
+C 0x5b58 con su acarreo
+C 0x5b59 DE = la palabra
+C 0x5b5c 0xC303 objeto que se ofrece
+C 0x5b62 0xC307 texto o paso en curso
+C 0x5b69 0xC382 lo que se lleva: [0] cientos de dolares, 0xFF en el robot, 0xFE dado
+C 0x5b75 0xC304 letra de la linea
+C 0x5b87 0xC30F letra que se pinta
+C 0x5b8b 0xC310 la siguiente: por si es una marca sonora
+C 0x5b90 b01 escribe_letra: La letra de 0xC30F en el cursor
+C 0x5b95 0xC304 letra de la linea
+C 0x5b9b letra_objeto: 20 letras, con espacios detras
+C 0x5b9f 0xC305 0x80: hay un objeto escrito
+C 0x672f 0xC2DB hay que rehacer el mapa
+C 0x6734 b01 espera_cuadro: Espera a que suba el reloj
+C 0x6738 0xC319 se borra y no se lee
+C 0x673b 0xC31C casillas deshechas (no se usa)
+C 0x673e 0xC378 casilla del robot
+C 0x6741 0xC376 casilla marcada en el mapa
+C 0x6744 0xC2DC lo ultimo que se pinto: si es el documento, no se repite
+C 0x674a 0xC006 hora con la que esta pintado el mapa
+C 0x674d 0xC00B mapa de dia y noche, 9 x 40
+C 0x6754 0xC2F2 hora (0 a 47, de media en media)
+C 0x675c vuelve a empezar
+C 0x675e a partir de la 13
+C 0x6775 0xC008 donde pintar la casilla (VRAM)
+C 0x6778 b01 pinta_satelites: Los dos satelites, dos sprites cada uno
+C 0x677b b01 limpia_texto: Borra la parte del texto y pone el cursor en su fila
+C 0x677e 0xC370 0xFF: el mapa ya no se ve
+C 0x6783 pinta_relojes: La hora de cada columna y sus rayas
+C 0x6787 0xC2DB hay que rehacer el mapa
+C 0x678a 0xC00B mapa de dia y noche, 9 x 40
+C 0x6792 0xC00A filas que faltan
+C 0x67a1 0xC008 donde pintar la casilla (VRAM)
+C 0x67a7 0xC008 donde pintar la casilla (VRAM)
+C 0x67b2 0xC008 donde pintar la casilla (VRAM)
+C 0x67b9 0xC008 donde pintar la casilla (VRAM)
+C 0x67bd 0xC00A filas que faltan
+C 0x67c7 s_horas: Las horas, dos vueltas
+C 0x67ca fila_relojes: 40 letras de 4 x 8 desde la hora
+C 0x67d0 s_rayas: Las rayas
+C 0x67d3 0xC2F2 hora (0 a 47, de media en media)
+C 0x67d6 DE + A
+C 0x67da con su acarreo
+C 0x67e0 letra_chica: Una cifra de 4 x 8
+C 0x68ac t_cifras_chicas: Espacio, raya y 0 a 9
+C 0x68c1 DE + A
+C 0x68c5 con su acarreo
+C 0x68cb linea_chica: Cuatro puntos
+C 0x68ce linea_chica: Cuatro puntos
+C 0x68d3 0x400 lineas atras y 2 bytes a la derecha: la letra siguiente
+C 0x68da b01 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x68dd dos_puntos_chicos: Dos bits a dos puntos de color 1
+C 0x68e0 OUT (datos del VDP), A
+C 0x68e3 dos_puntos_chicos: Dos bits a dos puntos de color 1
+C 0x68e6 OUT (datos del VDP), A
+C 0x68ea 128 bytes: la linea de abajo
+C 0x68f0 con su acarreo
+C 0x6939 0xC2F2 hora (0 a 47, de media en media)
+C 0x693c 0xC006 hora con la que esta pintado el mapa
+C 0x693f 0xC006 hora con la que esta pintado el mapa
+C 0x6941 0xC006 hora con la que esta pintado el mapa
+C 0x6943 pinta_relojes: La hora de cada columna y sus rayas
+C 0x6947 0xC00B mapa de dia y noche, 9 x 40
+C 0x694c 0xC2F2 hora (0 a 47, de media en media)
+C 0x6950 48 medias horas
+C 0x6954 vuelve a empezar
+C 0x6956 a partir de la 13
+C 0x695a claro
+C 0x695e oscuro
+C 0x696b 0xC2F2 hora (0 a 47, de media en media)
+C 0x696e 0xC006 hora con la que esta pintado el mapa
+C 0x6974 0xC007 claro u oscuro de la columna
+C 0x6988 HL + A
+C 0x698c con su acarreo
+C 0x698d 0xC008 donde pintar la casilla (VRAM)
+C 0x6995 b01 lee_casilla: Copia a 0xC7D1 la casilla HL del mapa del mundo
+C 0x6998 0xC007 claro u oscuro de la columna
+C 0x699c 0xC008 donde pintar la casilla (VRAM)
+C 0x699f pinta_casilla: La de 0xC7D1, clara u oscura
+C 0x69a6 0xC008 donde pintar la casilla (VRAM)
+C 0x69ac DE + A
+C 0x69b0 con su acarreo
+C 0x69b8 t_salto_casilla: Lo que se mueve en la tabla
+C 0x69bb 0xC31A rumbo al que mira el robot
+C 0x69c2 con su acarreo
+C 0x69c4 0xC378 casilla del robot
+C 0x69c7 0xC31A rumbo al que mira el robot
+C 0x69d2 HL + A
+C 0x69d6 con su acarreo
+C 0x69e1 0xC378 casilla del robot
+C 0x69e7 sin acarreo
+C 0x69ef sitio_casilla: De fila y columna a la VRAM
+C 0x69f2 0xC008 donde pintar la casilla (VRAM)
+C 0x69f6 0xC370 0xFF: el mapa ya no se ve
+C 0x69fa avisos_por_casillas: A las 10, a las 28 y a las 55
+C 0x69fd 0xC00B mapa de dia y noche, 9 x 40
+C 0x6a04 b01 lee_casilla: Copia a 0xC7D1 la casilla HL del mapa del mundo
+C 0x6a0b pinta_casilla: La de 0xC7D1, clara u oscura
+C 0x6a0e 0xC31E casillas andadas: a las 174 se acaba
+C 0x6a11 0xC31E casillas andadas: a las 174 se acaba
+C 0x6a12 0xC31E casillas andadas: a las 174 se acaba
+C 0x6a19 aviso_n: El aviso de ese paso
+C 0x6a1e 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x6a25 0xC378 casilla del robot
+C 0x6a29 t_prohibidas: Las cuatro casillas prohibidas
+C 0x6a3b la cuenta de lineas
+C 0x6a3d otra
+C 0x6a43 0xC307 texto o paso en curso
+C 0x6a46 pon_aviso: Queda pendiente y el robot no anda
+C 0x6a48 0xC31E casillas andadas: a las 174 se acaba
+C 0x6a51 pon_aviso: Queda pendiente y el robot no anda
+C 0x6a55 t_avisos: Sus tres avisos
+C 0x6a58 HL + A
+C 0x6a5c con su acarreo
+C 0x6a5e 0xC308 aviso pendiente de leer (F5)
+C 0x6a63 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x6a66 0xC370 0xFF: el mapa ya no se ve
+C 0x6a6b 0xC361 trozo entregado en cada sitio (12)
+C 0x6a80 0xC321 0xFF: hay un aviso y el robot no anda
+C 0x6a85 0xC308 aviso pendiente de leer (F5)
+C 0x6a9a 0xC370 0xFF: el mapa ya no se ve
+C 0x6a9e bit 7: nada que hacer
+C 0x6a9f 0xC376 casilla marcada en el mapa
+C 0x6aa2 0xC173 origen de la casilla del robot
+C 0x6aa5 sin acarreo
+C 0x6aab 0xC7D9 su mitad de abajo
+C 0x6ab6 con la otra mitad en 1
+C 0x6abc 0xC376 casilla marcada en el mapa
+C 0x6abf 0xC173 origen de la casilla del robot
+C 0x6ac2 sin acarreo
+C 0x6aca sitio_casilla: De fila y columna a la VRAM
+C 0x6acd 0xC008 donde pintar la casilla (VRAM)
+C 0x6ad1 0xC00B mapa de dia y noche, 9 x 40
+C 0x6ad6 0xC008 donde pintar la casilla (VRAM)
+C 0x6adc 0xC31B casillas marcadas por andar
+C 0x6adf 0xC31B casillas marcadas por andar
+C 0x6ae2 0xC31B casillas marcadas por andar
+C 0x6ae3 0xC31C casillas deshechas (no se usa)
+C 0x6ae6 0xC31C casillas deshechas (no se usa)
+C 0x6ae9 0xC327 0x80: acaba en una pared
+C 0x6aec 0xC370 0xFF: el mapa ya no se ve
+C 0x6af3 0xC376 casilla marcada en el mapa
+C 0x6af6 0xC173 origen de la casilla del robot
+C 0x6af9 sin acarreo
+C 0x6b01 sitio_casilla: De fila y columna a la VRAM
+C 0x6b04 0xC008 donde pintar la casilla (VRAM)
+C 0x6b08 0xC00B mapa de dia y noche, 9 x 40
+C 0x6b13 0xC008 donde pintar la casilla (VRAM)
+C 0x6b16 pinta_casilla: La de 0xC7D1, clara u oscura
+C 0x6b19 0xC2EE sentido del paso que se deshace
+C 0x6b1c t_salto_casilla: Lo que se mueve en la tabla
+C 0x6b20 HL + A
+C 0x6b24 con su acarreo
+C 0x6b26 0xC376 casilla marcada en el mapa
+C 0x6b32 HL + A
+C 0x6b36 con su acarreo
+C 0x6b41 0xC376 casilla marcada en el mapa
+C 0x6b46 t_salto_mapa: X e Y de una casilla en cada rumbo
+C 0x6b4d con su acarreo
+C 0x6b4e 0xC37B X de la marca
+C 0x6b52 0xC37B X de la marca
+C 0x6b56 0xC37D Y de la marca
+C 0x6b5a 0xC37D Y de la marca
+C 0x6b5e 0xC31B casillas marcadas por andar
+C 0x6b61 0xC31B casillas marcadas por andar
+C 0x6b65 0xC31B casillas marcadas por andar
+C 0x6b68 0xC327 0x80: acaba en una pared
+C 0x6b6c 0xC2EC sonido del panel: 0 y 1 suenan
+C 0x6b6f suena_panel: Segun 0xC2EC
+C 0x6b72 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x6b75 mueve_marca: La marca, una casilla al rumbo A
+C 0x6b78 raya_casilla: Pinta en el mapa la casilla marcada
+C 0x6b8c sin acarreo
+C 0x6ba1 oscurece: El color 5 de la casilla pasa a 0x0C
+C 0x6ba4 0xC7D1 una casilla del mapa (16 bytes)
+C 0x6baa b01 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x6baf OUT (datos del VDP), A
+C 0x6bb4 OUT (datos del VDP), A
+C 0x6bb8 128 bytes: la linea de abajo
+C 0x6bbe con su acarreo
+C 0x6bc5 0xC7D1 una casilla del mapa (16 bytes)
+C 0x6bcb oscurece_dos: Dos puntos
+C 0x6be6 las unidades
+C 0x6bec 0xC795 paso de la persiana de los botones
+C 0x6bef 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0x6bfa quedan?
+C 0x6bfd d_partida: Mando suelto, el robot en 0xC2A5 y en
+C 0x6c00 0xC373 mando: un 0 en cada direccion o boton
+C 0x6c08 0xC37F protector de la pantalla
+C 0x6c12 t_duenos: 228 cientos de dolares y de que sitio es cada objeto
+C 0x6c1d b01 limpia_todo: Pantalla vacia y cursor arriba
+C 0x6c20 b01 lee_mando: Deja en 0xC373 el mando
+C 0x6c23 b01 lee_teclas: Deja en 0xC30D la tecla recien pulsada
+C 0x6c27 0xC373 mando: un 0 en cada direccion o boton
+C 0x6c2a 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x6c2f 0xC303 objeto que se ofrece
+C 0x6c32 0xC30E se pone a 0xFF y no se lee
+C 0x6c3d 0xC2E2 satelite 1, Y
+C 0x6c43 0xC2E4 satelite 1, X
+C 0x6c48 0xC367 sitio 6: no hay nadie
+C 0x6c4b 0xC36A sitio 9: no tiene trozo
+C 0x6c72 b01 borra_pantalla: Apaga, borra la pagina y los sprites
+C 0x6c76 el rotulo de 0x6D73
+C 0x6c79 b01 texto_mudo: Rotulo
+C 0x6c7c el rotulo de 0x6D84
+C 0x6c7f b01 texto_mudo: Rotulo
+C 0x6c82 el rotulo de 0x6DA1
+C 0x6c85 b01 texto_mudo: Rotulo
+C 0x6c88 el rotulo de 0x6DB4
+C 0x6c8b b01 texto_mudo: Rotulo
+C 0x6c8f b01 enciende: Pantalla y sprites a la vista
+C 0x6c9f b01 apaga: Pantalla y sprites fuera
+C 0x6ca5 b01 saca_dibujo: El dibujo A
+C 0x6cac b01 pon_15_colores: Los colores 1 a 15 desde HL
+C 0x6caf b01 enciende: Pantalla y sprites a la vista
+C 0x6cb2 0xFFE7 RG8SAV
+C 0x6cb7 R#8
+C 0x6cba b01 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x6cbf 0xC399 volumen del final de la portada
+C 0x6cc2 m_portada: La musica
+C 0x6cc8 b01 espera_cuadro: Espera a que suba el reloj
+C 0x6ccb b01 lee_teclas: Deja en 0xC30D la tecla recien pulsada
+C 0x6cce b01 lee_mando: Deja en 0xC373 el mando
+C 0x6cd1 0xC2EA reloj: sube cada 4 cuadros
+C 0x6cdc 0xC399 volumen del final de la portada
+C 0x6ce2 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x6ce8 0xC373 mando: un 0 en cada direccion o boton
+C 0x6cef bucle_portada: Hasta que se pulse algo
+C 0x6cf3 0xC399 volumen del final de la portada
+C 0x6cf6 bucle_portada: Hasta que se pulse algo
+C 0x6cfa fin_portada: Callada, y a empezar
+C 0x6cfc 0xC399 volumen del final de la portada
+C 0x6cff 0xC39A cuenta del fundido
+C 0x6d05 0xC39A cuenta del fundido
+C 0x6d08 bucle_portada: Hasta que se pulse algo
+C 0x6d0a 0xC399 volumen del final de la portada
+C 0x6d0b bucle_portada: Hasta que se pulse algo
+C 0x6d11 WRTPSG
+C 0x6d16 WRTPSG
+C 0x6d1b WRTPSG
+C 0x6d1f b01 enciende: Pantalla y sprites a la vista
+C 0x6d29 b01 vuelve_a_empezar: Detras de la portada
+C 0x6d2c 0xC398 color que se enciende en la portada
+C 0x6d35 0xC398 color que se enciende en la portada
+C 0x6d4a b01 paleta: El color D
+C 0x6f2a 0xC39B las tres voces de la portada
+C 0x6f34 0xC39B las tres voces de la portada
+C 0x6f4c WRTPSG
+C 0x6f4f 0xC39B las tres voces de la portada
+C 0x6f52 empieza_voces: Las tres fichas de 20 bytes
+C 0x6f58 0xC3A6 ficha de la voz 1
+C 0x6f63 +0x01 por donde lee (baja)
+C 0x6f66 +0x03 principio (baja)
+C 0x6f6b +0x02 por donde lee (alta)
+C 0x6f6e +0x04 principio (alta)
+C 0x6f75 +0x00 fase de la envolvente; bit 7: callada
+C 0x6f78 +0x05 lo que dura la nota (baja)
+C 0x6f7c +0x06 lo que dura la nota (alta)
+C 0x6f87 0xC3A1 queda alguna voz
+C 0x6f8a 0xC3A6 ficha de la voz 1
+C 0x6f8f 0xC3A2 voz en curso
+C 0x6f99 0xC3A1 queda alguna voz
+C 0x6f9c una_voz: Un cuadro menos de la nota
+C 0x6fa4 0xC3A2 voz en curso
+C 0x6fac 0xC3A1 queda alguna voz
+C 0x6fb0 0: nada que hacer
+C 0x6fb3 +0x05 lo que dura la nota (baja)
+C 0x6fb6 +0x06 lo que dura la nota (alta)
+C 0x6fba +0x05 lo que dura la nota (baja)
+C 0x6fbd +0x06 lo que dura la nota (alta)
+C 0x6fc4 +0x01 por donde lee (baja)
+C 0x6fc7 +0x02 por donde lee (alta)
+C 0x6fcd 0xC3A3 octava
+C 0x6fda voz_acabada: Callada para siempre
+C 0x6fdd orden_musical: Una letra
+C 0x6fe4 vuelta_de_la_voz: Al principio de la voz
+C 0x6fe8 orden_envolvente: Siete numeros
+C 0x6fec orden_tempo: T
+C 0x6ff0 orden_volumen: V
+C 0x6ff4 orden_octava: O, O+ y O-
+C 0x6ff9 una_octava_mas: +
+C 0x6ffe una_octava_menos: -
+C 0x7003 sostenido: #
+C 0x7008 bemol: $
+C 0x700c nota: Busca la letra
+C 0x701a +0x12 tono (baja)
+C 0x701d +0x13 tono (alta)
+C 0x7020 +0x00 fase de la envolvente; bit 7: callada
+C 0x7024 +0x01 por donde lee (baja)
+C 0x7027 +0x02 por donde lee (alta)
+C 0x702a +0x12 tono (baja)
+C 0x702d +0x13 tono (alta)
+C 0x7030 0xC3A2 voz en curso
+C 0x7034 escribe_tono: El tono HL en la voz C, o callada
+C 0x7039 envolvente: Un paso de volumen
+C 0x703c 0xC3A2 voz en curso
+C 0x7040 +0x0F volumen
+C 0x7043 pon_volumen: El de la envolvente, o el del fundido
+C 0x7047 +0x03 principio (baja)
+C 0x704a +0x04 principio (alta)
+C 0x7057 numero: Un numero en letras
+C 0x7066 numero: Un numero en letras
+C 0x706a 0xC3A5 tempo
+C 0x706e numero: Un numero en letras
+C 0x7072 +0x0C volumen sostenido
+C 0x7076 +0x0A ritmo del ataque
+C 0x7079 +0x0B ritmo de la caida
+C 0x707c +0x0E cuando empieza el final
+C 0x7089 numero: Un numero en letras
+C 0x7095 +0x10 octava
+C 0x7099 +0x10 octava
+C 0x709c 0xC3A3 octava
+C 0x70a0 0xC3A3 octava
+C 0x70a3 0xC3A3 octava
+C 0x70a5 0xC3A3 octava
+C 0x70a8 0xC3A3 octava
+C 0x70ac 0xC3A4 sostenido o bemol
+C 0x70b2 0xC3A4 sostenido o bemol
+C 0x70ce t_tonos: Los periodos de la primera octava, de do bemol a si sostenido
+C 0x70d5 la direccion
+C 0x70d7 de la tabla
+C 0x70d9 0xC3A3 octava
+C 0x70f9 +0x12 tono (baja)
+C 0x70fc +0x13 tono (alta)
+C 0x7101 numero: Un numero en letras
+C 0x7106 +0x11 longitud por defecto
+C 0x7109 +0x11 longitud por defecto
+C 0x710c 0xC3A5 tempo
+C 0x7117 +0x05 lo que dura la nota (baja)
+C 0x711a +0x06 lo que dura la nota (alta)
+C 0x711e +0x07 cuadros del paso
+C 0x7122 +0x00 fase de la envolvente; bit 7: callada
+C 0x7126 ataque: Sube
+C 0x7129 caida: Baja
+C 0x712c sostiene: Espera al final de la nota
+C 0x712f final: Baja hasta callar
+C 0x7132 +0x0F volumen
+C 0x7135 +0x0F volumen
+C 0x7138 +0x09 volumen del ataque
+C 0x713d +0x0A ritmo del ataque
+C 0x7143 +0x0F volumen
+C 0x7146 +0x0C volumen sostenido
+C 0x7149 +0x0F volumen
+C 0x714e +0x0B ritmo de la caida
+C 0x7153 +0x06 lo que dura la nota (alta)
+C 0x7159 +0x0E cuando empieza el final
+C 0x715c +0x05 lo que dura la nota (baja)
+C 0x7165 +0x0F volumen
+C 0x716a +0x0D ritmo del final
+C 0x716f +0x12 tono (baja)
+C 0x7172 +0x13 tono (alta)
+C 0x7177 +0x08 volumen de salida
+C 0x717a +0x0F volumen
+C 0x717d +0x09 volumen del ataque
+C 0x7184 +0x0A ritmo del ataque
+C 0x718a +0x09 volumen del ataque
+C 0x718d +0x0F volumen
+C 0x7190 +0x0C volumen sostenido
+C 0x7193 +0x0F volumen
+C 0x719a +0x0B ritmo de la caida
+C 0x71a0 +0x0C volumen sostenido
+C 0x71a3 +0x0F volumen
+C 0x71a6 +0x0F volumen
+C 0x71ac +0x06 lo que dura la nota (alta)
+C 0x71b2 +0x05 lo que dura la nota (baja)
+C 0x71b5 +0x0E cuando empieza el final
+C 0x71c0 +0x0D ritmo del final
+C 0x71c6 +0x0F volumen
+C 0x71cc +0x00 fase de la envolvente; bit 7: callada
+C 0x71cf +0x07 cuadros del paso
+C 0x71d3 cifra: Una cifra
+C 0x71d9 cifra: Una cifra
+C 0x7222 cierra_voz: El 0
+C 0x7224 pon_tono: Los dos registros
+C 0x7227 abre_voz: Su bit del mezclador
+C 0x7230 WRTPSG
+C 0x7235 WRTPSG
+C 0x723d bit_de_voz: E = 1 << C
+C 0x7245 RDPSG
+C 0x724c WRTPSG
+C 0x7254 bit_de_voz: E = 1 << C
+C 0x7259 RDPSG
+C 0x7260 WRTPSG
+C 0x726a 0: nada que hacer
+C 0x7273 0xC399 volumen del final de la portada
+C 0x727d WRTPSG
+C 0x7282 guarda los registros
+C 0x7288 0xC2EA reloj: sube cada 4 cuadros
+C 0x728e el efecto de 0x72A7
+C 0x7291 efecto_a: El efecto de DE en el canal A
+C 0x7294 el efecto de 0x72D3
+C 0x7297 efecto_b: En el canal B
+C 0x729a el efecto de 0x72FF
+C 0x729d efecto_c: En el canal C
+C 0x72a0 los registros de antes
+C 0x732b guarda los registros
+C 0x7331 0xC30F letra que se pinta
+C 0x733b RETURN o boton
+C 0x7347 el efecto de 0x7354
+C 0x734a efecto_c: En el canal C
+C 0x734d los registros de antes
+C 0x7371 guarda los registros
+C 0x7377 0xC2EC sonido del panel: 0 y 1 suenan
+C 0x7381 el efecto de 0x73A9
+C 0x7384 efecto_a: El efecto de DE en el canal A
+C 0x7387 el efecto de 0x73B7
+C 0x738a efecto_b: En el canal B
+C 0x738d el efecto de 0x73C5
+C 0x7390 efecto_c: En el canal C
+C 0x7393 los registros de antes
+C 0x739a la lista de 0x7830
+C 0x739e registros_psg: Parejas registro, valor
+C 0x73a2 los registros de antes
+C 0x73d3 guarda los registros
+C 0x73d9 el efecto de 0x7432
+C 0x73dc efecto_a: El efecto de DE en el canal A
+C 0x73df el efecto de 0x7440
+C 0x73e2 efecto_b: En el canal B
+C 0x73e5 el efecto de 0x744E
+C 0x73ea efecto_en_c: Con otra mascara
+C 0x73f0 0xC3E2 tono del motor
+C 0x73f6 0xC3E4 cuanto cambia el tono del motor
+C 0x73f9 los registros de antes
+C 0x7400 guarda los registros
+C 0x7409 0xC3E2 tono del motor
+C 0x740d sin acarreo
+C 0x741e WRTPSG
+C 0x7425 WRTPSG
+C 0x7428 los registros de antes
+C 0x742f calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0x745e guarda los registros
+C 0x7464 el efecto de 0x7471
+C 0x7467 efecto_b: En el canal B
+C 0x746a los registros de antes
+C 0x74ac guarda los registros
+C 0x74b2 el efecto de 0x74CB
+C 0x74b5 efecto_a: El efecto de DE en el canal A
+C 0x74b8 el efecto de 0x74F4
+C 0x74bb efecto_b: En el canal B
+C 0x74be el efecto de 0x751D
+C 0x74c1 efecto_c: En el canal C
+C 0x74c4 los registros de antes
+C 0x7547 0xC324 columnas de la ventana que tapa el borde
+C 0x754e guarda los registros
+C 0x7554 el efecto de 0x756E
+C 0x7557 efecto_a: El efecto de DE en el canal A
+C 0x755a el efecto de 0x75A9
+C 0x755d efecto_b: En el canal B
+C 0x7560 el efecto de 0x75E4
+C 0x7563 efecto_c: En el canal C
+C 0x7566 los registros de antes
+C 0x7620 0xC324 columnas de la ventana que tapa el borde
+C 0x7627 guarda los registros
+C 0x762d el efecto de 0x756E
+C 0x7630 efecto_a: El efecto de DE en el canal A
+C 0x7633 el efecto de 0x75A9
+C 0x7636 efecto_b: En el canal B
+C 0x7639 el efecto de 0x75E4
+C 0x763c efecto_c: En el canal C
+C 0x763f los registros de antes
+C 0x7648 0xC2F9 paso de la entrega
+C 0x7653 guarda los registros
+C 0x7659 el efecto de 0x7673
+C 0x765c efecto_a: El efecto de DE en el canal A
+C 0x765f el efecto de 0x7696
+C 0x7662 efecto_b: En el canal B
+C 0x7665 el efecto de 0x76B9
+C 0x7668 efecto_c: En el canal C
+C 0x766b los registros de antes
+C 0x76dc guarda los registros
+C 0x76e2 el efecto de 0x76F1
+C 0x76e7 efecto_en_a: Lo mismo, con otra mascara
+C 0x76ea los registros de antes
+C 0x7707 guarda los registros
+C 0x770d el efecto de 0x7726
+C 0x7710 efecto_a: El efecto de DE en el canal A
+C 0x7713 el efecto de 0x775E
+C 0x7716 efecto_b: En el canal B
+C 0x7719 el efecto de 0x7796
+C 0x771c efecto_c: En el canal C
+C 0x771f los registros de antes
+C 0x77d0 b01 azar: Un numero al azar en L
+C 0x77da WRTPSG
+C 0x77e1 WRTPSG
+C 0x77e8 WRTPSG
+C 0x77ef WRTPSG
+C 0x77f5 guarda los registros
+C 0x77fb 0xC307 texto o paso en curso
+C 0x7802 0xC4B2 ficha 6 del canal A: los pasos
+C 0x780c WRTPSG
+C 0x7810 0xC55C ficha 3 del canal C
+C 0x7815 0xC476 efectos del canal A (10 fichas)
+C 0x7820 quedan?
+C 0x7823 la lista de 0x7830
+C 0x7826 registros_psg: Parejas registro, valor
+C 0x7829 los registros de antes
+C 0x7840 WRTPSG
+C 0x7843 registros_psg: Parejas registro, valor
+C 0x7847 0xC476 efectos del canal A (10 fichas)
+C 0x784a pon_efecto: Llena la ficha
+C 0x784e 0xC4DA efectos del canal B (10 fichas)
+C 0x7851 pon_efecto: Llena la ficha
+C 0x7855 0xC53E efectos del canal C (10 fichas)
+C 0x785f HL + A
+C 0x7863 con su acarreo

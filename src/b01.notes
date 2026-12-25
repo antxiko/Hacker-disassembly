@@ -1,0 +1,2142 @@
+B 0x8000 ===== BANCO 1: siempre en 0x8000. Arranque, bucle principal, interrupcion, VDP, sonido, sprites, ventana, documento y noticia =====
+D 0x8000 0x8003 nada  Tres ceros antes de la entrada
+L 0x8003 arranca  Viene de b00:4017: prepara la maquina y entra en el bucle
+C 0x8009 fase 2: el terminal
+C 0x8014 texto 0x22: la portada
+L 0x8019 vuelve_a_empezar  Detras de la portada (b00:6D29): panel, botones y bucle
+C 0x8019 la pila, justo debajo de la RAM de la BIOS
+C 0x8026 panel del terminal
+C 0x802B botones apagados
+L 0x8033 bucle  El bucle principal: no espera al cuadro, da vueltas
+C 0x8036 0 en la primera vuelta despues de cada cuadro
+C 0x8037 las demas vueltas no tocan sprites ni sonido
+C 0x8040 con el motor en marcha lo lleva b00:5803
+L 0x804E una_vuelta  Reparte segun la fase
+C 0x8052 a la noticia del final
+C 0x8055 falta la mira del laser?
+C 0x8067 no es el documento
+C 0x806C para dejar el documento hace falta RETURN
+C 0x8072 que se pueda volver a pintar
+C 0x8081 R#0: vuelve al SCREEN 5
+C 0x808E la paleta del juego
+C 0x80AC de vuelta a la charla con el espia
+C 0x80BE la vuelta es el calculo de dia y noche
+C 0x80C5 fases 2, 3 y 4: textos del terminal
+C 0x80C7 las demas: el panel del robot
+C 0x80D0 b00:406F escribe una letra; DE es el desplazamiento
+B 0x80D8 --- La interrupcion: cuatro por cuadro, en las lineas 0, 50, 100 y 150 (R#19) ---
+L 0x80D8 cuarto_de_cuadro  Hace el turno que toca y prepara la linea del siguiente
+C 0x80D8 la vuelta de los cuatro turnos
+C 0x80E0 con la noticia en pantalla solo cuenta el tiempo
+C 0x80E5 y se queda siempre en el turno 3
+C 0x80EF de cada cuatro interrupciones, una
+C 0x80F1 sigue contando el reloj
+C 0x8105 a b01:8106
+D 0x8106 0x810E t_turnos  Los cuatro turnos: cursores y flechas, satelites, robot en el mapa, reloj
+L 0x810E siguiente_turno  La vuelta de los cuatro
+C 0x8113 0 a 3
+C 0x8121 R#19: la linea de la proxima interrupcion
+D 0x8128 0x812C t_lineas  Las lineas de los cuatro turnos: 0, 50, 100 y 150
+L 0x812C turno_0  Cursor, mira o flechas, segun la fase
+C 0x813C a b01:813D
+D 0x813D 0x814B t_turno_0  Que se hace en cada fase (0 a 6)
+C 0x814E el color 0, el del fondo, negro
+C 0x8158 solo en el panel y en la charla
+C 0x8167 los bits bajados son lo pulsado
+C 0x8168 arriba
+C 0x816D tope de arriba
+C 0x8173 abajo
+C 0x8175 tope de abajo
+C 0x817F izquierda
+C 0x8184 tope
+C 0x818A derecha
+C 0x818F tope
+C 0x8197 se salta el resto del cuadro: turnos 1 y 2 no hacen falta
+C 0x81A0 el cierre de sesion: cursor sin tocar la paleta
+C 0x81A7 en la portada, fondo negro; en los demas textos, azul
+L 0x81B6 turno_1  Mueve los dos satelites
+C 0x81B9 en la charla no se mueven
+C 0x81CA el primero, un punto cada 16 cuadros
+C 0x81D9 el borde del mapa
+C 0x81DD y vuelve a entrar por la izquierda
+C 0x81E3 el segundo, cada 32
+C 0x81F9 el dibujo, cada 8
+L 0x8202 turno_2  Pinta el robot y su marca en el mapa
+L 0x8208 turno_3  Teclas, protector de pantalla y reloj
+C 0x820F 0xFE: apagada a proposito, mientras se rehace la pantalla
+C 0x8216 ya estaba apagada?
+C 0x821F R#7: el borde, gris oscuro (color 11)
+C 0x822E ya estaba encendida?
+C 0x8237 R#7: el borde, negro
+C 0x8244 lo que ha cambiado desde la vuelta anterior
+C 0x8248 y esta pulsado ahora
+C 0x824C los cinco bits al reves: un 1 es recien pulsado
+C 0x825D no hay nada pulsado
+C 0x8263 una repeticion cada 8 cuadros
+C 0x8267 hace como que se habia soltado
+C 0x826F cada 256 cuadros
+C 0x8276 cada 65.536 cuadros sin tocar nada
+C 0x827B a los 262.144 (73 minutos a 60 Hz)
+C 0x827F apaga la pantalla
+L 0x8284 golpe_de_reloj  Un cuadro mas: el bucle da su vuelta larga
+C 0x8284 la proxima vuelta del bucle la dejara en 0
+L 0x828E pon_interrupcion  Se cuelga de H.KEYI y pasa a interrupciones de linea
+C 0x8292 guarda el gancho; no lo devuelve nunca
+C 0x829A un `jp`
+C 0x82A8 IE1: interrupcion de linea
+C 0x82B3 IE0 fuera: sin la del final del cuadro
+C 0x82BB R#15 = 0
+C 0x82C2 lee S#0 y borra el aviso pendiente
+C 0x82C5 R#15 = 1
+C 0x82CC y S#1, el de linea
+L 0x82D1 espera_cuadro  Espera a que suba el reloj
+C 0x82D9 todavia no?
+L 0x82DD interrupcion  La que se cuelga de H.KEYI
+C 0x82E0 R#15 = 1
+C 0x82E7 leer S#1 borra el aviso de linea
+C 0x82EA tira la vuelta al gancho
+C 0x82EB y sale por el final de la interrupcion de la BIOS, sin que lea teclas ni S#0
+L 0x82EE azar  Un numero al azar en L (y en A, su byte alto a medias)
+C 0x82F7 semilla x (0x3D00 + R)
+C 0x82FC menos 1
+L 0x8304 multiplica  HL = HL x DE, 16 bits
+C 0x830B el byte alto, si no es 0
+L 0x830F ocho_bits  Ocho pasos de la multiplicacion
+C 0x830F desplaza y mira el bit que sale
+C 0x8313 suma el multiplicando
+C 0x8314 los otros siete, desenrollados
+B 0x8338 --- El VDP ---
+L 0x8338 enciende  Pantalla y sprites a la vista
+C 0x833D R#1, bit 6
+C 0x8348 R#8, bit 1: con sprites
+L 0x8353 apaga  Pantalla y sprites fuera
+C 0x8358 R#8, bit 1: sin sprites
+C 0x8363 R#1, bit 6 a cero
+L 0x836E borra_pantalla  Apaga, borra la pagina y los sprites
+C 0x8374 212 lineas de 128 bytes
+L 0x837E vram_rellena  BC bytes de A desde la direccion HL de la VRAM
+C 0x838A uno menos
+L 0x839E vram_copia  BC bytes de HL a la direccion DE de la VRAM
+C 0x839E DE queda de origen
+C 0x83A7 uno menos
+D 0x8390 0x839E vram_lee  Codigo que no llama nadie: BC bytes de la VRAM (HL) a la RAM (DE)
+L 0x83AD paleta  El color D: rojo y azul en A, verde en E
+C 0x83AF R#16: el color
+C 0x83B9 el verde
+L 0x83BF vdp_reg  Escribe B en el registro C del VDP y guarda copia
+C 0x83C4 bit 7: es un registro
+C 0x83CA la copia de la BIOS: R#0 a R#7
+C 0x83D0 desde el 8, en 0xFFE7
+L 0x83DD vram_escribe  Prepara la VRAM para escribir en HL
+C 0x83E0 bit 6: escribir
+L 0x83E5 vram_leer  Prepara la VRAM para leer de HL
+L 0x83EB vram_direccion  R#14 y el byte bajo; en A queda el alto
+C 0x83EC los dos bits altos
+C 0x83F1 R#14
+C 0x83FC los seis bajos del byte alto
+L 0x8400 prepara  Escribe en la RAM las cinco rutinas de puertos, pone el modo y los registros
+C 0x8400 0xC9, un `ret`
+C 0x8402 los puertos del VDP que da la BIOS en 0x0006 y 0x0007
+C 0x8406 0xD3: `out (n),a`
+C 0x8409 0xF300: out (datos),a / ret
+C 0x840F el puerto siguiente
+C 0x8411 0xF306: out (control),a / ret
+C 0x8419 0xF309: out (paleta),a / ret
+C 0x841F 0xDB: `in a,(n)`
+C 0x8422 0xF303: in a,(datos) / ret
+C 0x842A 0xF30C: in a,(estado) / ret
+C 0x8430 borra las 30 fichas de los efectos
+C 0x8436 a cero
+C 0x843E SCREEN 5
+C 0x8443 paginas 0
+C 0x844A de la SUB-ROM: 0x013D, BIGFIL
+C 0x844E con lo que haya en los registros
+C 0x8459 borde negro
+C 0x8463 R#8, bit 5: el color 0 es un color
+C 0x8471 R#9, bit 7: 212 lineas
+C 0x8479 R#18: ajuste de la imagen, 0x1D
+C 0x8483 R#1, bit 0: sin ampliar
+C 0x848E R#1, bit 1: sprites de 16 x 16
+C 0x8496 R#5: atributos en 0x7600 y colores en 0x7400
+C 0x849D R#11
+C 0x84A4 R#6: patrones en 0x7800
+C 0x84AB los dibujos fijos de los sprites
+L 0x84AE paleta_juego  La paleta de siempre
+L 0x84B1 pon_15_colores  Los colores 1 a 15 desde HL; el 0, negro
+C 0x84B8 el VDP pasa solo al siguiente
+C 0x84C4 hasta el 15
+D 0x84CA 0x84EA t_paleta  Un 0 de sobra y los 15 colores del juego (rojo y azul, verde)
+B 0x84EA --- Las letras ---
+L 0x84EA texto_mudo  Rotulo: direccion de la VRAM, modo y cadena acabada en 0
+C 0x84EF modo: bit 7 letra sobre fondo, bit 0 doble de alta
+C 0x84F3 DE = la VRAM
+C 0x84F5 0: fin
+L 0x84FD letra  Pinta la letra A en HL y deja HL en la siguiente
+C 0x84FE el 0 es el espacio
+C 0x8501 el juego empieza en el 0x20
+C 0x8505 y no tiene 0x80 a 0x9F
+C 0x8510 las letras
+C 0x851A letra en color 0 sobre 1, o al reves
+C 0x8529 doble de alta
+C 0x852F ocho lineas
+C 0x8536 la linea de la letra
+C 0x8537 dos puntos cada vez
+C 0x8557 la linea de abajo
+C 0x855E otra vez la misma linea: doble de alta
+C 0x857E la linea siguiente de la letra
+C 0x8589 4 bytes: 8 puntos a la derecha
+L 0x8592 dos_puntos  Los dos bits altos de C, en dos puntos de color
+C 0x8593 gasta dos
+C 0x859E 00: fondo y fondo
+C 0x85A7 01
+C 0x85AF 10; el 11 sale tal cual
+B 0x85B2 --- Teclado y mandos ---
+L 0x85B2 lee_teclas  Deja en 0xC30D la tecla recien pulsada: 1 a 5 = F1 a F5, 0x0D, 0x7F, o su letra
+C 0x85B9 R#15 del PSG: el puerto 1
+C 0x85C0 los botones valen por RETURN
+C 0x85C5 y el puerto 2
+C 0x85D1 fila 6: SHIFT, CTRL, GRAPH, CAPS, CODE, F1, F2, F3
+C 0x85D7 F1
+C 0x85DE F2
+C 0x85E5 F3
+C 0x85EC fila 7: F4, F5, ESC, TAB, STOP, BS, SELECT, RETURN
+C 0x85F1 F4
+C 0x85F8 F5
+C 0x85FF RETURN
+C 0x8605 BS: borrar
+C 0x860B fila 8: el espacio
+L 0x8617 busca_letra  Las filas 0 a 5, por orden
+C 0x861D nada en esta fila
+C 0x8625 seis filas
+C 0x862D cual de las ocho
+C 0x8634 fila x 8 + tecla
+C 0x863F SHIFT
+C 0x8646 la fila 6, bit 4: CODE
+C 0x864D sin nada
+C 0x865A solo pasan las cifras y las letras
+C 0x865E ni ':' a '?'
+C 0x8662 ni minusculas ni katakana: la tabla los tiene, pero no llegan
+L 0x8666 sin_tecla  No vale
+L 0x8668 tecla_en_d  Solo avisa si no es la de antes
+C 0x866C no se repite
+C 0x8675 y el protector vuelve a empezar
+D 0x8680 0x86B0 t_teclas  Filas 0 a 5 del teclado, sin nada
+D 0x86B0 0x86E0 t_teclas_shift  Con SHIFT
+D 0x86E0 0x8710 t_teclas_code  Con CODE: katakana
+F 0x8680 8
+F 0x86B0 8
+F 0x86E0 8
+L 0x8710 lee_mando  Deja en 0xC373 el mando: bits 0 a 4 a cero = arriba, abajo, izquierda, derecha, boton
+C 0x8713 puerto 1
+C 0x871A puerto 2
+C 0x8721 y si no, los cursores y el espacio
+C 0x8724 al reves: 0 es pulsado
+C 0x872A nada pulsado
+L 0x8739 lee_cursores  La fila 8, con los bits como los del mando
+C 0x8740 arriba
+C 0x8746 abajo
+C 0x874C izquierda
+C 0x8752 derecha
+C 0x8758 espacio
+L 0x8760 lee_puerto  El mando del puerto que dice E: acarreo si hay algo pulsado
+C 0x8765 R#14 del PSG
+C 0x876A 1 es pulsado
+D 0x8774 0x8D3C t_letras  185 letras de 8 x 8: ASCII desde el 0x20 y katakana desde el 0xA0, mas las sonoras
+F 0x8774 8
+B 0x8D3C --- Los dibujos comprimidos ---
+L 0x8D3C saca_dibujo  El dibujo A: de su banco a la RAM o a la VRAM
+C 0x8D42 donde esta
+C 0x8D4D su banco
+L 0x8D59 segun_dibujo  0 a 0x0C a la RAM; 0x0D, 0x0E, 0x10 y 0x11 a la VRAM; 0x0F a la pagina 1; 0x14 y 0x15, botones
+C 0x8D62 (el 0x12 y el 0x13 no se piden nunca)
+C 0x8D67 desde arriba
+C 0x8D6E el panel de la charla, desde la linea 103
+L 0x8D77 abre_en_vram  Descomprime de DE a la VRAM: n y byte repetido, o 0x80 + n y n bytes; 0 acaba
+C 0x8D7D 0: fin
+C 0x8D8B n bytes tal cual
+L 0x8D96 abre_en_ram  Lo mismo, a la RAM desde 0xD000
+C 0x8D9C 0: fin
+C 0x8DA9 n bytes tal cual
+L 0x8DB3 abre_en_pagina_1  Lo mismo, a la RAM que hay debajo del cartucho, en 0x4000
+C 0x8DB9 0: fin
+C 0x8DC5 deja ver la RAM
+C 0x8DD5 y vuelve el cartucho
+C 0x8DE6 los bytes tal cual pasan por 0xC3F6: origen y destino comparten la ventana
+C 0x8DFD de 0xC3F6 a su sitio
+L 0x8E14 saca_botones  Junta seis botones de 240 bytes en 0xCA00
+C 0x8E16 x 12: seis direcciones
+C 0x8E26 seis botones
+C 0x8E2D 240 bytes, 30 x 16 puntos
+L 0x8E3D banco_del_dibujo  B = el banco del dibujo A
+C 0x8E3D los botones, en el 6
+D 0x8E4C 0x8E5E t_banco_dibujo  El banco de los dibujos 0 a 0x11
+D 0x8E5E 0x8E82 t_donde_dibujo  Donde empieza cada uno
+F 0x8E5E w6
+D 0x8E82 0x8E9A t_botones  Dos juegos de seis botones: el del panel y el de la charla
+F 0x8E82 w6
+B 0x8E9A --- Ordenes del VDP ---
+L 0x8E9A rellena_rect  HMMV: de (H, L) a (D, E) con el byte B
+C 0x8E9C R#17 = 36
+C 0x8EA7 el puerto de los registros seguidos
+C 0x8EAB R#36 y R#37: DX
+C 0x8EAF R#38 y R#39: DY
+C 0x8EB3 el ancho, y hacia que lado
+C 0x8EBE lo mismo con el alto
+C 0x8ECA R#40 y R#41
+C 0x8ECE R#42 y R#43
+C 0x8ED4 R#44: el color
+C 0x8ED8 R#45: los sentidos
+C 0x8EDA HMMV
+L 0x8EE1 copia_en_y  YMMM: mueve filas enteras, de L a C con el alto hasta E
+C 0x8EE3 R#17 = 34
+C 0x8EF6 el alto y el sentido
+C 0x8F1B YMMM
+L 0x8F21 copia_rect  HMMM de (H, L) - (D, E) a (B, C)
+L 0x8F25 copia_rect_igual_y  HMMM, sin cambiar de altura
+C 0x8F28 R#17 = 32
+C 0x8F36 SX
+C 0x8F3A SY
+C 0x8F3E el ancho y el sentido
+C 0x8F49 el alto
+C 0x8F59 DX
+C 0x8F5D DY
+C 0x8F61 ancho
+C 0x8F65 alto
+C 0x8F6E HMMM
+L 0x8F72 espera_vdp  Hasta que acabe la orden
+C 0x8F74 R#15 = 2
+C 0x8F80 CE: sigue
+B 0x8F86 --- Los efectos de sonido: tres canales, diez fichas por canal; manda la de numero mas bajo ---
+L 0x8F86 un_cuadro_de_sonido  Elige ficha en cada canal, escribe y avanza
+L 0x8F9E elige_a  La ficha que manda en el canal A
+L 0x8FA7 elige_b  En el B
+L 0x8FB0 elige_c  En el C
+L 0x8FB7 elige  La primera ficha encendida; si ha cambiado, escribe sus registros de arranque
+C 0x8FC6 ninguna
+C 0x8FC9 su numero
+C 0x8FD0 recien puesta: siempre
+C 0x8FD6 es la misma de antes
+C 0x8FEA las que van detras se quedan en marcha, sin sonar
+C 0x8FFE registros de arranque
+L 0x9004 escribe_registros  Parejas registro, valor; acaba en 0xFF
+L 0x9010 mezclador  R#7: suma lo que abre cada canal
+C 0x9019 la mascara de A
+C 0x902D y la de B
+C 0x903B y la de C
+C 0x903D los puertos, como hacen falta
+L 0x9047 escribe_paso  El registro y valor del paso en curso de cada canal
+C 0x9052 por donde va
+C 0x9069 el de B
+C 0x907F el de C
+L 0x908B avanza_a  Avanza las diez fichas del canal A
+L 0x9093 avanza_b  Las del B
+L 0x909B avanza_c  Las del C
+L 0x90A1 avanza_canal  Todas las encendidas, suenen o no
+L 0x90B2 avanza_ficha  Un cuadro menos; al acabar, el paso siguiente
+C 0x90C2 cada paso, tres bytes: registro, valor, cuadros
+C 0x90C7 0xFF: se acaba
+C 0x90CA 0xFE: vuelve al principio
+C 0x90D4 lo que dura
+L 0x90D9 acaba_ficha  Tono y volumen del canal a cero
+C 0x90E6 8 + canal
+L 0x90F1 repite_ficha  Desde el principio
+B 0x90FE --- Los sprites ---
+L 0x90FE sprite_un_color  El sprite A en (E, D), con el dibujo B y el color C
+C 0x9100 32 como mucho
+C 0x9105 los atributos
+C 0x9110 Y
+C 0x9114 X
+C 0x9118 dibujo
+C 0x9121 ya tiene ese color?
+C 0x912F x 16: su tabla de colores
+C 0x9138 16 lineas
+L 0x9145 sprite_colores  Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9159 Y
+C 0x915D X
+C 0x9161 dibujo
+C 0x916A x 16
+C 0x917B el bit EC
+L 0x9185 quita_sprites  Los 32, fuera de la pantalla
+C 0x918D Y = 217
+C 0x91A3 y sus colores, sin saber
+L 0x91AA carga_sprites  Monta los 42 dibujos fijos con piezas de 8 x 8
+C 0x91AA la tabla de patrones
+C 0x91B0 que piezas lleva cada uno
+C 0x91D2 los 18 primeros llevan tres piezas y un hueco
+C 0x91E3 42 dibujos
+L 0x91E8 pon_pieza  La pieza A en el patron siguiente
+C 0x91F9 las piezas
+D 0x9203 0x942B t_piezas  69 piezas de 8 x 8 para los sprites fijos
+F 0x9203 8
+D 0x942B 0x94D5 t_montaje  Que piezas lleva cada dibujo: 18 de tres y 24 de cuatro; sobran 20 bytes
+F 0x942B 3
+L 0x94D5 pinta_cursor  El cursor del texto, sprite 0
+C 0x94DA no baja de la fila 23
+C 0x94E2 x 9: lo que mide una fila
+C 0x94E8 x 8
+C 0x94EC el cuadro lleno
+L 0x94F5 pinta_mira  La mira del laser, sprite 1
+C 0x94FA antes de la prueba no se ve
+C 0x9501 un cuadro si y otro no
+C 0x9509 el centro de la mira
+L 0x9519 pinta_flecha  Enciende la flecha del rumbo y apaga la de antes
+C 0x9520 ya estaba
+C 0x9523 x 3
+C 0x952C Y
+C 0x952E X
+C 0x9530 dibujo
+C 0x9539 la de antes, apagada
+C 0x9544 y la nueva, encendida
+L 0x954D copia_flecha  La flecha A, de las cuatro de HL a la VRAM
+C 0x9566 14 lineas
+C 0x956C 8 bytes: 16 puntos
+D 0x957B 0x9587 t_mano  Y, X y dibujo del puntero en cada rumbo
+F 0x957B 3
+D 0x9587 0x959F t_flechas  Las cuatro apagadas, las cuatro encendidas y su sitio en la pantalla
+F 0x9587 w4
+D 0x959F 0x991F d_flechas  Ocho flechas de 16 x 14 puntos
+F 0x959F 8
+L 0x991F pinta_robot  El robot en el mapa, sprite 19
+C 0x9922 el margen del mapa
+C 0x9937 parpadea
+C 0x993E con el mapa estropeado no se ve
+C 0x9942 ni fuera del panel
+C 0x994C color 7
+L 0x9954 pinta_marca  La casilla marcada, sprite 20
+C 0x996B la forma del tunel
+C 0x9976 0 si no se ve
+C 0x997A color 1
+L 0x9982 marca_a_ratos  Dibujo A, o ninguno si el mapa falla
+C 0x9999 estropeado a medias
+C 0x999C la mitad de las veces no
+C 0x99A1 y solo cuatro casillas de cada dieciseis
+L 0x99AB pinta_satelites  Los dos satelites, dos sprites cada uno
+C 0x99B8 fuera de la pantalla
+C 0x99CD la Y va de 0 a 127: ida y vuelta
+C 0x99D3 baja y sube
+C 0x99E2 fuera por la izquierda
+C 0x99EC cuatro dibujos
+C 0x99F9 los colores, con el bit EC
+C 0x9A0E desde el dibujo 0x5C
+C 0x9A2D el segundo, igual
+C 0x9A41 baja y sube
+C 0x9A54 sus colores
+D 0x9A9C 0x9B1C t_color_satelite  Colores de los cuatro dibujos, 32 lineas cada uno
+F 0x9A9C 16
+D 0x9B1C 0x9B1D sobra_9B1C  Un 1 suelto detras de la tabla
+B 0x9B1D --- El espia: doce sprites, recortados a la ventana ---
+L 0x9B1D pinta_espia  Cuerpo de 32 x 48 con dos planos, mas el maletin
+C 0x9B24 fuera por la derecha
+C 0x9B2C o por la izquierda
+C 0x9B30 los diez, fuera
+L 0x9B41 espia_dentro  Los pone en su sitio
+C 0x9B4D el paso de la entrega
+C 0x9B55 ida y vuelta
+C 0x9B5D el objeto, si se ve
+C 0x9B6D el contorno, color 11
+C 0x9B70 seis sprites del primer plano: 32 x 48
+C 0x9BB3 y seis del segundo, por colores
+L 0x9C03 sprite_espia  El sprite, sin que se cuele la interrupcion
+D 0x9C09 0x9C25 t_color_objeto  Colores del objeto en cada paso
+D 0x9C25 0x9C55 t_color_espia  Colores del segundo plano, 48 lineas
+F 0x9C25 16
+L 0x9C55 recorta_espia  Calcula lo que se ve y monta los 384 bytes de patrones
+C 0x9C5E andando
+C 0x9C6F cada postura sube o baja un poco
+C 0x9C80 la acera
+C 0x9C85 hasta 48 lineas
+C 0x9C8A hay que recortar por los lados?
+C 0x9C97 por la derecha
+C 0x9CA1 por la izquierda
+C 0x9CAD si no ha cambiado, no se rehace
+C 0x9CD4 cuatro columnas de mascara
+C 0x9CE5 la columna partida
+C 0x9CF2 por el otro lado, al reves
+C 0x9D08 el otro juego: piezas
+C 0x9D0D cuatro columnas
+C 0x9D18 tres pares de piezas: el primer plano
+C 0x9D35 y el segundo
+C 0x9D5E patrones 0x8C en adelante
+L 0x9D6A pieza_recortada  Una pieza de 8 x 8 con su mascara y sus lineas
+C 0x9D70 una pieza, 8 lineas
+C 0x9D88 las piezas del espia
+C 0x9D98 de ahi para abajo no se ve
+C 0x9D9D recorte de los lados
+D 0x9DAA 0x9DB2 t_mascara  Recortes de 0 a 7 puntos
+D 0x9DB2 0x9DBC t_sube_espia  Lo que sube o baja cada postura
+D 0x9DBC 0x9E1C t_posturas  Las dos posturas del espia, 48 piezas cada una (dos planos de 4 x 6)
+F 0x9DBC 12
+L 0x9E1C a_sprite  De X en HL y Y en A a X, Y y bit EC de sprite
+C 0x9E22 el mapa empieza 24 puntos dentro
+C 0x9E27 sobra: EC y 32 puntos mas
+C 0x9E31 no se ve
+L 0x9E3A a_sprite_espia  La misma cuenta, otra vez
+L 0x9E58 casilla_marcada  HL = la casilla marcada, en el mapa de los tuneles
+C 0x9E62 el mapa empieza en 0x9E40: la primera fila cae encima de este codigo y no se pisa
+D 0x9E68 0x9FA8 mapa_tuneles  Los tuneles, 8 filas de 40: bits 0 norte, 1 sur, 2 este, 3 oeste
+F 0x9E68 40
+D 0x9FA8 0x9FC8 sobra_9FA8  32 bytes detras del mapa: la primera casilla detras de la fila 8
+D 0x9FC8 0xA130 t_piezas_espia  45 piezas de 8 x 8 del espia y sus objetos
+F 0x9FC8 8
+B 0xA130 --- La ventana del robot ---
+L 0xA130 pinta_panel  El panel entero y las cuatro flechas
+C 0xA135 el panel
+C 0xA143 las cuatro, para que queden apagadas
+L 0xA16A pon_mira  El panel de la prueba del laser
+C 0xA175 el sonido del panel, callado
+L 0xA17E pinta_choque  Los fotogramas de llegar a una pared
+L 0xA189 pinta_tunel  El fotograma del tunel
+C 0xA18F cuatro, en rueda
+L 0xA194 copia_fotograma  80 x 56 puntos a la ventana
+C 0xA1A7 donde esta la ventana
+C 0xA1AA 160 bytes por linea en la RAM de la pagina 1
+C 0xA1B0 y 128 en la de 0xD000
+C 0xA1B2 56 lineas
+C 0xA1B9 40 bytes
+D 0xA1DB 0xA1ED t_fotogramas  Los cuatro del tunel y, desde el segundo, los de llegar a la pared
+F 0xA1DB w4,w5
+L 0xA1ED pinta_vista  Lo que se ve por la ventana: la calle, o el cruce
+C 0xA1F0 con el documento, nada
+C 0xA1F6 6: bajo tierra
+C 0xA1FD que tuneles salen de la casilla
+C 0xA204 mirando al este
+C 0xA20C al sur
+C 0xA215 al oeste
+C 0xA21E al norte
+C 0xA22B no hay tunel: pared
+C 0xA233 el decorado del sitio
+C 0xA236 y su dibujo en 0xD000
+C 0xA239 4 bytes por paso de camara
+C 0xA243 la ventana
+C 0xA24E 4 bytes por columna tapada
+C 0xA259 la puerta azul de MAGMA LTD, que tapa la ventana
+C 0xA260 en el banco 7
+C 0xA292 y la de la calle
+C 0xA2A1 no queda sitio
+C 0xA2A4 de noche hace falta la camara infrarroja
+C 0xA2B3 56 lineas
+C 0xA2BA de noche, negro
+L 0xA2CD vista_infrarroja  La calle con los colores cambiados
+C 0xA2D1 los dos colores del sitio
+C 0xA2EE corre el dibujo que ya esta y pinta solo la columna nueva
+L 0xA31C infrarroja_entera  Todas las columnas
+L 0xA32F infrarroja_columna  Una columna de 8 puntos
+C 0xA33A cuatro bytes a la vez
+C 0xA358 y a la VRAM
+L 0xA388 cambia_dos_puntos  Los dos puntos de A
+L 0xA39F cambia_punto  El color 1 del sitio pasa a 0x0A, el 2 a 8, el resto a 2 y el 0 se queda
+D 0xA3B2 0xA3CA t_infrarrojo  Los dos colores que resalta la camara en cada sitio
+F 0xA3B2 2
+L 0xA3CA vista_de_dia  La calle tal cual
+C 0xA3DE no se ha movido
+C 0xA3EB corre la ventana y pinta la columna nueva
+L 0xA41F de_dia_entera  Todas las columnas
+L 0xA43C columna_de_dia  Una columna de 8 puntos por 56 lineas
+L 0xA468 vista_del_cruce  La vuelta entera del cruce, 160 columnas
+C 0xA47F hay que pintarla entera
+C 0xA48E al pasar por el principio
+L 0xA51F columna_del_cruce  DE = la columna A, en la RAM de la pagina 1
+C 0xA51F de 40 en 40: las cuatro bocas son la misma
+C 0xA52E si esta cerrada, la pared
+C 0xA534 en su orilla
+L 0xA545 copia_columna  Una columna de 8 puntos, con 160 bytes por linea
+L 0xA571 corre_izquierda  La ventana, 8 puntos a la izquierda
+L 0xA57E corre_derecha  Y a la derecha
+L 0xA58B deja_vista  Decorado del sitio y fase del panel
+B 0xA59B --- La escritura en la pantalla ---
+L 0xA59B escribe_letra  La letra de 0xC30F en el cursor; entiende el salto, el borrado y las marcas sonoras
+C 0xA59E las pausas no se pintan
+C 0xA5AD 4 bytes por columna
+C 0xA5B6 en la charla, el texto va mas a la derecha
+C 0xA5BF la fila: x 0x400
+C 0xA5CA 0x7F: borrar
+C 0xA5E0 el nombre se guarda aparte
+C 0xA5FF un espacio encima
+L 0xA604 no_es_borrar  Salto de linea
+C 0xA60C la primera columna
+C 0xA613 los demas controles no
+C 0xA616 la marca sonora no se pinta: ya ha cambiado la letra
+C 0xA61F semisonora: de HA a PA
+C 0xA623 sonora: de KA a GA
+C 0xA62A la fila HA va detras
+C 0xA641 32 letras por linea
+L 0xA651 sube_texto  Si se llega abajo, sube las lineas
+C 0xA651 20 filas
+C 0xA658 con el mapa, 9
+C 0xA66D una linea arriba
+C 0xA670 en la charla, solo su recuadro
+L 0xA67C donde_sube  Los limites de lo que sube, segun la fase
+L 0xA698 pon_decorado  El decorado del sitio, si no esta ya en 0xD000
+C 0xA6A1 el 6 no tiene
+L 0xA6AF pon_choque  Los fotogramas de la pared, dibujo 1
+L 0xA6CA pon_tunel  Los del tunel, dibujo 0
+D 0xA6DE 0xA6EA pon_marca_dibujo  Codigo que no llama nadie: si 0xC790 es 0, lo deja en 0xFF y A = 4
+L 0xA6EA repon_pagina_1  Si la pagina 1 de la RAM se habia usado, saca otra vez el cruce
+B 0xA6F7 --- Los botones y las barras ---
+L 0xA6F7 pinta_mandos  Botones, piloto y barra PW
+C 0xA702 hay aviso: el boton 5 parpadea
+L 0xA712 aviso_parpadea  16 cuadros encendido y 16 apagado
+C 0xA72D ya estaba
+C 0xA738 el boton 5
+L 0xA73D que_boton  El que tiene que lucir
+C 0xA74F en la charla, la tecla pulsada
+L 0xA759 pinta_botones  Todos, o solo el que cambia
+C 0xA765 ha cambiado la fase?
+C 0xA785 la persiana
+C 0xA78B 120 pasos
+C 0xA79A primero se cierra
+C 0xA79F y en medio cambia el juego de botones
+C 0xA7A2 y luego se abre
+C 0xA7B2 los seis
+D 0xA7B7 0xA7B8 ret_suelto  Un `ret` al que no llega nadie
+L 0xA7B8 cambia_boton  Apaga el de antes y enciende el nuevo
+L 0xA7D6 pinta_boton  El boton A (1 a 5), corrido C bytes a la izquierda y con C columnas a cero a la derecha: hundido o cerrandose
+C 0xA7D9 el 0 no tiene
+C 0xA7F5 el primero, en (28, 10); cada uno, 16 lineas mas
+C 0xA7FB 16 lineas
+C 0xA80B 15 bytes
+D 0xA81E 0xA828 t_sitio_boton  Donde esta cada boton en 0xCA00
+F 0xA81E w5
+L 0xA828 cambia_juego  Los botones del panel o los de la charla
+C 0xA82F 1: la charla
+L 0xA843 pinta_piloto  La luz del panel: verde si la marca se ve en el mapa, roja si no
+C 0xA858 7 lineas
+D 0xA87D 0xA8B5 d_piloto  La luz roja y la verde, 8 x 7 puntos
+F 0xA87D 4
+L 0xA8B5 pinta_barra  La barra PW: baja una linea cada 4 casillas andadas
+C 0xA8BE x 1/4
+C 0xA8C3 43 lineas
+L 0xA8EA pinta_calle  La vista y, si se ha llamado, el espia
+C 0xA8FB su altura
+C 0xA903 4 puntos por paso de camara
+C 0xA910 x 2
+D 0xA926 0xA942 t_paso_entrega  Que dibujo toca en cada paso de la entrega
+L 0xA942 limpia_todo  Pantalla vacia y cursor arriba
+C 0xA95C texto desde el principio
+C 0xA96C se enciende si no se ha pedido apagada
+L 0xA973 limpia_texto  Borra la parte del texto y pone el cursor en su fila
+C 0xA984 con el laser, desde la linea 120
+C 0xA994 en la charla, su recuadro
+B 0xA9B1 --- El documento de Magma, por trozos ---
+L 0xA9B1 pinta_documento  En SCREEN 6 (512 puntos y 4 colores): cada trozo se pinta si 0xC361 dice que se tiene
+C 0xA9BA ya esta pintado
+C 0xA9C6 R#0: SCREEN 6
+C 0xA9D8 el fondo, gris oscuro
+C 0xA9E0 color 1, gris
+C 0xA9E7 color 2, negro
+C 0xA9EF color 3, claro
+C 0xA9F2 40 columnas
+C 0xA9FF 11 trozos, del ultimo al primero
+C 0xAA05 no se tiene
+C 0xAA09 el 9 y el 6 no existen
+C 0xAA14 ancho y columna del trozo
+C 0xAA2B hay algo a su derecha?
+C 0xAA3B el documento, en letras
+C 0xAA45 2 bytes por letra
+C 0xAA4D donde esta el borde roto
+C 0xAA53 25 lineas
+C 0xAA6D una letra
+C 0xAA7D el borde roto solo si no esta el vecino
+D 0xAAA1 0xAAB9 t_trozos  De cada trozo, ancho y columna
+F 0xAAA1 2
+L 0xAAB9 letra_documento  Una pieza de 4 x 8 puntos de 2 bits, al doble de ancho
+C 0xAAC0 las piezas
+C 0xAACE dos bytes por linea
+L 0xAAEA un_nibble  Dos puntos de C, cada uno doble: cuatro en B
+L 0xAAEF dos_bits  Saca de C un punto de 2 bits y lo mete dos veces en B
+D 0xAB06 0xADA6 d_documento  84 piezas de 4 x 8 puntos de 2 bits: letras del documento y bordes rotos
+F 0xAB06 8
+D 0xADA6 0xB18E t_documento  El documento, 25 lineas de 40
+F 0xADA6 40
+B 0xB18E --- La noticia del final ---
+L 0xB18E noticia  El periodico del dia siguiente, con el nombre del jugador
+C 0xB197 R#0: SCREEN 6
+C 0xB19F fondo negro
+C 0xB1A7 color 1, gris
+C 0xB1AF color 3, blanco
+C 0xB1BA hay nombre?
+C 0xB1C3 sin nombre, se queda el texto de siempre
+C 0xB1C5 aqui quiere meter el nombre en la noticia
+C 0xB1C8 pero escribe en la ROM: no cambia nada
+C 0xB1D0 y otra vez, sin los espacios del final
+C 0xB1E5 tambien en la ROM
+C 0xB1EF rellena hasta 17
+C 0xB200 debajo de la cabecera
+C 0xB203 el titular
+C 0xB211 la columna de la izquierda
+C 0xB214 30 letras por linea
+C 0xB21C la segunda sigue donde acaba la primera
+C 0xB227 'Y': la imprime
+C 0xB232 espera RETURN o boton
+C 0xB23D la despedida
+C 0xB248 60 cuadros
+C 0xB251 vuelve al SCREEN 5
+C 0xB262 se entro con la clave ONNIJ?
+C 0xB264 si no, se queda aqui para siempre
+C 0xB26D otra vez la portada
+D 0xB278 0xB283 s_despedida  Direccion de la VRAM y "Good-Bye."
+L 0xB283 columna_noticia  Pinta A letras por linea y 20 lineas desde DE
+C 0xB294 salto de linea
+C 0xB298 fin
+C 0xB29C 0: un hueco
+C 0xB2AB 8 lineas mas abajo
+L 0xB2B8 cabecera  La cabecera del periodico, dibujada
+C 0xB2C1 40 columnas x 5
+L 0xB2E5 abre_cabecera  0x55 y n: n ceros; 0xAA: fin
+L 0xB2FC pieza_cabecera  Una pieza de 8 x 8
+L 0xB317 byte_doble  Cada bit, dos puntos
+L 0xB320 nibble_cabecera  De cuatro bits a cuatro puntos de 2 colores
+L 0xB32E texto_noticia  Direccion y cadena acabada en 0
+L 0xB33C letra_noticia  Una letra de la noticia
+C 0xB346 las letras
+L 0xB367 byte_letra  Los dos nibbles de una linea
+L 0xB370 nibble_letra  De cuatro bits a cuatro puntos
+D 0xB37E 0xB38E t_nibble_cabecera  Color 1 y 0
+D 0xB38E 0xB39E t_nibble_letra  Color 3 y 0
+D 0xB39E 0xB78E d_cabecera  La cabecera del periodico, comprimida
+D 0xB78E 0xBA66 t_letras_noticia  91 letras de 8 x 8
+F 0xB78E 8
+D 0xBA66 0xBECA s_noticia  El texto de la noticia
+D 0xBECA 0xBEED s_titular  "COMPUTER WHIZ HELPS FBI SAVE WORLD"
+L 0xBEED imprime_pantalla  La noticia a la impresora, punto a punto
+C 0xBEED espacio entre lineas
+C 0xBEFC 52 pasadas de cuatro lineas
+C 0xBF04 en dos de ellas sobra un avance
+C 0xBF10 modo grafico, 512 bytes
+C 0xBF16 128 bytes de la VRAM
+L 0xBF3B lee_cuatro_lineas  Un byte de cada una de las cuatro lineas
+C 0xBF46 el de la primera
+C 0xBF4F el de la segunda
+C 0xBF58 el de la tercera
+C 0xBF61 el de la cuarta
+L 0xBF6A cuatro_golpes  Los cuatro puntos del byte
+L 0xBF6D dos_golpes  Entra dos veces en la de abajo
+L 0xBF70 un_golpe  Un punto de cada linea, en vertical
+C 0xBF75 dos agujas por linea
+C 0xBF7D punto encendido
+D 0xBF8A 0xBFA0 s_impresora  ESC T 12; ESC S 0512; salto de linea con cinco espacios
+L 0xBFA0 imprime  La cadena de DE, hasta el 0
+L 0xBFA9 lee_casilla  Copia a 0xC7D1 la casilla HL del mapa del mundo (banco 6)
+C 0xBFAB 40 por fila
+C 0xBFB5 fila x 640
+C 0xBFBE el mapa, en b06:6560
+C 0xBFCA 8 lineas de 2 bytes
+C 0xBFD3 80 bytes por linea
+D 0xBFE1 0xC000 sobra_BFE1  31 bytes que no lee nadie
+C 0x8065 el documento?
+C 0x8078 con la pantalla apagada
+C 0x8086 SCREEN 5
+C 0x80E3 el turno del reloj
+C 0x81A5 la portada
+C 0x81BD el turno siguiente, el 1, no hace falta
+C 0x81F3 vuelve al borde izquierdo
+C 0x821A apagada
+C 0x8232 encendida
+C 0x8249 solo lo que baja
+C 0x8258 primera pulsacion
+C 0x8295 cinco bytes
+C 0x83CE los registros 0 a 7 estan aparte
+C 0x83EF 16 KB por bloque
+C 0x8503 de 0xA0 en adelante
+C 0x8597 los dos puntos
+C 0x8612 espacio
+C 0x8666 ninguna
+C 0x8725 cinco bits
+C 0x8739 la fila 8
+C 0x8760 R#15: elige el puerto
+C 0x876B cinco bits
+C 0x8D5A a la RAM
+C 0x8D5E el cruce
+C 0x8D6A la charla
+C 0x8D96 la RAM de los decorados
+C 0x8DB3 la pagina 1
+C 0x8E23 sitio de los botones
+C 0x8EB5 bit 2: hacia la izquierda
+C 0x8EC1 bit 3: hacia arriba
+C 0x8EF7 bit 3: hacia arriba
+C 0x8F40 bit 2: hacia la izquierda
+C 0x8F4B bit 3: hacia arriba
+C 0x8FB7 diez fichas
+C 0x8FBF la siguiente
+C 0x8FCB cual es
+C 0x8FF0 en marcha
+C 0x9005 el final de la lista
+C 0x903F los puertos del PSG: A entrada, B salida
+C 0x908F los registros 0 y 1
+C 0x9097 los registros 2 y 3
+C 0x909F los registros 4 y 5
+C 0x90A1 diez fichas
+C 0x9148 32 sprites
+C 0x914D los atributos
+C 0x916E la tabla de colores
+C 0x9176 16 lineas
+C 0x918B 32 sprites
+C 0x91D4 el hueco: la pieza 0
+C 0x91EC 8 bytes por pieza
+C 0x94DC se queda en la 23
+C 0x94F5 el dibujo 4: nada
+C 0x9504 la mira
+C 0x9532 color 8, naranja
+C 0x9564 una linea mas abajo
+C 0x992D su Y
+C 0x9932 el dibujo 4: nada
+C 0x9949 el dibujo 0: el robot
+C 0x9957 el margen del mapa
+C 0x9962 su Y
+C 0x9974 0: no se ve
+C 0x9985 el dibujo 4: nada
+C 0x99A3 4 de cada 16
+C 0x99C2 el margen del mapa
+C 0x99D5 su Y
+C 0x99FC 32 lineas
+C 0x9A1A si no se ve, igual
+C 0x9A22 el dibujo siguiente
+C 0x9A30 el margen del mapa
+C 0x9A43 su Y
+C 0x9A6A 32 lineas
+C 0x9A7C desde el dibujo 0x5C
+C 0x9A90 el dibujo siguiente
+C 0x9B3C diez sprites: del 2 al 11
+C 0x9B41 a mitad de la ventana
+C 0x9B4B solo en las posturas 4 a 8
+C 0x9B51 a la vuelta, los dibujos de la ida
+C 0x9B5A el maletin
+C 0x9B7C 16 a la derecha
+C 0x9B87 16 mas abajo
+C 0x9B92 otra vez a la izquierda
+C 0x9B9D 16 mas abajo
+C 0x9BA8 a la derecha
+C 0x9BC5 16 mas abajo
+C 0x9BD0 16 mas abajo
+C 0x9BDE arriba otra vez
+C 0x9BE2 a la derecha
+C 0x9BED 16 mas abajo
+C 0x9BF8 16 mas abajo
+C 0x9C87 se ve entero
+C 0x9C93 cabe en la ventana
+C 0x9C9F se ve entero
+C 0x9CAA bit 7: recorta por la izquierda
+C 0x9CCD mascara llena
+C 0x9CDF una columna menos
+C 0x9D25 a la fila de abajo: 64 en total
+C 0x9D42 igual
+C 0x9D4F la columna siguiente
+C 0x9D6B ocho lineas
+C 0x9DA3 ocho lineas
+C 0x9E1D color con el bit 5: sin choques
+C 0x9E34 el mapa empieza en la linea 51 menos
+C 0x9E45 fuera por la izquierda: EC y 32 mas
+C 0x9E52 igual que arriba
+C 0xA130 ningun dibujo en 0xD000
+C 0xA15C que se vuelva a pintar todo
+C 0xA1AC en la RAM de la pagina 1?
+C 0xA206 de 30 a 50
+C 0xA20F de 70 a 90
+C 0xA218 de 110 a 130
+C 0xA221 a partir de 150
+C 0xA225 y hasta 10
+C 0xA22A sale tunel por ahi?
+C 0xA22D cerrada
+C 0xA251 40 bytes de ancho
+C 0xA269 56 lineas
+C 0xA2FC la ultima columna
+C 0xA303 la derecha de la ventana
+C 0xA30D la izquierda
+C 0xA32F 56 lineas
+C 0xA39F un punto
+C 0xA3A1 el primero, rosa
+C 0xA3A5 el segundo, naranja
+C 0xA3AB los demas, rojo
+C 0xA3AF el negro
+C 0xA3F0 la ultima columna
+C 0xA43C 56 lineas
+C 0xA45E 128 menos los cuatro ya leidos
+C 0xA4B4 la columna 10 de las 20
+C 0xA532 a la boca cerrada
+C 0xA538 sin pasarse del dibujo
+C 0xA53C la RAM de la pagina 1
+C 0xA545 56 lineas
+C 0xA560 160 menos los cuatro ya leidos
+C 0xA571 X de origen
+C 0xA573 hasta aqui
+C 0xA575 X de destino
+C 0xA577 Y
+C 0xA579 56 lineas
+C 0xA57E X de origen, por la derecha
+C 0xA580 hasta aqui
+C 0xA582 X de destino
+C 0xA5B2 la charla
+C 0xA5E3 es el nombre
+C 0xA64B el margen
+C 0xA676 al recuadro, una linea mas arriba
+C 0xA685 el laser
+C 0xA68E el mapa
+C 0xA6A4 los decorados, desde el 2
+C 0xA6B7 la puerta cerrada ya esta en la pagina 1
+C 0xA6D0 el primero ya esta en la pagina 1
+C 0xA71D 32 cuadros la vuelta
+C 0xA726 el normal
+C 0xA730 el rojo
+C 0xA740 la charla
+C 0xA7D4 hundido
+C 0xA805 las C columnas de la derecha
+C 0xA831 el juego 0
+C 0xA835 el juego 1
+C 0xA8CE dos puntos amarillos
+C 0xA8D2 vacia
+C 0xA978 la fila 14
+C 0xA9B4 marca de "documento pintado"
+C 0xAA4F el borde esta a 34 columnas
+C 0xAA8B 40 letras por linea
+C 0xB1D3 desde el final
+C 0xB286 20 lineas
+C 0xB29F un espacio
+C 0xB2C7 cinco filas
+C 0xB2DA ocho lineas mas abajo, al margen
+C 0xB2E7 fin
+C 0xB2EA ceros
+C 0xB2FC ocho lineas
+C 0xB33D del espacio
+C 0xBF06 las pasadas 40 y 42
+C 0xBF2B ya lleva una linea: tres mas
+C 0xBF3D 128 bytes por linea
+C 0xBF73 cuatro lineas
+C 0xBF80 los dos de arriba
+C 0x805C desde aqui, los textos van deprisa
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8003 INITIO
+C 0x8006 prepara: Escribe en la RAM las cinco rutinas de puertos, pone el modo y los reg
+C 0x800b 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x800e pon_interrupcion: Se cuelga de H.KEYI y pasa a interrupciones de linea
+C 0x8011 partida_nueva: Todo a cero y los valores de salida
+C 0x8016 0xC307 texto o paso en curso
+C 0x801c calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0x8020 0xC3F1 modo de la letra
+C 0x8023 0xC790 hay otro dibujo encima
+C 0x8028 saca_dibujo: El dibujo A
+C 0x802d 0xC796 juego de botones cargado
+C 0x8030 saca_dibujo: El dibujo A
+C 0x8033 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x8039 pinta_satelites: Los dos satelites, dos sprites cada uno
+C 0x803c 0xC315 0x80: el robot se mueve
+C 0x8043 lee_mando: Deja en 0xC373 el mando
+C 0x8046 lee_teclas: Deja en 0xC30D la tecla recien pulsada
+C 0x8049 una_vuelta: Reparte segun la fase
+C 0x804c bucle: El bucle principal
+C 0x804e 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0x805f pon_mira: El panel de la prueba del laser
+C 0x8062 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x8069 pinta_documento: En SCREEN 6
+C 0x8075 0xC2DC lo ultimo que se pinto: si es el documento, no se repite
+C 0x807a 0xC37F protector de la pantalla
+C 0x807e apaga: Pantalla y sprites fuera
+C 0x8088 R#0
+C 0x808b vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8092 espera_cuadro: Espera a que suba el reloj
+C 0x8095 deja_vista: Decorado del sitio y fase del panel
+C 0x8098 limpia_todo: Pantalla vacia y cursor arriba
+C 0x809b apaga: Pantalla y sprites fuera
+C 0x809e pinta_panel: El panel entero y las cuatro flechas
+C 0x80a1 dibujo 0x10
+C 0x80a3 saca_dibujo: El dibujo A
+C 0x80a6 0xC2F3 0x80: es de noche en el sitio
+C 0x80a9 0xC2F4 0x80: camara infrarroja puesta
+C 0x80ae 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x80b1 pinta_mandos: Botones, piloto y barra PW
+C 0x80b4 pinta_calle: La vista y, si se ha llamado, el espia
+C 0x80b7 pinta_satelites: Los dos satelites, dos sprites cada uno
+C 0x80bb 0xC37F protector de la pantalla
+C 0x80c2 cara_a_cara: Mide la distancia
+C 0x80c9 panel: Una vuelta del panel
+C 0x80cc 0xC309 por donde va el texto
+C 0x80d3 0xC309 por donde va el texto
+C 0x80dc 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0x80e8 0xC3ED cuenta de la noticia
+C 0x80ec 0xC3ED cuenta de la noticia
+C 0x80f5 0xC330 turno de la interrupcion (0 a 3)
+C 0x80f9 t_turnos: Los cuatro turnos
+C 0x80fc HL + A
+C 0x8100 con su acarreo
+C 0x8101 la direccion
+C 0x8103 de la tabla
+C 0x810e 0xC330 turno de la interrupcion (0 a 3)
+C 0x8111 0xC330 turno de la interrupcion (0 a 3)
+C 0x8112 0xC330 turno de la interrupcion (0 a 3)
+C 0x8119 t_lineas: Las lineas de los cuatro turnos
+C 0x811c HL + A
+C 0x8120 con su acarreo
+C 0x8124 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x812c 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x8130 t_turno_0: Que se hace en cada fase
+C 0x8133 HL + A
+C 0x8137 con su acarreo
+C 0x8138 la direccion
+C 0x813a de la tabla
+C 0x814b pinta_cursor: El cursor del texto, sprite 0
+C 0x8152 paleta: El color D
+C 0x8155 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x815b pinta_flecha: Enciende la flecha del rumbo y apaga la de antes
+C 0x815e pinta_cursor: El cursor del texto, sprite 0
+C 0x8161 0xC2F1 mira del laser, Y
+C 0x8164 0xC373 mando: un 0 en cada direccion o boton
+C 0x816c 0xC2F1 mira del laser, Y
+C 0x8171 0xC2F1 mira del laser, Y
+C 0x8194 pinta_mira: La mira del laser, sprite 1
+C 0x8199 0xC330 turno de la interrupcion (0 a 3)
+C 0x819d 0xC307 texto o paso en curso
+C 0x81a2 pinta_cursor: El cursor del texto, sprite 0
+C 0x81ab pinta_cursor: El cursor del texto, sprite 0
+C 0x81b3 paleta: El color D
+C 0x81b6 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x81bf 0xC330 turno de la interrupcion (0 a 3)
+C 0x81c3 0xC2E7 0xFF: satelites a la vista
+C 0x81d1 0xC2E2 satelite 1, Y
+C 0x81d4 0xC2E2 satelite 1, Y
+C 0x81d7 0xC2E4 satelite 1, X
+C 0x81d8 0xC2E4 satelite 1, X
+C 0x81e0 0xC2EA reloj: sube cada 4 cuadros
+C 0x81e7 0xC2E3 satelite 2, Y
+C 0x81ea 0xC2E3 satelite 2, Y
+C 0x81ed 0xC2E5 satelite 2, X
+C 0x81ee 0xC2E5 satelite 2, X
+C 0x81f6 0xC2EA reloj: sube cada 4 cuadros
+C 0x81fd 0xC2E6 dibujo de los satelites
+C 0x8200 0xC2E6 dibujo de los satelites
+C 0x8202 pinta_robot: El robot en el mapa, sprite 19
+C 0x8205 pinta_marca: La casilla marcada, sprite 20
+C 0x8208 0xC37F protector de la pantalla
+C 0x8213 0xC3EB pantalla: 1 apagada, 2 encendida
+C 0x821c 0xC3EB pantalla: 1 apagada, 2 encendida
+C 0x8221 0x0B
+C 0x8223 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8226 apaga: Pantalla y sprites fuera
+C 0x822b 0xC3EB pantalla: 1 apagada, 2 encendida
+C 0x8234 0xC3EB pantalla: 1 apagada, 2 encendida
+C 0x8239 0x00
+C 0x823b vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x823e enciende: Pantalla y sprites a la vista
+C 0x8241 0xC373 mando: un 0 en cada direccion o boton
+C 0x8245 0xC32E mando de la vuelta anterior
+C 0x824a 0xC32E mando de la vuelta anterior
+C 0x824e 0xC32F lo recien pulsado
+C 0x8251 0xC32D cuenta para repetir la tecla
+C 0x825a 0xC373 mando: un 0 en cada direccion o boton
+C 0x8269 0xC32E mando de la vuelta anterior
+C 0x826c 0xC2EA reloj: sube cada 4 cuadros
+C 0x8270 golpe_de_reloj: Un cuadro mas
+C 0x8272 0xC380 cuenta del protector
+C 0x8275 0xC380 cuenta del protector
+C 0x8279 0xC37F protector de la pantalla
+C 0x827a 0xC37F protector de la pantalla
+C 0x827d golpe_de_reloj: Un cuadro mas
+C 0x8281 0xC37F protector de la pantalla
+C 0x8286 0xC2EB vueltas del bucle desde el ultimo golpe del reloj
+C 0x8289 0xC2EA reloj: sube cada 4 cuadros
+C 0x828c 0xC2EA reloj: sube cada 4 cuadros
+C 0x828f 0xFD9A H.KEYI
+C 0x829f 0xFD9A H.KEYI
+C 0x82a2 0xFD9B la direccion del gancho
+C 0x82a5 0xF3DF RG0SAV
+C 0x82aa R#0
+C 0x82ad vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x82b0 0xF3E0 RG1SAV
+C 0x82b5 R#1
+C 0x82b8 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x82bd 0x00
+C 0x82bf vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x82c7 0x01
+C 0x82c9 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x82d1 0xC2EA reloj: sube cada 4 cuadros
+C 0x82d6 0xC2EA reloj: sube cada 4 cuadros
+C 0x82dd cuarto_de_cuadro: Hace el turno que toca y prepara la linea del siguiente
+C 0x82e2 0x01
+C 0x82e4 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x82f1 0xC3EE semilla del azar
+C 0x82f4 el registro R: azar
+C 0x82f9 multiplica: HL = HL x DE, 16 bits
+C 0x82fd 0xC3EE semilla del azar
+C 0x833a 0xF3E0 RG1SAV
+C 0x833f R#1
+C 0x8342 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8345 0xFFE7 RG8SAV
+C 0x834a R#8
+C 0x834d vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8355 0xFFE7 RG8SAV
+C 0x835a R#8
+C 0x835d vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8360 0xF3E0 RG1SAV
+C 0x8365 R#1
+C 0x8368 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x836e apaga: Pantalla y sprites fuera
+C 0x8371 VRAM 0x0000
+C 0x8378 vram_rellena: BC bytes de A desde la direccion HL de la VRAM
+C 0x837b quita_sprites: Los 32, fuera de la pantalla
+C 0x837e 0xC3F0 byte con que se rellena
+C 0x8381 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x8384 0xC3F0 byte con que se rellena
+C 0x8387 OUT (datos del VDP), A
+C 0x838c quedan?
+C 0x839f vram_escribe: Prepara la VRAM para escribir en HL
+C 0x83a4 OUT (datos del VDP), A
+C 0x83a9 quedan?
+C 0x83b2 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x83b6 OUT (paleta), A
+C 0x83ba OUT (paleta), A
+C 0x83c0 OUT (control del VDP), A
+C 0x83c6 OUT (control del VDP), A
+C 0x83d2 0xFFE7 RG8SAV
+C 0x83d5 HL + A
+C 0x83d9 con su acarreo
+C 0x83dd vram_direccion: R#14 y el byte bajo
+C 0x83e2 OUT (control del VDP), A
+C 0x83e5 vram_direccion: R#14 y el byte bajo
+C 0x83e8 OUT (control del VDP), A
+C 0x83f4 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x83f8 OUT (control del VDP), A
+C 0x843b quedan?
+C 0x8440 CHGMOD
+C 0x8444 0xFAF5 DPPAGE
+C 0x8447 0xFAF6 ACPAGE
+C 0x8452 color 0, verde 0
+C 0x8456 paleta: El color D
+C 0x845b 0x00
+C 0x845d vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8460 0xFFE7 RG8SAV
+C 0x8465 R#8
+C 0x8468 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x846b apaga: Pantalla y sprites fuera
+C 0x846e 0xFFE8 RG9SAV
+C 0x8473 R#9
+C 0x8476 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x847b 0x1D
+C 0x847d vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8480 0xF3E0 RG1SAV
+C 0x8485 R#1
+C 0x8488 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x848b 0xF3E0 RG1SAV
+C 0x8490 R#1
+C 0x8493 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8498 0xEF
+C 0x849a vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x849f 0x00
+C 0x84a1 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x84a6 0x0F
+C 0x84a8 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x84b5 paleta: El color D
+C 0x84bb OUT (paleta), A
+C 0x84c0 OUT (paleta), A
+C 0x84ea DE = la palabra
+C 0x84f0 0xC3F1 modo de la letra
+C 0x84f6 0: nada que hacer
+C 0x84f7 letra: Pinta la letra A en HL y deja HL en la siguiente
+C 0x850b a 16 bits
+C 0x850d x 2
+C 0x850e x 4
+C 0x850f x 8: bytes por letra
+C 0x8515 0xC3F1 modo de la letra
+C 0x851f 0xC3F2 color de la letra
+C 0x8522 0xC3F1 modo de la letra
+C 0x852b 0xC3F3 letra doble de alta
+C 0x8532 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x853a OUT (datos del VDP), A
+C 0x853d dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x8540 OUT (datos del VDP), A
+C 0x8543 dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x8546 OUT (datos del VDP), A
+C 0x8549 dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x854c OUT (datos del VDP), A
+C 0x8551 0xC3F3 letra doble de alta
+C 0x855d con su acarreo
+C 0x855f vram_escribe: Prepara la VRAM para escribir en HL
+C 0x8564 dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x8567 OUT (datos del VDP), A
+C 0x856a dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x856d OUT (datos del VDP), A
+C 0x8570 dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x8573 OUT (datos del VDP), A
+C 0x8576 dos_puntos: Los dos bits altos de C, en dos puntos de color
+C 0x8579 OUT (datos del VDP), A
+C 0x857f 128 bytes: la linea de abajo
+C 0x8585 con su acarreo
+C 0x858b HL + A
+C 0x858f con su acarreo
+C 0x859b 0xC3F2 color de la letra
+C 0x85a4 0xC3F2 color de la letra
+C 0x85ab 0xC3F2 color de la letra
+C 0x85b6 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x85bb lee_puerto: El mando del puerto que dice E
+C 0x85c2 tecla_en_d: Solo avisa si no es la de antes
+C 0x85c7 lee_puerto: El mando del puerto que dice E
+C 0x85ce tecla_en_d: Solo avisa si no es la de antes
+C 0x85d3 SNSMAT
+C 0x85db tecla_en_d: Solo avisa si no es la de antes
+C 0x85e2 tecla_en_d: Solo avisa si no es la de antes
+C 0x85e9 tecla_en_d: Solo avisa si no es la de antes
+C 0x85ee SNSMAT
+C 0x85f5 tecla_en_d: Solo avisa si no es la de antes
+C 0x85fc tecla_en_d: Solo avisa si no es la de antes
+C 0x8603 tecla_en_d: Solo avisa si no es la de antes
+C 0x8609 tecla_en_d: Solo avisa si no es la de antes
+C 0x860d SNSMAT
+C 0x8614 tecla_en_d: Solo avisa si no es la de antes
+C 0x8617 0xC3F5 fila y tecla del teclado
+C 0x861a SNSMAT
+C 0x8621 0xC3F5 fila y tecla del teclado
+C 0x8627 busca_letra: Las filas 0 a 5, por orden
+C 0x8629 sin_tecla: No vale
+C 0x8637 x 2
+C 0x8638 x 4
+C 0x8639 x 8
+C 0x863b 0xC3F5 fila y tecla del teclado
+C 0x8641 t_teclas_shift: Con SHIFT
+C 0x8648 t_teclas_code: Con CODE
+C 0x8650 0xC3F5 fila y tecla del teclado
+C 0x8653 DE + A
+C 0x8657 con su acarreo
+C 0x865c tecla_en_d: Solo avisa si no es la de antes
+C 0x8660 sin_tecla: No vale
+C 0x8664 tecla_en_d: Solo avisa si no es la de antes
+C 0x8668 0xC3F4 tecla de antes
+C 0x866f 0xC3F4 tecla de antes
+C 0x8672 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0x8676 0xC37F protector de la pantalla
+C 0x8679 0xC380 cuenta del protector
+C 0x8715 lee_puerto: El mando del puerto que dice E
+C 0x871c lee_puerto: El mando del puerto que dice E
+C 0x8727 0xC373 mando: un 0 en cada direccion o boton
+C 0x872f 0xC37F protector de la pantalla
+C 0x8732 0xC380 cuenta del protector
+C 0x873b SNSMAT
+C 0x8762 WRTPSG
+C 0x8767 RDPSG
+C 0x8d3d banco_del_dibujo: B = el banco del dibujo A
+C 0x8d45 HL + A
+C 0x8d49 con su acarreo
+C 0x8d4a DE = la palabra
+C 0x8d51 segun_dibujo: 0 a 0x0C a la RAM
+C 0x8d54 el banco 0
+C 0x8d55 mapper: vuelve el codigo a 0x4000
+C 0x8d5c abre_en_ram: Lo mismo, a la RAM desde 0xD000
+C 0x8d60 abre_en_pagina_1: Lo mismo, a la RAM que hay debajo del cartucho, en 0x4000
+C 0x8d64 saca_botones: Junta seis botones de 240 bytes en 0xCA00
+C 0x8d72 abre_en_vram: Descomprime de DE a la VRAM
+C 0x8d77 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x8d7e 0: nada que hacer
+C 0x8d84 OUT (datos del VDP), A
+C 0x8d8f OUT (datos del VDP), A
+C 0x8d9d 0: nada que hacer
+C 0x8dba 0: nada que hacer
+C 0x8dc8 pagina 1
+C 0x8dca ENASLT
+C 0x8dd8 pagina 1
+C 0x8dda ENASLT
+C 0x8df1 0xC001 ranura de la RAM en la pagina 1
+C 0x8df4 pagina 1
+C 0x8df6 ENASLT
+C 0x8e07 0xC000 ranura del cartucho en la pagina 1
+C 0x8e0a pagina 1
+C 0x8e0c ENASLT
+C 0x8e1b t_botones: Dos juegos de seis botones
+C 0x8e1e HL + A
+C 0x8e22 con su acarreo
+C 0x8e29 DE = la palabra
+C 0x8e34 la cuenta de lineas
+C 0x8e36 otra
+C 0x8e42 t_banco_dibujo: El banco de los dibujos 0 a 0x11
+C 0x8e45 HL + A
+C 0x8e49 con su acarreo
+C 0x8e9e 0x24
+C 0x8ea0 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8eba o hacia atras
+C 0x8ebc en positivo
+C 0x8ec6 o hacia atras
+C 0x8ec8 en positivo
+C 0x8ede espera_vdp: Hasta que acabe la orden
+C 0x8ee5 0x22
+C 0x8ee7 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8efc o hacia atras
+C 0x8efe en positivo
+C 0x8f1f espera_vdp: Hasta que acabe la orden
+C 0x8f2a 0x20
+C 0x8f2c vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8f44 o hacia atras
+C 0x8f46 en positivo
+C 0x8f4f o hacia atras
+C 0x8f51 en positivo
+C 0x8f76 0x02
+C 0x8f78 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0x8f7b IN A, (estado del VDP)
+C 0x8f82 espera_vdp: Hasta que acabe la orden
+C 0x8f86 elige_a: La ficha que manda en el canal A
+C 0x8f89 elige_b: En el B
+C 0x8f8c elige_c: En el C
+C 0x8f8f mezclador: R#7
+C 0x8f92 escribe_paso: El registro y valor del paso en curso de cada canal
+C 0x8f95 avanza_a: Avanza las diez fichas del canal A
+C 0x8f98 avanza_b: Las del B
+C 0x8f9b avanza_c: Las del C
+C 0x8f9e 0xC5A2 efecto que suena en A
+C 0x8fa1 0xC476 efectos del canal A (10 fichas)
+C 0x8fa5 elige: La primera ficha encendida
+C 0x8fa7 0xC5A5 efecto que suena en B
+C 0x8faa 0xC4DA efectos del canal B (10 fichas)
+C 0x8fae elige: La primera ficha encendida
+C 0x8fb0 0xC5A8 efecto que suena en C
+C 0x8fb3 0xC53E efectos del canal C (10 fichas)
+C 0x8fb9 +0x00 2: empieza; 1: sigue; 0: callado
+C 0x8fcd +0x00 2: empieza; 1: sigue; 0: callado
+C 0x8fd8 +0x00 2: empieza; 1: sigue; 0: callado
+C 0x8ff2 +0x0A la ficha siguiente
+C 0x9001 +0x08 registros de arranque (alta)
+C 0x900b WRTPSG
+C 0x900e escribe_registros: Parejas registro, valor
+C 0x9013 0xC5A2 efecto que suena en A
+C 0x9021 0xC5A5 efecto que suena en B
+C 0x9027 0xC5A6 su ficha
+C 0x902f 0xC5A8 efecto que suena en C
+C 0x9035 0xC5A9 su ficha
+C 0x9044 WRTPSG
+C 0x9047 0xC5A2 efecto que suena en A
+C 0x904e 0xC5A3 su ficha
+C 0x9055 +0x03 por donde va (alta)
+C 0x905b WRTPSG
+C 0x905e 0xC5A5 efecto que suena en B
+C 0x9065 0xC5A6 su ficha
+C 0x906c +0x03 por donde va (alta)
+C 0x9072 WRTPSG
+C 0x9075 0xC5A8 efecto que suena en C
+C 0x907b 0xC5A9 su ficha
+C 0x9082 +0x03 por donde va (alta)
+C 0x9088 WRTPSG
+C 0x908b 0xC476 efectos del canal A (10 fichas)
+C 0x9091 avanza_canal: Todas las encendidas, suenen o no
+C 0x9093 0xC4DA efectos del canal B (10 fichas)
+C 0x9099 avanza_canal: Todas las encendidas, suenen o no
+C 0x909b 0xC53E efectos del canal C (10 fichas)
+C 0x90a3 +0x00 2: empieza; 1: sigue; 0: callado
+C 0x90a7 avanza_ficha: Un cuadro menos
+C 0x90b2 +0x06 tiempo que le queda
+C 0x90b8 +0x06 tiempo que le queda
+C 0x90bc +0x02 por donde va (baja)
+C 0x90bf +0x03 por donde va (alta)
+C 0x90cc +0x02 por donde va (baja)
+C 0x90cf +0x03 por donde va (alta)
+C 0x90d5 +0x06 tiempo que le queda
+C 0x90dd WRTPSG
+C 0x90e1 WRTPSG
+C 0x90e8 WRTPSG
+C 0x90ec +0x00 2: empieza; 1: sigue; 0: callado
+C 0x90f1 +0x04 a donde vuelve (baja)
+C 0x90f4 +0x05 a donde vuelve (alta)
+C 0x90f7 +0x02 por donde va (baja)
+C 0x90fa +0x03 por donde va (alta)
+C 0x9108 HL + A
+C 0x910c con su acarreo
+C 0x910d vram_escribe: Prepara la VRAM para escribir en HL
+C 0x9111 OUT (datos del VDP), A
+C 0x9115 OUT (datos del VDP), A
+C 0x9119 OUT (datos del VDP), A
+C 0x911e 0xC5AB color de cada sprite (32)
+C 0x9125 con su acarreo
+C 0x912d a 16 bits
+C 0x9130 x 4
+C 0x9131 x 8
+C 0x9132 x 16
+C 0x913b vram_rellena: BC bytes de A desde la direccion HL de la VRAM
+C 0x9150 HL + A
+C 0x9154 con su acarreo
+C 0x9156 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x915a OUT (datos del VDP), A
+C 0x915e OUT (datos del VDP), A
+C 0x9162 OUT (datos del VDP), A
+C 0x9168 a 16 bits
+C 0x916b x 4
+C 0x916c x 8
+C 0x916d x 16
+C 0x9173 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x917c OUT (datos del VDP), A
+C 0x9185 VRAM 0x7600
+C 0x9188 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x918f OUT (datos del VDP), A
+C 0x9193 OUT (datos del VDP), A
+C 0x9196 OUT (datos del VDP), A
+C 0x9199 OUT (datos del VDP), A
+C 0x919e 0xC5AB color de cada sprite (32)
+C 0x91ad 0xC5CB patron de sprite por donde va
+C 0x91b7 +0x00 numero de pieza
+C 0x91bc pon_pieza: La pieza A en el patron siguiente
+C 0x91bf +0x00 numero de pieza
+C 0x91c4 pon_pieza: La pieza A en el patron siguiente
+C 0x91c7 +0x00 numero de pieza
+C 0x91cc pon_pieza: La pieza A en el patron siguiente
+C 0x91d8 +0x00 numero de pieza
+C 0x91dd pon_pieza: La pieza A en el patron siguiente
+C 0x91e8 0xC5CB patron de sprite por donde va
+C 0x91f0 0xC5CB patron de sprite por donde va
+C 0x91f4 a 16 bits
+C 0x91f6 x 2
+C 0x91f7 x 4
+C 0x91f8 x 8: bytes por letra
+C 0x9200 vram_copia: BC bytes de HL a la direccion DE de la VRAM
+C 0x94d5 0xC314 fila del texto
+C 0x94df x 2
+C 0x94e0 x 4
+C 0x94e1 x 8
+C 0x94e5 0xC313 columna del texto
+C 0x94e9 x 4
+C 0x94ea x 8
+C 0x94f2 sprite_un_color: El sprite A en
+C 0x94f7 0xC307 texto o paso en curso
+C 0x94fe 0xC2EA reloj: sube cada 4 cuadros
+C 0x9506 0xC2F1 mira del laser, Y
+C 0x950c 0xC2F0 mira del laser, X
+C 0x9516 sprite_un_color: El sprite A en
+C 0x9519 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x951c 0xC5CD flecha encendida
+C 0x951f 0xC5CD flecha encendida
+C 0x9524 t_mano: Y, X y dibujo del puntero en cada rumbo
+C 0x9527 HL + A
+C 0x952b con su acarreo
+C 0x9534 sprite 0
+C 0x9536 sprite_un_color: El sprite A en
+C 0x953c 0xC5CD flecha encendida
+C 0x9541 copia_flecha: La flecha A, de las cuatro de HL a la VRAM
+C 0x9547 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0x954a 0xC5CD flecha encendida
+C 0x954f HL + A
+C 0x9553 con su acarreo
+C 0x9554 DE = la palabra
+C 0x955b HL + A
+C 0x955f con su acarreo
+C 0x9560 la direccion
+C 0x9562 de la tabla
+C 0x9569 vram_escribe: Prepara la VRAM para escribir en HL
+C 0x9570 OUT (datos del VDP), A
+C 0x9576 la cuenta de lineas
+C 0x9578 otra
+C 0x991f 0xC37A X del robot en el mapa
+C 0x9925 a 16 bits
+C 0x992a 0xC37C Y del robot en el mapa
+C 0x992f a_sprite: De X en HL y Y en A a X, Y y bit EC de sprite
+C 0x9934 0xC2EA reloj: sube cada 4 cuadros
+C 0x993b 0xC370 0xFF: el mapa ya no se ve
+C 0x9951 sprite_un_color: El sprite A en
+C 0x9954 0xC37B X de la marca
+C 0x995a a 16 bits
+C 0x995f 0xC37D Y de la marca
+C 0x9964 a_sprite: De X en HL y Y en A a X, Y y bit EC de sprite
+C 0x9967 casilla_marcada: HL = la casilla marcada, en el mapa de los tuneles
+C 0x9970 marca_a_ratos: Dibujo A, o ninguno si el mapa falla
+C 0x997f sprite_un_color: El sprite A en
+C 0x9982 0xC5CE dibujo de la marca
+C 0x9987 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x998d 0xC370 0xFF: el mapa ya no se ve
+C 0x9991 bit 7: nada que hacer
+C 0x9992 0xC371 0xFF: el mapa va a ratos
+C 0x999e 0xC31E casillas andadas: a las 174 se acaba
+C 0x99a6 0xC5CE dibujo de la marca
+C 0x99ab 0xC370 0xFF: el mapa ya no se ve
+C 0x99b2 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0x99bc sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x99bf 0xC2E4 satelite 1, X
+C 0x99c5 a 16 bits
+C 0x99ca 0xC2E2 satelite 1, Y
+C 0x99cf de 64 en adelante
+C 0x99d7 a_sprite: De X en HL y Y en A a X, Y y bit EC de sprite
+C 0x99dc 0xC2E7 0xFF: satelites a la vista
+C 0x99e6 t_color_satelite: Colores de los cuatro dibujos, 32 lineas cada uno
+C 0x99e9 0xC2E6 dibujo de los satelites
+C 0x99ee x 2
+C 0x99ef x 4
+C 0x99f0 x 8
+C 0x99f1 x 16
+C 0x99f2 x 32
+C 0x99f3 HL + A
+C 0x99f7 con su acarreo
+C 0x9a06 0xC2E6 dibujo de los satelites
+C 0x9a0b x 2
+C 0x9a0c x 4
+C 0x9a0d x 8
+C 0x9a11 sprite 15
+C 0x9a13 colores en 0xC5D0
+C 0x9a16 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9a25 sprite 16
+C 0x9a27 colores en 0xC5E0
+C 0x9a2a sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9a33 a 16 bits
+C 0x9a38 0xC2E3 satelite 2, Y
+C 0x9a3d de 64 en adelante
+C 0x9a45 a_sprite: De X en HL y Y en A a X, Y y bit EC de sprite
+C 0x9a4a 0xC2E7 0xFF: satelites a la vista
+C 0x9a57 0xC2E6 dibujo de los satelites
+C 0x9a5c x 2
+C 0x9a5d x 4
+C 0x9a5e x 8
+C 0x9a5f x 16
+C 0x9a60 x 32
+C 0x9a61 HL + A
+C 0x9a65 con su acarreo
+C 0x9a67 0xC5D0 colores del satelite, primer sprite
+C 0x9a74 0xC2E6 dibujo de los satelites
+C 0x9a79 x 2
+C 0x9a7a x 4
+C 0x9a7b x 8
+C 0x9a7f sprite 17
+C 0x9a81 colores en 0xC5D0
+C 0x9a84 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9a93 sprite 18
+C 0x9a95 colores en 0xC5E0
+C 0x9a98 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9b1d recorta_espia: Calcula lo que se ve y monta los 384 bytes de patrones
+C 0x9b20 0xC5F6 color y bit EC
+C 0x9b28 0xC5F5 Y de los sprites del espia
+C 0x9b2e espia_dentro: Los pone en su sitio
+C 0x9b32 sprite 2
+C 0x9b36 sprite_un_color: El sprite A en
+C 0x9b48 0xC5F3 postura del espia (dibujo)
+C 0x9b62 HL + A
+C 0x9b66 con su acarreo
+C 0x9b67 sprite 2
+C 0x9b69 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9b74 dibujo 0x8C
+C 0x9b76 sprite 9
+C 0x9b78 sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9b7f dibujo 0x90
+C 0x9b81 sprite 10
+C 0x9b83 sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9b8a dibujo 0x98
+C 0x9b8c sprite 11
+C 0x9b8e sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9b95 dibujo 0x94
+C 0x9b97 sprite 12
+C 0x9b99 sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9ba0 dibujo 0x9C
+C 0x9ba2 sprite 13
+C 0x9ba4 sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9bab dibujo 0xA0
+C 0x9bad sprite 14
+C 0x9baf sprite_espia: El sprite, sin que se cuele la interrupcion
+C 0x9bb6 0xC5F4 Y y X de los sprites del espia
+C 0x9bba colores en 0x9C25
+C 0x9bbd dibujo 0xA4
+C 0x9bbf sprite 3
+C 0x9bc1 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9bc8 dibujo 0xAC
+C 0x9bca sprite 4
+C 0x9bcc sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9bd3 dibujo 0xB4
+C 0x9bd5 sprite 5
+C 0x9bd7 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9bda t_color_espia: Colores del segundo plano, 48 lineas
+C 0x9be5 dibujo 0xA8
+C 0x9be7 sprite 6
+C 0x9be9 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9bf0 dibujo 0xB0
+C 0x9bf2 sprite 7
+C 0x9bf4 sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9bfb dibujo 0xB8
+C 0x9bfd sprite 8
+C 0x9bff sprite_colores: Lo mismo, con 16 colores en HL a los que se suma C
+C 0x9c04 sprite_un_color: El sprite A en
+C 0x9c58 0xC5F3 postura del espia (dibujo)
+C 0x9c61 0xC77A piezas de la postura
+C 0x9c64 t_sube_espia: Lo que sube o baja cada postura
+C 0x9c67 HL + A
+C 0x9c6b con su acarreo
+C 0x9c6c 0xC5F2 Y del espia
+C 0x9c72 0xC5F0 X del espia (x 2)
+C 0x9c75 a_sprite_espia: La misma cuenta, otra vez
+C 0x9c78 0xC5F4 Y y X de los sprites del espia
+C 0x9c7d 0xC5F6 color y bit EC
+C 0x9cb0 0xC77A piezas de la postura
+C 0x9cb3 0xC5F9 postura con que se pinto
+C 0x9cb6 0xC5F8 recorte de abajo con que se pinto
+C 0x9cbc 0xC5F7 recorte de los lados con que se pinto
+C 0x9cc1 0xC5F7 recorte de los lados con que se pinto
+C 0x9cc5 0xC77A piezas de la postura
+C 0x9cca 0xC77C lineas del espia que se ven
+C 0x9cd9 0xC2FC X del espia en la ventana
+C 0x9ce8 DE + A
+C 0x9cec con su acarreo
+C 0x9d02 0xC5FA patrones del espia ya recortados (384 bytes)
+C 0x9d05 0xC2FD mascara de recorte del espia
+C 0x9d09 0xC77A piezas de la postura
+C 0x9d12 0xC77C lineas del espia que se ven
+C 0x9d15 0xC77D lineas que quedan
+C 0x9d1c pieza_recortada: Una pieza de 8 x 8 con su mascara y sus lineas
+C 0x9d21 pieza_recortada: Una pieza de 8 x 8 con su mascara y sus lineas
+C 0x9d27 DE + A
+C 0x9d2b con su acarreo
+C 0x9d2f 0xC77C lineas del espia que se ven
+C 0x9d32 0xC77D lineas que quedan
+C 0x9d39 pieza_recortada: Una pieza de 8 x 8 con su mascara y sus lineas
+C 0x9d3e pieza_recortada: Una pieza de 8 x 8 con su mascara y sus lineas
+C 0x9d44 DE + A
+C 0x9d48 con su acarreo
+C 0x9d51 DE + A
+C 0x9d55 con su acarreo
+C 0x9d5b 0xC5FA patrones del espia ya recortados (384 bytes)
+C 0x9d61 0x0180 bytes
+C 0x9d65 vram_copia: BC bytes de HL a la direccion DE de la VRAM
+C 0x9d6d 0xC77D lineas que quedan
+C 0x9d78 0xC77D lineas que quedan
+C 0x9d7c 0xC77E lineas de la pieza
+C 0x9d83 a 16 bits
+C 0x9d85 x 2
+C 0x9d86 x 4
+C 0x9d87 x 8: bytes por letra
+C 0x9d91 0xC77E lineas de la pieza
+C 0x9e1f 0xFFE8 RG9SAV
+C 0x9e3d 0xFFE8 RG9SAV
+C 0x9e59 0xC376 casilla marcada en el mapa
+C 0x9e5c 0xC173 origen de la casilla del robot
+C 0x9e5f sin acarreo
+C 0xa132 0xC78F dibujo descomprimido
+C 0xa137 saca_dibujo: El dibujo A
+C 0xa13c 0xC5CD flecha encendida
+C 0xa13f 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0xa147 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0xa14b pinta_flecha: Enciende la flecha del rumbo y apaga la de antes
+C 0xa154 0xC2ED rumbo pedido: 0 norte, 1 sur, 2 este, 3 oeste
+C 0xa158 pinta_flecha: Enciende la flecha del rumbo y apaga la de antes
+C 0xa15e 0xC797 piloto pintado
+C 0xa161 0xC798 casillas pintadas en la barra
+C 0xa164 0xC5CD flecha encendida
+C 0xa167 deja_vista: Decorado del sitio y fase del panel
+C 0xa16a color 0, verde 0
+C 0xa16e paleta: El color D
+C 0xa172 0xC375 0xFF: falta pintar la mira
+C 0xa176 0xC2EC sonido del panel: 0 y 1 suenan
+C 0xa17b saca_dibujo: El dibujo A
+C 0xa17e pon_choque: Los fotogramas de la pared, dibujo 1
+C 0xa181 0xC326 fotograma del choque con la pared
+C 0xa187 copia_fotograma: 80 x 56 puntos a la ventana
+C 0xa189 pon_tunel: Los del tunel, dibujo 0
+C 0xa18c 0xC325 fotograma del tunel
+C 0xa191 t_fotogramas: Los cuatro del tunel y, desde el segundo, los de llegar a la pared
+C 0xa195 HL + A
+C 0xa199 con su acarreo
+C 0xa19a DE = la palabra
+C 0xa19e 0xC001 ranura de la RAM en la pagina 1
+C 0xa1a1 pagina 1
+C 0xa1a3 ENASLT
+C 0xa1b6 vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa1bd OUT (datos del VDP), A
+C 0xa1c6 128 bytes: la linea de abajo
+C 0xa1cc con su acarreo
+C 0xa1cd la cuenta de lineas
+C 0xa1cf otra
+C 0xa1d1 0xC000 ranura del cartucho en la pagina 1
+C 0xa1d4 pagina 1
+C 0xa1d6 ENASLT
+C 0xa1ed 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa1f3 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0xa1fa casilla_marcada: HL = la casilla marcada, en el mapa de los tuneles
+C 0xa200 0xC32C angulo de la vista en el cruce
+C 0xa230 0xC77F 0x80: la boca del cruce esta cerrada
+C 0xa23e DE + A
+C 0xa242 con su acarreo
+C 0xa246 0xC324 columnas de la ventana que tapa el borde
+C 0xa25b el banco 0x7
+C 0xa25d mapper: ventana 0x4000
+C 0xa264 DE + A
+C 0xa268 con su acarreo
+C 0xa26e vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa274 OUT (datos del VDP), A
+C 0xa27c DE + A
+C 0xa280 con su acarreo
+C 0xa281 128 bytes: la linea de abajo
+C 0xa287 con su acarreo
+C 0xa288 la cuenta de lineas
+C 0xa28a otra
+C 0xa28c el banco 0
+C 0xa28d mapper: vuelve el codigo a 0x4000
+C 0xa29a 0xC2F3 0x80: es de noche en el sitio
+C 0xa29e vista_de_dia: La calle tal cual
+C 0xa2a3 0: nada que hacer
+C 0xa2a8 vista_infrarroja: La calle con los colores cambiados
+C 0xa2ab 0xC78C camara con que se pinto
+C 0xa2af 0xC781 lo ultimo que se pinto en la ventana
+C 0xa2b6 vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa2bb OUT (datos del VDP), A
+C 0xa2c2 128 bytes: la linea de abajo
+C 0xa2c8 con su acarreo
+C 0xa2ce 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0xa2d2 t_infrarrojo: Los dos colores que resalta la camara en cada sitio
+C 0xa2d5 HL + A
+C 0xa2d9 con su acarreo
+C 0xa2da 0xC783 los dos colores que resalta la camara infrarroja
+C 0xa2dd 0xC2F4 0x80: camara infrarroja puesta
+C 0xa2e0 0xC78C camara con que se pinto
+C 0xa2e3 0xC78C camara con que se pinto
+C 0xa2e6 0xC781 lo ultimo que se pinto en la ventana
+C 0xa2e9 sin acarreo
+C 0xa2f8 corre_izquierda: La ventana, 8 puntos a la izquierda
+C 0xa2fe DE + A
+C 0xa302 con su acarreo
+C 0xa306 infrarroja_columna: Una columna de 8 puntos
+C 0xa309 corre_derecha: Y a la derecha
+C 0xa310 infrarroja_columna: Una columna de 8 puntos
+C 0xa313 0xC781 lo ultimo que se pinto en la ventana
+C 0xa31f infrarroja_columna: Una columna de 8 puntos
+C 0xa32c infrarroja_entera: Todas las columnas
+C 0xa334 0xC783 los dos colores que resalta la camara infrarroja
+C 0xa337 0xC787 4 bytes de paso
+C 0xa33c cambia_dos_puntos: Los dos puntos de A
+C 0xa343 cambia_dos_puntos: Los dos puntos de A
+C 0xa34a cambia_dos_puntos: Los dos puntos de A
+C 0xa351 cambia_dos_puntos: Los dos puntos de A
+C 0xa35b 0xC787 4 bytes de paso
+C 0xa360 OUT (datos del VDP), A
+C 0xa365 OUT (datos del VDP), A
+C 0xa36a OUT (datos del VDP), A
+C 0xa36f OUT (datos del VDP), A
+C 0xa374 128 bytes: la linea de abajo
+C 0xa37a con su acarreo
+C 0xa37d DE + A
+C 0xa381 con su acarreo
+C 0xa38a el nibble alto
+C 0xa38e cambia_punto: El color 1 del sitio pasa a 0x0A, el 2 a 8, el resto a 2 y el 0 se que
+C 0xa398 cambia_punto: El color 1 del sitio pasa a 0x0A, el 2 a 8, el resto a 2 y el 0 se que
+C 0xa3ca 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0xa3cf vista_del_cruce: La vuelta entera del cruce, 160 columnas
+C 0xa3d3 0xC781 lo ultimo que se pinto en la ventana
+C 0xa3d8 de_dia_entera: Todas las columnas
+C 0xa3da sin acarreo
+C 0xa3df 0xC781 lo ultimo que se pinto en la ventana
+C 0xa3ea 0: nada que hacer
+C 0xa3ec corre_izquierda: La ventana, 8 puntos a la izquierda
+C 0xa3f2 DE + A
+C 0xa3f6 con su acarreo
+C 0xa3fa columna_de_dia: Una columna de 8 puntos por 56 lineas
+C 0xa3fd 0xC324 columnas de la ventana que tapa el borde
+C 0xa400 0xC78B borde con que se pinto
+C 0xa403 0xC78B borde con que se pinto
+C 0xa40d 0: nada que hacer
+C 0xa40f corre_derecha: Y a la derecha
+C 0xa416 columna_de_dia: Una columna de 8 puntos por 56 lineas
+C 0xa41c 0: nada que hacer
+C 0xa41d columna_de_dia: Una columna de 8 puntos por 56 lineas
+C 0xa41f 0xC781 lo ultimo que se pinto en la ventana
+C 0xa42c columna_de_dia: Una columna de 8 puntos por 56 lineas
+C 0xa43f vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa444 OUT (datos del VDP), A
+C 0xa449 OUT (datos del VDP), A
+C 0xa44e OUT (datos del VDP), A
+C 0xa453 OUT (datos del VDP), A
+C 0xa457 128 bytes: la linea de abajo
+C 0xa45d con su acarreo
+C 0xa460 DE + A
+C 0xa464 con su acarreo
+C 0xa46a 0: nada que hacer
+C 0xa46d 0xC001 ranura de la RAM en la pagina 1
+C 0xa470 pagina 1
+C 0xa472 ENASLT
+C 0xa47b 0xC782 su byte alto
+C 0xa47e 0xC782 su byte alto
+C 0xa483 0xC32C angulo de la vista en el cruce
+C 0xa488 0xC781 lo ultimo que se pinto en la ventana
+C 0xa48d 0xC781 lo ultimo que se pinto en la ventana
+C 0xa493 0xC781 lo ultimo que se pinto en la ventana
+C 0xa498 0xC781 lo ultimo que se pinto en la ventana
+C 0xa4a5 0xC781 lo ultimo que se pinto en la ventana
+C 0xa4ae corre_izquierda: La ventana, 8 puntos a la izquierda
+C 0xa4b1 0xC32C angulo de la vista en el cruce
+C 0xa4b6 columna_del_cruce: DE = la columna A, en la RAM de la pagina 1
+C 0xa4bc copia_columna: Una columna de 8 puntos, con 160 bytes por linea
+C 0xa4c2 0xC324 columnas de la ventana que tapa el borde
+C 0xa4c5 0xC78B borde con que se pinto
+C 0xa4c8 0xC78B borde con que se pinto
+C 0xa4d0 corre_derecha: Y a la derecha
+C 0xa4d3 0xC32C angulo de la vista en el cruce
+C 0xa4d6 columna_del_cruce: DE = la columna A, en la RAM de la pagina 1
+C 0xa4dc copia_columna: Una columna de 8 puntos, con 160 bytes por linea
+C 0xa4e2 0xC32C angulo de la vista en el cruce
+C 0xa4e6 columna_del_cruce: DE = la columna A, en la RAM de la pagina 1
+C 0xa4ea copia_columna: Una columna de 8 puntos, con 160 bytes por linea
+C 0xa4f2 repon_pagina_1: Si la pagina 1 de la RAM se habia usado, saca otra vez el cruce
+C 0xa4f7 0xC32C angulo de la vista en el cruce
+C 0xa4fb 0xC781 lo ultimo que se pinto en la ventana
+C 0xa506 columna_del_cruce: DE = la columna A, en la RAM de la pagina 1
+C 0xa509 copia_columna: Una columna de 8 puntos, con 160 bytes por linea
+C 0xa515 0xC000 ranura del cartucho en la pagina 1
+C 0xa518 pagina 1
+C 0xa51a ENASLT
+C 0xa521 columna_del_cruce: DE = la columna A, en la RAM de la pagina 1
+C 0xa526 0xC77F 0x80: la boca del cruce esta cerrada
+C 0xa53f DE + A
+C 0xa543 con su acarreo
+C 0xa548 vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa54d OUT (datos del VDP), A
+C 0xa552 OUT (datos del VDP), A
+C 0xa557 OUT (datos del VDP), A
+C 0xa55c OUT (datos del VDP), A
+C 0xa562 DE + A
+C 0xa566 con su acarreo
+C 0xa567 128 bytes: la linea de abajo
+C 0xa56d con su acarreo
+C 0xa57b copia_rect_igual_y: HMMM, sin cambiar de altura
+C 0xa588 copia_rect_igual_y: HMMM, sin cambiar de altura
+C 0xa58b pon_decorado: El decorado del sitio, si no esta ya en 0xD000
+C 0xa58f 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa592 0xC2F4 0x80: camara infrarroja puesta
+C 0xa597 0xC2F7 espera
+C 0xa59b 0xC30F letra que se pinta
+C 0xa5a4 0xC314 fila del texto
+C 0xa5a9 0xC313 columna del texto
+C 0xa5af 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa5b8 HL + A
+C 0xa5bc con su acarreo
+C 0xa5c4 0xC78D a donde va la letra
+C 0xa5c7 0xC30F letra que se pinta
+C 0xa5cc no_es_borrar: Salto de linea
+C 0xa5ce 0xC2F5 letras escritas
+C 0xa5d3 0xC2F5 letras escritas
+C 0xa5d6 0xC349 lo que se escribe
+C 0xa5d9 HL + A
+C 0xa5dd con su acarreo
+C 0xa5e7 0xC2F5 letras escritas
+C 0xa5ea 0xC331 nombre del jugador
+C 0xa5ed HL + A
+C 0xa5f1 con su acarreo
+C 0xa5f4 0xC313 columna del texto
+C 0xa5f7 0xC313 columna del texto
+C 0xa5f8 0xC78D a donde va la letra
+C 0xa601 letra: Pinta la letra A en HL y deja HL en la siguiente
+C 0xa604 RETURN o boton
+C 0xa608 0xC314 fila del texto
+C 0xa60b 0xC314 fila del texto
+C 0xa60e 0xC313 columna del texto
+C 0xa611 sube_texto: Si se llega abajo, sube las lineas
+C 0xa61c 0xC310 la siguiente: por si es una marca sonora
+C 0xa625 0xC30F letra que se pinta
+C 0xa634 0xC30F letra que se pinta
+C 0xa639 letra: Pinta la letra A en HL y deja HL en la siguiente
+C 0xa63c 0xC313 columna del texto
+C 0xa63f 0xC313 columna del texto
+C 0xa640 0xC313 columna del texto
+C 0xa644 0xC314 fila del texto
+C 0xa647 0xC314 fila del texto
+C 0xa648 sube_texto: Si se llega abajo, sube las lineas
+C 0xa64d 0xC313 columna del texto
+C 0xa653 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa65c 0xC314 fila del texto
+C 0xa65f 0xC314 fila del texto
+C 0xa662 0xC314 fila del texto
+C 0xa663 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa66a donde_sube: Los limites de lo que sube, segun la fase
+C 0xa679 copia_rect: HMMM de
+C 0xa698 0xC329 sitio (0 a 0x0B; 6: bajo tierra)
+C 0xa6a6 0xC78F dibujo descomprimido
+C 0xa6a9 0xC78F dibujo descomprimido
+C 0xa6ab 0xC78F dibujo descomprimido
+C 0xa6ac saca_dibujo: El dibujo A
+C 0xa6af repon_pagina_1: Si la pagina 1 de la RAM se habia usado, saca otra vez el cruce
+C 0xa6b2 0xC326 fotograma del choque con la pared
+C 0xa6b6 0: nada que hacer
+C 0xa6ba 0xC78F dibujo descomprimido
+C 0xa6bd 0xC78F dibujo descomprimido
+C 0xa6c3 0xC78F dibujo descomprimido
+C 0xa6c4 calla_motor: A b00
+C 0xa6c7 saca_dibujo: El dibujo A
+C 0xa6ca repon_pagina_1: Si la pagina 1 de la RAM se habia usado, saca otra vez el cruce
+C 0xa6cd 0xC325 fotograma del tunel
+C 0xa6d3 0xC78F dibujo descomprimido
+C 0xa6d6 0xC78F dibujo descomprimido
+C 0xa6d8 0: nada que hacer
+C 0xa6da 0xC78F dibujo descomprimido
+C 0xa6db saca_dibujo: El dibujo A
+C 0xa6ea 0xC790 hay otro dibujo encima
+C 0xa6ed 0xC790 hay otro dibujo encima
+C 0xa6ef 0: nada que hacer
+C 0xa6f1 0xC790 hay otro dibujo encima
+C 0xa6f4 saca_dibujo: El dibujo A
+C 0xa6f7 0xC793 boton encendido
+C 0xa6fe 0xC321 0xFF: hay un aviso y el robot no anda
+C 0xa705 que_boton: El que tiene que lucir
+C 0xa708 pinta_botones: Todos, o solo el que cambia
+C 0xa70b pinta_piloto: La luz del panel
+C 0xa70e pinta_barra: La barra PW
+C 0xa712 0xC315 0x80: el robot se mueve
+C 0xa716 bit 7: nada que hacer
+C 0xa717 0xC791 el boton de aviso esta encendido
+C 0xa71a 0xC2EA reloj: sube cada 4 cuadros
+C 0xa721 0xC791 el boton de aviso esta encendido
+C 0xa723 0: nada que hacer
+C 0xa724 0xC791 el boton de aviso esta encendido
+C 0xa733 suena_aviso: Al encenderse el boton 5
+C 0xa73a pinta_boton: El boton A
+C 0xa73d 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa744 0xC322 orden en curso: 0 conducir, 1 subir, 2 bajar, 3 camara, 4 llamar, 5 leer
+C 0xa747 0xC792 boton que tiene que lucir
+C 0xa74b 0xC3F4 tecla de antes
+C 0xa755 0xC792 boton que tiene que lucir
+C 0xa759 0xC795 paso de la persiana de los botones
+C 0xa75f 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa762 0xC794 fase con que se pintaron los botones
+C 0xa768 0xC793 boton encendido
+C 0xa76b 0xC793 boton encendido
+C 0xa76d cambia_boton: Apaga el de antes y enciende el nuevo
+C 0xa770 0xC792 boton que tiene que lucir
+C 0xa773 0xC793 boton encendido
+C 0xa776 0xC37F protector de la pantalla
+C 0xa77d cambia_juego: Los botones del panel o los de la charla
+C 0xa788 0xC795 paso de la persiana de los botones
+C 0xa78e 0xC795 paso de la persiana de los botones
+C 0xa7ac pinta_boton: El boton A
+C 0xa7b8 0xC792 boton que tiene que lucir
+C 0xa7bd suena_panel: Segun 0xC2EC
+C 0xa7c0 0xC793 boton encendido
+C 0xa7c8 pinta_boton: El boton A
+C 0xa7cb 0xC792 boton que tiene que lucir
+C 0xa7ce 0xC793 boton encendido
+C 0xa7da 0: nada que hacer
+C 0xa7de t_sitio_boton: Donde esta cada boton en 0xCA00
+C 0xa7e1 HL + A
+C 0xa7e5 con su acarreo
+C 0xa7e6 la direccion
+C 0xa7e8 de la tabla
+C 0xa7ec HL + A
+C 0xa7f0 con su acarreo
+C 0xa7ff vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa812 128 bytes: la linea de abajo
+C 0xa818 con su acarreo
+C 0xa829 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa82c 0xC794 fase con que se pintaron los botones
+C 0xa837 0xC796 juego de botones cargado
+C 0xa83a 0xC796 juego de botones cargado
+C 0xa83d 0xC796 juego de botones cargado
+C 0xa83e saca_dibujo: El dibujo A
+C 0xa843 0xC5CF forma de la casilla marcada; 0 si no se ve
+C 0xa846 0xC797 piloto pintado
+C 0xa849 0xC797 piloto pintado
+C 0xa84b 0xC797 piloto pintado
+C 0xa84c d_piloto: La luz roja y la verde, 8 x 7 puntos
+C 0xa855 VRAM 0x295D
+C 0xa85b vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa860 OUT (datos del VDP), A
+C 0xa865 OUT (datos del VDP), A
+C 0xa86a OUT (datos del VDP), A
+C 0xa86f OUT (datos del VDP), A
+C 0xa873 128 bytes: la linea de abajo
+C 0xa879 con su acarreo
+C 0xa8b5 0xC31E casillas andadas: a las 174 se acaba
+C 0xa8b8 0xC798 casillas pintadas en la barra
+C 0xa8bb 0xC798 casillas pintadas en la barra
+C 0xa8bd 0xC798 casillas pintadas en la barra
+C 0xa8d5 vram_escribe: Prepara la VRAM para escribir en HL
+C 0xa8d9 OUT (datos del VDP), A
+C 0xa8dc OUT (datos del VDP), A
+C 0xa8e0 128 bytes: la linea de abajo
+C 0xa8e6 con su acarreo
+C 0xa8ea pinta_vista: Lo que se ve por la ventana
+C 0xa8ed 0xC2DE 0x80: mirando la calle, sin llamar al espia
+C 0xa8f2 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa8f8 0xC2FB Y del espia
+C 0xa8fd 0xC5F2 Y del espia
+C 0xa900 0xC32A a donde mira la camara (0 a 22)
+C 0xa906 0xC2FA X del espia en la calle
+C 0xa90a 0xC2FC X del espia en la ventana
+C 0xa90e a 16 bits
+C 0xa911 0xC5F0 X del espia (x 2)
+C 0xa914 0xC2F8 postura del espia
+C 0xa917 t_paso_entrega: Que dibujo toca en cada paso de la entrega
+C 0xa91a HL + A
+C 0xa91e con su acarreo
+C 0xa920 0xC5F3 postura del espia (dibujo)
+C 0xa923 pinta_espia: Cuerpo de 32 x 48 con dos planos, mas el maletin
+C 0xa945 0xC313 columna del texto
+C 0xa94a 0xC314 fila del texto
+C 0xa94d borra_pantalla: Apaga, borra la pagina y los sprites
+C 0xa952 0xC793 boton encendido
+C 0xa955 0xC2DB hay que rehacer el mapa
+C 0xa959 0xC78C camara con que se pinto
+C 0xa95f 0xC309 por donde va el texto
+C 0xa964 0xC781 lo ultimo que se pinto en la ventana
+C 0xa968 0xC37F protector de la pantalla
+C 0xa970 espera_cuadro: Espera a que suba el reloj
+C 0xa975 0xC313 columna del texto
+C 0xa97a 0xC314 fila del texto
+C 0xa97d 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xa987 0x2800 bytes
+C 0xa98c vram_rellena: BC bytes de A desde la direccion HL de la VRAM
+C 0xa99a rellena_rect: HMMV
+C 0xa9a0 0xC309 por donde va el texto
+C 0xa9a3 0xC5F7 recorte de los lados con que se pinto
+C 0xa9a7 0xC5F9 postura con que se pinto
+C 0xa9ad 0xC2DB hay que rehacer el mapa
+C 0xa9b1 0xC2DC lo ultimo que se pinto: si es el documento, no se repite
+C 0xa9b7 sin acarreo
+C 0xa9bb 0xC2DC lo ultimo que se pinto: si es el documento, no se repite
+C 0xa9bf calla: Todo, menos los pasos si se esta leyendo el accidente
+C 0xa9c3 0xF3DF RG0SAV
+C 0xa9ca R#0
+C 0xa9cd vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0xa9d0 borra_pantalla: Apaga, borra la pagina y los sprites
+C 0xa9d3 color 0, verde 2
+C 0xa9d6 rojo y azul 0x22
+C 0xa9db color 1, verde 4
+C 0xa9de rojo y azul 0x44
+C 0xa9e3 color 2, verde 0
+C 0xa9ea color 3, verde 6
+C 0xa9ed rojo y azul 0x66
+C 0xa9f4 0xC799 columnas del documento ya pintadas (40)
+C 0xa9fc 0xC36C trozo del sitio 0x0B
+C 0xaa17 HL + A
+C 0xaa1b con su acarreo
+C 0xaa1d 0xC7C1 ancho del trozo
+C 0xaa23 0xC799 columnas del documento ya pintadas (40)
+C 0xaa26 HL + A
+C 0xaa2a con su acarreo
+C 0xaa2c 0xC7C3 el vecino ya esta pintado
+C 0xaa30 0xC799 columnas del documento ya pintadas (40)
+C 0xaa33 HL + A
+C 0xaa37 con su acarreo
+C 0xaa3e DE + A
+C 0xaa42 con su acarreo
+C 0xaa48 HL + A
+C 0xaa4c con su acarreo
+C 0xaa50 0xC7C2 salto al borde del trozo
+C 0xaa59 0xC7C2 salto al borde del trozo
+C 0xaa5c DE + A
+C 0xaa60 con su acarreo
+C 0xaa62 0xC7C4 letra del borde roto
+C 0xaa66 0xC7C1 ancho del trozo
+C 0xaa69 0xC7C5 columnas que faltan
+C 0xaa6e letra_documento: Una pieza de 4 x 8 puntos de 2 bits, al doble de ancho
+C 0xaa73 0xC7C5 columnas que faltan
+C 0xaa79 0xC7C3 el vecino ya esta pintado
+C 0xaa7f 0xC7C4 letra del borde roto
+C 0xaa82 letra_documento: Una pieza de 4 x 8 puntos de 2 bits, al doble de ancho
+C 0xaa86 8 lineas mas abajo
+C 0xaa8d DE + A
+C 0xaa91 con su acarreo
+C 0xaa9c enciende: Pantalla y sprites a la vista
+C 0xaabb a 16 bits
+C 0xaabd x 2
+C 0xaabe x 4
+C 0xaabf x 8: bytes por letra
+C 0xaac8 vram_escribe: Prepara la VRAM para escribir en HL
+C 0xaad1 OUT (datos del VDP), A
+C 0xaad4 un_nibble: Dos puntos de C, cada uno doble
+C 0xaad7 OUT (datos del VDP), A
+C 0xaada 128 bytes: la linea de abajo
+C 0xaae0 con su acarreo
+C 0xaae1 la cuenta de lineas
+C 0xaae3 otra
+C 0xaae5 0x400 lineas atras y 2 bytes a la derecha: la letra siguiente
+C 0xaaec dos_bits: Saca de C un punto de 2 bits y lo mete dos veces en B
+C 0xb18f borra_pantalla: Apaga, borra la pagina y los sprites
+C 0xb192 0xF3DF RG0SAV
+C 0xb199 R#0
+C 0xb19c vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0xb1a2 rojo y azul 0x00
+C 0xb1a4 paleta: El color D
+C 0xb1aa rojo y azul 0x44
+C 0xb1ac paleta: El color D
+C 0xb1b2 rojo y azul 0x77
+C 0xb1b4 paleta: El color D
+C 0xb1b7 0xC331 nombre del jugador
+C 0xb1fa enciende: Pantalla y sprites a la vista
+C 0xb1fd cabecera: La cabecera del periodico, dibujada
+C 0xb20c letra_noticia: Una letra de la noticia
+C 0xb219 columna_noticia: Pinta A letras por linea y 20 lineas desde DE
+C 0xb221 columna_noticia: Pinta A letras por linea y 20 lineas desde DE
+C 0xb224 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0xb229 imprime_pantalla: La noticia a la impresora, punto a punto
+C 0xb22c lee_teclas: Deja en 0xC30D la tecla recien pulsada
+C 0xb22f 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0xb237 borra_pantalla: Apaga, borra la pagina y los sprites
+C 0xb23a enciende: Pantalla y sprites a la vista
+C 0xb240 texto_noticia: Direccion y cadena acabada en 0
+C 0xb244 0xC2EA reloj: sube cada 4 cuadros
+C 0xb247 0xC2EA reloj: sube cada 4 cuadros
+C 0xb24e 0xF3DF RG0SAV
+C 0xb255 R#0
+C 0xb258 vdp_reg: Escribe B en el registro C del VDP y guarda copia
+C 0xb25b paleta_juego: La paleta de siempre
+C 0xb25f 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0xb267 0xC30D tecla pulsada: 1 a 5 = F1 a F5
+C 0xb26a 0xC2E0 0xFF: noticia del final; 0xF0: la clave ONNIJ
+C 0xb26f 0xC307 texto o paso en curso
+C 0xb274 0xC37E fase: 0 panel, 1 charla, 2 terminal, 3 laser, 4 hora, 6 documento
+C 0xb283 0xC7CC letras por linea
+C 0xb288 0xC7CB lineas que faltan
+C 0xb28c 0xC7CC letras por linea
+C 0xb28f 0xC7CA letras que faltan
+C 0xb2a1 letra_noticia: Una letra de la noticia
+C 0xb2a4 0xC7CA letras que faltan
+C 0xb2af 0xC7CB lineas que faltan
+C 0xb2b8 d_cabecera: La cabecera del periodico, comprimida
+C 0xb2be abre_cabecera: 0x55 y n
+C 0xb2c9 0xC7C8 filas que faltan
+C 0xb2ce 0xC7C9 columnas que faltan
+C 0xb2d1 pieza_cabecera: Una pieza de 8 x 8
+C 0xb2d4 0xC7C9 columnas que faltan
+C 0xb2de 0xC7C8 filas que faltan
+C 0xb2f6 abre_cabecera: 0x55 y n
+C 0xb2fa abre_cabecera: 0x55 y n
+C 0xb2ff vram_escribe: Prepara la VRAM para escribir en HL
+C 0xb304 byte_doble: Cada bit, dos puntos
+C 0xb307 128 bytes: la linea de abajo
+C 0xb30d con su acarreo
+C 0xb30e la cuenta de lineas
+C 0xb310 otra
+C 0xb312 0x400 lineas atras y 2 bytes a la derecha: la letra siguiente
+C 0xb318 el nibble alto
+C 0xb31c nibble_cabecera: De cuatro bits a cuatro puntos de 2 colores
+C 0xb322 t_nibble_cabecera: Color 1 y 0
+C 0xb325 BC + A
+C 0xb329 con su acarreo
+C 0xb32b OUT (datos del VDP), A
+C 0xb32e DE = la palabra
+C 0xb335 0: nada que hacer
+C 0xb337 letra_noticia: Una letra de la noticia
+C 0xb341 a 16 bits
+C 0xb343 x 2
+C 0xb344 x 4
+C 0xb345 x 8: bytes por letra
+C 0xb34e vram_escribe: Prepara la VRAM para escribir en HL
+C 0xb353 byte_letra: Los dos nibbles de una linea
+C 0xb356 128 bytes: la linea de abajo
+C 0xb35c con su acarreo
+C 0xb35d la cuenta de lineas
+C 0xb35f otra
+C 0xb361 0x400 lineas atras y 2 bytes a la derecha: la letra siguiente
+C 0xb368 nibble_letra: De cuatro bits a cuatro puntos
+C 0xb372 t_nibble_letra: Color 3 y 0
+C 0xb375 BC + A
+C 0xb379 con su acarreo
+C 0xb37b OUT (datos del VDP), A
+C 0xbef0 imprime: La cadena de DE, hasta el 0
+C 0xbef3 la cadena de 0xBF97
+C 0xbef6 imprime: La cadena de DE, hasta el 0
+C 0xbf0a la cadena de 0xBF97
+C 0xbf0d imprime: La cadena de DE, hasta el 0
+C 0xbf13 imprime: La cadena de DE, hasta el 0
+C 0xbf19 lee_cuatro_lineas: Un byte de cada una de las cuatro lineas
+C 0xbf1c cuatro_golpes: Los cuatro puntos del byte
+C 0xbf25 la cadena de 0xBF97
+C 0xbf28 imprime: La cadena de DE, hasta el 0
+C 0xbf34 la cadena de 0xBF97
+C 0xbf37 imprime: La cadena de DE, hasta el 0
+C 0xbf40 0xC7CD 4 bytes para la impresora
+C 0xbf43 vram_leer: Prepara la VRAM para leer de HL
+C 0xbf4c vram_leer: Prepara la VRAM para leer de HL
+C 0xbf55 vram_leer: Prepara la VRAM para leer de HL
+C 0xbf5e vram_leer: Prepara la VRAM para leer de HL
+C 0xbf6a dos_golpes: Entra dos veces en la de abajo
+C 0xbf6d un_golpe: Un punto de cada linea, en vertical
+C 0xbf70 0xC7CD 4 bytes para la impresora
+C 0xbf87 LPTOUT
+C 0xbfa2 0: nada que hacer
+C 0xbfa4 LPTOUT
+C 0xbfa7 imprime: La cadena de DE, hasta el 0
+C 0xbfae sin acarreo
+C 0xbfc2 0xC7D1 una casilla del mapa (16 bytes)
+C 0xbfc5 el banco 0x6
+C 0xbfc7 mapper: ventana 0x4000
+C 0xbfd5 HL + A
+C 0xbfd9 con su acarreo
+C 0xbfdc el banco 0
+C 0xbfdd mapper: vuelve el codigo a 0x4000

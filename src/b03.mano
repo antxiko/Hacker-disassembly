@@ -1,0 +1,5 @@
+B 0x4000 ===== BANCO 3: decorados =====
+D 0x4000 0x5704 g_china  Decorado del sitio 5, China: la muralla (dibujo 7)
+D 0x5704 0x6BE1 g_londres  Decorado del sitio 4, Londres (dibujo 6)
+D 0x6BE1 0x7E0F g_grecia  Decorado del sitio 0x0A, Grecia (dibujo 0x0B)
+D 0x7E0F 0x8000 relleno_7E0F  Relleno: 0x43 y 0
